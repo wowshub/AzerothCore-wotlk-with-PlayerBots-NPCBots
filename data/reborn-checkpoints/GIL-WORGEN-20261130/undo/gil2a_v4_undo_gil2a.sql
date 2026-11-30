@@ -1,0 +1,25 @@
+-- 撤销 GIL2A (停服执行，acore_world)。注意：只在安装前检查三项为 0 时使用。
+DELETE FROM `creature_addon` WHERE `guid` IN (SELECT `guid` FROM `creature` WHERE `map` = 12654 AND `Comment` LIKE 'GIL2A %');
+DELETE FROM `creature` WHERE `map` = 12654 AND `Comment` LIKE 'GIL2A %';
+DELETE FROM `gameobject` WHERE `map` = 12654 AND `Comment` LIKE 'GIL2A %';
+DELETE FROM `creature_template` WHERE `entry` IN (34850, 34851, 34863, 34864, 34884, 34913, 34916, 34936, 35081, 35123, 35840, 38468, 39095, 44086, 44426, 50260);
+DELETE FROM `creature_template_locale` WHERE `entry` IN (34850, 34851, 34863, 34864, 34884, 34913, 34916, 34936, 35081, 35123, 35840, 38468, 39095, 44086, 44426, 50260) AND `locale` = 'zhCN';
+DELETE FROM `creature_template_model` WHERE `CreatureID` IN (34850, 34851, 34863, 34864, 34884, 34913, 34916, 34936, 35081, 35123, 35840, 38468, 39095, 44086, 44426, 50260);
+DELETE FROM `creature_template_addon` WHERE `entry` IN (34850, 34851, 34863, 34864, 34884, 34913, 34916, 34936, 35081, 35123, 35840, 38468, 39095, 44086, 44426, 50260);
+DELETE FROM `creature_equip_template` WHERE `CreatureID` IN (34850, 34851, 34863, 34864, 34884, 34913, 34916, 34936, 35081, 35123, 35840, 38468, 39095, 44086, 44426, 50260);
+DELETE FROM `creature_model_info` WHERE `DisplayID` BETWEEN 712001 AND 712099;
+DELETE FROM `creature_loot_template` WHERE `Entry` = 34884 AND `Comment` = 'GIL2A worgen';
+DELETE FROM `gameobject_template` WHERE `entry` IN (195306, 195327, 202591, 195581, 195578);
+DELETE FROM `gameobject_loot_template` WHERE `Entry` = 195306 AND `Comment` = 'GIL2A supplies';
+DELETE FROM `item_template` WHERE `entry` IN (9246896, 9255004, 9252040);
+DELETE FROM `quest_template` WHERE `ID` IN (14078, 14091, 14093, 14094, 14098, 14099);
+DELETE FROM `quest_template_addon` WHERE `ID` IN (14078, 14091, 14093, 14094, 14098, 14099);
+DELETE FROM `quest_template_locale` WHERE `ID` IN (14078, 14091, 14093, 14094, 14098, 14099) AND `locale` = 'zhCN';
+DELETE FROM `quest_offer_reward` WHERE `ID` IN (14078, 14091, 14093, 14094, 14098, 14099);
+DELETE FROM `quest_offer_reward_locale` WHERE `ID` IN (14078, 14091, 14093, 14094, 14098, 14099) AND `locale` = 'zhCN';
+DELETE FROM `quest_request_items` WHERE `ID` IN (14078, 14091, 14093, 14094, 14098, 14099);
+DELETE FROM `quest_request_items_locale` WHERE `ID` IN (14078, 14091, 14093, 14094, 14098, 14099) AND `locale` = 'zhCN';
+DELETE FROM `creature_queststarter` WHERE `quest` IN (14078, 14091, 14093, 14094, 14098, 14099);
+DELETE FROM `creature_questender` WHERE `quest` IN (14078, 14091, 14093, 14094, 14098, 14099);
+DELETE FROM `quest_poi` WHERE `QuestID` IN (14078, 14091, 14093, 14094, 14098, 14099);
+DELETE FROM `quest_poi_points` WHERE `QuestID` IN (14078, 14091, 14093, 14094, 14098, 14099);
