@@ -8,6 +8,8 @@
 5. 龙希尔变方块 → RetailCasc.ini 的 local 模式；用 packbuild+overlay。
 6. 地面随视角时有时无 → 先用 /console 排除光照；再查 WMO 组件的室内标志和门户数；用 wmoindoor=both 做 A/B。
 
+室内小地图(2026-12-01 泽风岛实测通过)：先让对方进洞看到“黑圆盘”，再打开 md5translate.trs 说明客户端按模型名查室内条目，补 `\<FDID>_组_x_y.blp` 条目和原版图片即可；只追加，不改室外条目。
+
 关键习惯：一次只改一个变量；用户说“没变化”要认真当证据(它让我放弃了光照理论)；未实测不写成已修复；新图的结论不继承旧图。
 
 脚本在 beascendskills/port-retail-map-to-custom-client/references。
