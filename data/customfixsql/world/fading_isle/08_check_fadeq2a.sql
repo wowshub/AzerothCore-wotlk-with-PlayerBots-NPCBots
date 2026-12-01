@@ -1,0 +1,7 @@
+-- FADEQ2A V1 安装前检查(只读，acore_world)。结果应为 0、0、0、0、12。
+SET NAMES utf8mb4;
+SELECT (SELECT COUNT(*) FROM `creature_template` WHERE `entry` IN (9270020, 9270021, 9270022, 9270023, 9270024, 9270111, 9270112, 9270113, 9270114, 9270115, 9270116, 9270117, 9270121) AND `name` NOT IN ('Scout Oldpot 斥候老锅', 'Quartermaster Bolt 军需官螺栓', 'Imprisoned Worker 被关的工人', 'Hunter Amu 猎户阿木', 'Camp Cook Tola 营地厨子', 'Fastfuse Thug 速燃打手', 'Fastfuse Overseer 速燃监工', 'Runaway Shredder 失控伐木机', 'Foreman Powderkeg 总监工火药桶', 'Duskglen Cub 暮谷幼豹', 'Restless Timberling 躁动树人', 'Twisted Owlkin 变异枭兽', 'Escort Done 护送完成')) AS foreign_creatures_must_be_0,
+       (SELECT COUNT(*) FROM `quest_template` WHERE `ID` IN (927013, 927014, 927015, 927016, 927017, 927018, 927019, 927020, 927021, 927022, 927023) AND `LogTitle` NOT IN ('Blasts Underground 地底的爆炸声', 'Pull the Fuses 拆掉引线', 'Clear the Thugs 清理打手', 'The Missing Worker 失踪的工人', 'Get Him Out 带他出去', 'The Blasting Ledger 爆破记录', 'Runaway Shredders 伐木机失控', 'Foreman Powderkeg 总监工', 'News for the Campfire 营火边的消息', 'Pelts for the Hunter 猎户的皮货', 'Restless Timberlings 树人为何躁动')) AS foreign_quests_must_be_0,
+       (SELECT COUNT(*) FROM `gameobject_template` WHERE `entry` IN (9270210, 9270211, 9270212) AND `name` NOT IN ('Blasting Charge 爆破引信', 'Blasting Ledger 爆破账本', 'Empty Cage 牢笼')) AS foreign_objects_must_be_0,
+       (SELECT COUNT(*) FROM `game_graveyard` WHERE `ID` = 190707 AND `Map` <> 907) AS foreign_graveyard_must_be_0,
+       (SELECT COUNT(*) FROM `quest_template` WHERE `ID` BETWEEN 927001 AND 927012) AS batch1_quests_must_be_12;
