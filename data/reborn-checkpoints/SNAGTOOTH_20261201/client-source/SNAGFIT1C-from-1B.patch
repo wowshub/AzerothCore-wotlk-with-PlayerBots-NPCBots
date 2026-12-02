@@ -1,0 +1,38 @@
+--- a/WoW/Source/Object/ObjectClient/Unit_C.cpp
++++ b/WoW/Source/Object/ObjectClient/Unit_C.cpp
+@@ -19734,19 +19734,17 @@
+     // Capture the gun muzzle before CancelRangedMode can detach its model.
+     // This is the final projectile release path for auto shot and hunter shots;
+     // the spell-75-only override below did not cover every shot.
+-    const CGUnitVirtualItem* snagWeapon = this->GetVirtualItem(2, false);
++    const CGUnitVirtualItem* snagWeapon = this->GetVirtualItem(2, true);
+     const bool snagGun = this->m_unit && this->m_unit->m_unitFieldBytes0[0] == 126
+         && this->m_unit->m_unitFieldBytes0[1] == 3 && snagWeapon
+         && snagWeapon->m_classID == 2 && (snagWeapon->m_subclassID == 3 || snagWeapon->m_subclassID == 18)
+         && this->m_worldModel && this->m_worldModel->IsLoaded(0, 0);
+     C3Vector snagMuzzle = position;
+     if (snagGun) {
+-        if (this->m_rangedWeaponModel && this->m_rangedWeaponModel->IsLoaded(0, 0)
+-            && this->m_rangedWeaponModel->HasAttachment(4))
+-            snagMuzzle = this->m_rangedWeaponModel->GetAttachmentPosition(4);
+-        else if (this->m_rangedWeaponModel && this->m_rangedWeaponModel->IsLoaded(0, 0)
+-            && this->m_rangedWeaponModel->HasAttachment(0))
+-            snagMuzzle = this->m_rangedWeaponModel->GetAttachmentPosition(0);
++        // The gun's own attachment 4/0 may resolve on its left-side helper.
++        // SNAGFIT1C gives this rig an authored right-hand rifle socket 36.
++        if (this->m_worldModel->HasAttachment(36))
++            snagMuzzle = this->m_worldModel->GetAttachmentPosition(36);
+         else if (this->m_worldModel->HasAttachment(1))
+             snagMuzzle = this->m_worldModel->GetAttachmentPosition(1);
+     }
+--- a/Engine/Source/Retail/RebornNeutralHelmet.h
++++ b/Engine/Source/Retail/RebornNeutralHelmet.h
+@@ -24,7 +24,7 @@
+  {114,0,153,6323,38,"Hu",{0.182098460f,0.000000000f,2.035909753f},{0.703209352f,0.846540947f,0.824847127f},{0.182098460f,0.000000000f,2.035909753f},{0.703209352f,0.846540947f,0.824847127f}},
+  {115,0,133,4174,20,"Ta",{0.550258275f,0.000000000f,1.986302462f},{0.950686080f,0.512435855f,1.089264316f},{0.435178269f,0.000000000f,2.328267831f},{0.821717772f,2.130799599f,2.358936429f}},
+  {116,0,119,2711,18,"Or",{0.180000000f,0.000000000f,2.330000000f},{1.040000000f,1.380000000f,1.180000000f},{0.190420073f,0.000000000f,2.346696970f},{1.460851173f,1.653173543f,2.545210747f}},
+- {126,0,120,2240,107,"Gn",{0.410000000f,0.000000000f,1.310000000f},{1.320000000f,1.400000000f,1.160000000f},{0.410000000f,0.000000000f,1.310000000f},{1.320000000f,1.400000000f,1.160000000f}},
++ {126,0,120,2240,107,"Gn",{0.410000000f,0.000000000f,1.310000000f},{1.520000000f,1.610000000f,1.330000000f},{0.410000000f,0.000000000f,1.310000000f},{1.520000000f,1.610000000f,1.330000000f}},
+  };
+  for (auto const& fit:entries)if(fit.race==race&&fit.sex==sex&&fit.bones==bones&&(fit.vertices==vertices || (race==97&&vertices==22252) || (race==98&&vertices==12232) || (race==116&&vertices==2814))&&fit.head<bones)return &fit;
+  return nullptr;

@@ -1752,3 +1752,6 @@ WOW64MOGU1D 获用户确认男法师 NO 装备建角预览。CoA V2.03 Client-11
 - 2026-11-28 [端到端新种族移植流程](port-wow64-playable-race-end-to-end/SKILL.md)：覆盖按钮→职业→男女模型/UV→装备/动作→出生/首登与累计编译；含本窗口失败台账与交付前检查表。总体基本通过不外推全矩阵。
 
 - 2026-11-28：[Stormforged男女全身衣物/披风与root登录链验收](port-wow64-playable-race-end-to-end/references/stormforged-20261128.md)，目录遮挡、材质识别、复制UV层与新增顶点指纹。
+
+- 2026-12-01：[尖牙族猎人右手出弹](repair-custom-race-hunter-rifle-origin/SKILL.md) 已获实机确认；1A/1B 左手反例、1C 模型枪口与事件链见实例。头盔/披风仍待测。
+- 2026-12-01：[共同开发的新种族基线](maintain-shared-race-port-baseline/SKILL.md) 记录 Codex/Claude 逐项合并、禁止旧包反盖与新窗口交接。

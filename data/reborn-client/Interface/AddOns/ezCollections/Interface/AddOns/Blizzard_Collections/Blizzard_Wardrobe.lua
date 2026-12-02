@@ -2351,6 +2351,8 @@ local wardrobeMannequinRace = {
 	Banshee = true, BansheeHorde = true,
 	Fungarian = true, FungarianAlliance = true,
 	Centaur = true, Hozen = true, HozenAlliance = true, Skeleton = true, SKELETONNEUTRAL = true,
+	TitanAlliance = true, TITANALLIANCE = true,
+	SnagtoothNeutral = true, SNAGTOOTHNEUTRAL = true,
 };
 
 function TransmogModelMixin:SetType(type, force)
