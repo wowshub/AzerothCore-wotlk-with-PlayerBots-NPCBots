@@ -1,0 +1,27 @@
+diff --git a/src/DungeonScale.cpp b/src/DungeonScale.cpp
+index 20a2b05..9ec7aac 100644
+--- a/src/DungeonScale.cpp
++++ b/src/DungeonScale.cpp
+@@ -4705,6 +4705,7 @@ public:
+         // if this is a critter that is substantial enough to be considered a real enemy, still modify it
+         // if this is a trigger, still modify it
+         if (
++            mapDSInfo->lfgMaxLevel != 0 &&   // a dungeon without an LFGDungeons entry has no level range: scale it
+             (
+                 (creatureDSInfo->UnmodifiedLevel < (uint8)(((float)mapDSInfo->lfgMinLevel * .85f) + 0.5f)) ||
+                 (creatureDSInfo->UnmodifiedLevel > (uint8)(((float)mapDSInfo->lfgMaxLevel * 1.15f) + 0.5f))
+@@ -4787,6 +4788,14 @@ public:
+             return;
+         }
+ 
++        // A dungeon without an LFGDungeons entry: another script may set the level after this module recorded it
++        // (map 937 follows the party level). Compute from the level the creature really has.
++        if (!mapDSInfo->lfgMaxLevel)
++        {
++            creatureDSInfo->UnmodifiedLevel = creature->GetLevel();
++            creatureDSInfo->selectedLevel = creature->GetLevel();
++        }
++
+         CreatureBaseStats const* origCreatureBaseStats = sObjectMgr->GetCreatureBaseStats(creatureDSInfo->UnmodifiedLevel, creatureTemplate->unit_class);
+         CreatureBaseStats const* newCreatureBaseStats = sObjectMgr->GetCreatureBaseStats(creatureDSInfo->selectedLevel, creatureTemplate->unit_class);
+ 
