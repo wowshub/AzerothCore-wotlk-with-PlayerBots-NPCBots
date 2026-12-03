@@ -3,6 +3,7 @@
 local DUNGEONS = {
     ["夺目谷"] = "Interface\\Icons\\RebornAch_BlindingVale",
     ["新月林地"] = "Interface\\Icons\\Achievement_Zone_Ashenvale_01",
+    ["通往彼岸之路"] = "Interface\\Icons\\Achievement_SinisterLair_90020",
 }
 local BOSSES = {
     [243028] = { "光明众花", "夺目谷" },
@@ -18,6 +19,10 @@ local BOSSES = {
     [9280108] = { "高阶女祭司阿拉西娅", "新月林地" },
     [9280111] = { "欺诈者菲内克提斯", "新月林地" },
     [9280110] = { "拉克西斯大师", "新月林地", true },
+    [162711] = { "暗影猎手穆扎", "通往彼岸之路" },
+    [162715] = { "险恶之王德拉克玛斯", "通往彼岸之路" },
+    [162988] = { "沃金恩", "通往彼岸之路" },
+    [162716] = { "嵌合胚胎", "通往彼岸之路", true },
 }
 local FADE_IN, HOLD, FADE_OUT = 0.3, 4.5, 1.0
 local DONE_DELAY, DONE_HOLD = 1.2, 7.0
@@ -215,7 +220,7 @@ end)
 
 SLASH_REBORNBOSSBANNER1 = "/rbb"
 SlashCmdList["REBORNBOSSBANNER"] = function(arg)
-    local final = (arg == "1") and 247676 or 9280110
+    local final = (arg == "1" and 247676) or (arg == "2" and 9280110) or 162716
     local boss = BOSSES[final]
     ShowBoss(boss)
     ShowDone(boss[2], Total(boss[2]), Total(boss[2]))

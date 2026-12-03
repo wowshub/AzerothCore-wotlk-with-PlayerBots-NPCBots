@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: Reborn Sinister Lair Map
+## Title-zhCN: Reborn 险恶巢穴地图
+## Notes: Shows the Sinister Lair map when you open the world map inside the cave.
+## Version: 1.0
+RebornSinisterMap.lua

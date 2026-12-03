@@ -2,5 +2,5 @@
 ## Title: Reborn Boss Banner
 ## Title-zhCN: Reborn 首领击杀横幅
 ## Notes: 移植副本的首领死亡时显示“已击杀”横幅，尾王死亡时显示“副本完成”。/rbb 预览
-## Version: 1.1
+## Version: 1.2
 RebornBossBanner.lua
