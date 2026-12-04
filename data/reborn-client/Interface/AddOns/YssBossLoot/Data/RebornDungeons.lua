@@ -132,3 +132,40 @@ do
 		}
 	end
 end
+
+-- N1C (2026-12-04, Claude): Vaults of the Inquisition on the map boss list. Generated.
+do
+	local name = "Vaults of the Inquisition"
+	local ext = "飞升副本"
+	if not YssBossLoot.MapLevels.Dungeon[ext] then
+		table.insert(YssBossLoot.Ext, ext)
+		YssBossLoot.MapLevels.Dungeon[ext] = {}
+	end
+	YssBossLoot.MapLevels.Dungeon[ext][name] = "15|60"
+	YssBossLoot.IDs.Dungeon[name] = 2032
+	YssBossLoot.IDs.rDungeon[2032] = name
+	YssBossLoot.IDs.type[2032] = 'Dungeon'
+	YssBossLoot.Levels.Dungeon[name] = 0
+	YssBossLoot.Bosses.Dungeon[name] = {
+		["Merciless Echo"] = "0:4727:6924",
+		["His Majesty Darkandle"] = "0:6319:2380",
+		["The Deceiver's Presence"] = "0:7710:4876",
+	}
+	local zh = YssBossLoot.ZoneZhCN
+	if zh then zh[name] = "审判庭地窖" end
+	local bz = YssBossLoot.BossZhCN
+	if bz then
+		bz["Merciless Echo"] = "无情回响"
+		bz["His Majesty Darkandle"] = "暗烛陛下"
+		bz["The Deceiver's Presence"] = "欺诈者的显现"
+	end
+	local data = LibStub("LibInstanceLootData_data-1.0.01", true)
+	if data and data.Loot and data.Loot.Dungeon then
+		data.Loot.Dungeon[name] = {
+			["SortedBossList"] = "Merciless Echo|His Majesty Darkandle|The Deceiver's Presence|",
+			["Merciless Echo"] = "1@559301:2000,559306:2000,559311:2000,559319:2000,559320:2000,559339:2500,559346:2500,559349:2500,559361:2500|2@278090:2000,278796:2000,559311:2000,559319:2000,559320:2000,559339:2500,559346:2500,559349:2500,559361:2500",
+			["His Majesty Darkandle"] = "1@559305:2000,559309:2000,559310:2000,559317:2000,559326:2000,559332:2500,559342:2500,559351:2500,559352:2500|2@559305:2000,559309:2000,559310:2000,559317:2000,559326:2000,559332:2500,559342:2500,559351:2500,559352:2500",
+			["The Deceiver's Presence"] = "1@559300:2500,559315:2500,559323:2500,559324:2500,559335:2000,559337:2000,559341:2000,559347:2000,559360:2000|2@559300:2500,559315:2500,559323:2500,559324:2500,559335:2000,559337:2000,559341:2000,559347:2000,559360:2000",
+		}
+	end
+end
