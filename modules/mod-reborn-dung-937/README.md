@@ -1,5 +1,9 @@
 # mod-reborn-dung-937
 
+CoAVaults.cpp (Vaults of the Inquisition, map 936): from the same upstream repository (GNU AGPL v3),
+commit 164d19f9b5082bef9a5f00e7edad44668e63d649. Added by package N1C.
+Adapted to our core: CreatureData::id1 (two places), Unit::CalculateDamage without the target argument.
+
 Road to De Other Side (map 937) boss and trash scripts.
 
 CoAOtherSide*.cpp / CoAOtherSideDamage.h: taken from Conquest-of-AzerothCore/azerothcore-wotlk-coa

@@ -1,4 +1,5 @@
 // mod-reborn-dung-937: glue for the ported "Road to De Other Side" (map 937) on our core.
+// Normal level scaling also covers the "Vaults of the Inquisition" (map 936, CoAVaults.cpp).
 // The boss and trash scripts next to this file come from Conquest-of-AzerothCore/azerothcore-wotlk-coa
 // (GNU AGPL v3), commit c4c5b38bce22d320c5da9dfa2648e15dc124508a. This file replaces the three things
 // upstream does with CoA-only systems: Normal level scaling, Drak'math's arena leash, the breath cone.
@@ -19,6 +20,7 @@
 namespace
 {
 constexpr uint32 MAP_ROAD_TO_DE_OTHER_SIDE = 937;
+constexpr uint32 MAP_VAULTS_OF_THE_INQUISITION = 936;
 constexpr uint32 NPC_DRAKMATH = 162715;
 constexpr uint8 NORMAL_MIN_LEVEL = 15;
 constexpr uint8 AUTHORED_LEVEL = 60;
@@ -26,9 +28,10 @@ constexpr uint8 LOWEST_AUTHORED_COMBAT_LEVEL = 58;
 constexpr float DRAKMATH_LEASH = 22.0f;
 constexpr float BREATH_CONE = float(M_PI) / 6.0f;       // 30 degrees, the cone the client draws
 
-bool IsNormalRoad(Map const* map)
+bool IsScaledNormal(Map const* map)
 {
-    return map && map->GetId() == MAP_ROAD_TO_DE_OTHER_SIDE && map->GetDifficulty() == DUNGEON_DIFFICULTY_NORMAL;
+    return map && (map->GetId() == MAP_ROAD_TO_DE_OTHER_SIDE || map->GetId() == MAP_VAULTS_OF_THE_INQUISITION)
+        && map->GetDifficulty() == DUNGEON_DIFFICULTY_NORMAL;
 }
 
 // Normal follows the characters inside, between level 15 and the authored 60. Game masters only count when alone.
@@ -62,7 +65,7 @@ public:
 
     void OnBeforeCreatureSelectLevel(CreatureTemplate const* info, Creature* creature, uint8& level) override
     {
-        if (!creature || !IsNormalRoad(creature->FindMap()) || !Scales(info, creature))
+        if (!creature || !IsScaledNormal(creature->FindMap()) || !Scales(info, creature))
             return;
         uint8 const party = PartyLevel(creature->GetMap());
         if (!party || party >= AUTHORED_LEVEL)
@@ -92,7 +95,7 @@ public:
     // A character entering later may raise the level: re-level the creatures that are not fighting.
     void OnPlayerEnterAll(Map* map, Player* /*player*/) override
     {
-        if (!IsNormalRoad(map))
+        if (!IsScaledNormal(map))
             return;
         uint8 const party = PartyLevel(map);
         if (!party)
