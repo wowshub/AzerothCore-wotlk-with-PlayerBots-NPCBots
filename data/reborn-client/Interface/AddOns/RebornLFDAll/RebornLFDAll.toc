@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: RebornLFDAll
+## Title-zhCN: RebornWOW 查找器全部地下城
+## Notes: Dungeon Finder: all dungeons, not hidden by level
+## Version: LFDALL1B-V3
+## OptionalDeps: RebornLFG81, RebornDungeonBook
+## SavedVariables: RebornLFDAllDB
+RebornLFDAll.lua

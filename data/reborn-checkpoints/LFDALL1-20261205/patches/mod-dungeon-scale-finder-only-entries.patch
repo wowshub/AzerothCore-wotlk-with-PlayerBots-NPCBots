@@ -1,0 +1,36 @@
+--- a/src/DungeonScale.cpp
++++ b/src/DungeonScale.cpp
+@@ -3913,6 +3913,12 @@
+ };
+ 
+ 
++// RebornWOW LFDALL1B
++static bool IsRebornFinderOnlyEntry(uint32 id)
++{
++    return id >= 300 && id <= 303;
++}
++
+ class DungeonScale_AllMapScript : public AllMapScript
+ {
+     public:
+@@ -3938,6 +3944,10 @@
+             {
+                 // get the map's LFG stats even if not enabled
+                 LFGDungeonEntry const* dungeon = GetLFGDungeon(map->GetId(), map->GetDifficulty());
++                // RebornWOW LFDALL1B: finder entries 300-303 (maps 936, 937, 802, 12859) were added only so the dungeons can be
++                // queued. Their level range is for the finder; scaling treats these maps as before (no finder entry).
++                if (dungeon && IsRebornFinderOnlyEntry(dungeon->ID))
++                    dungeon = nullptr;
+                 if (dungeon) {
+                     mapDSInfo->lfgMinLevel = dungeon->MinLevel;
+                     mapDSInfo->lfgMaxLevel = dungeon->MaxLevel;
+@@ -3965,6 +3975,9 @@
+                         map->GetId(),
+                         map->GetInstanceId() ? "-" + std::to_string(map->GetInstanceId()) : ""
+                     );
++
++                    if (nonHeroicDungeon && IsRebornFinderOnlyEntry(nonHeroicDungeon->ID))
++                        nonHeroicDungeon = nullptr;
+ 
+                     if (nonHeroicDungeon)
+                     {
