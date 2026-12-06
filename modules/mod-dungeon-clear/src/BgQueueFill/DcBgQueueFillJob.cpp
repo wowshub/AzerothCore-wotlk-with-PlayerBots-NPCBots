@@ -14,7 +14,10 @@
 #include "BattlegroundMgr.h"
 #include "BattlegroundQueue.h"
 #include "BattlegroundUtils.h"
+#include "CellImpl.h"
 #include "Chat.h"
+#include "GridNotifiers.h"
+#include "GridNotifiersImpl.h"
 #include "DBCStores.h"
 #include "Log.h"
 #include "Map.h"
@@ -171,7 +174,7 @@ char const* DcBgQueueFillJob::SlotStageName(SlotStage s)
 }
 
 std::unique_ptr<DcBgQueueFillJob> DcBgQueueFillJob::Observe(Player* player, std::uint32_t bgTypeId,
-                                                            bool demoted)
+                                                            bool demoted, std::uint8_t arenaType)
 {
     if (!player)
         return nullptr;
@@ -186,9 +189,40 @@ std::unique_ptr<DcBgQueueFillJob> DcBgQueueFillJob::Observe(Player* player, std:
     job->_team = player->GetTeamId() == TEAM_ALLIANCE ? DcBgQueueFillPlanner::kTeamAlliance
                                                       : DcBgQueueFillPlanner::kTeamHorde;
     job->_bgTypeId = bgTypeId;
-    job->_queueTypeId = BattlegroundMgr::BGQueueTypeId(BattlegroundTypeId(bgTypeId), 0);
+    job->_arenaType = arenaType;
+    job->_queueTypeId = BattlegroundMgr::BGQueueTypeId(BattlegroundTypeId(bgTypeId), arenaType);
     job->_isRandom = bgTypeId == BATTLEGROUND_RB;
     job->_demoted = demoted;
+
+    if (arenaType)
+    {
+        // The arena battlemaster the player queued at: the nearest one, within 80 yards.
+        std::list<Creature*> nearby;
+        Acore::AnyUnitInObjectRangeCheck check(player, 80.0f);
+        Acore::CreatureListSearcher<Acore::AnyUnitInObjectRangeCheck> searcher(player, nearby, check);
+        Cell::VisitObjects(player, searcher, 80.0f);
+        Creature* best = nullptr;
+        float bestDist = 1.0e9f;
+        for (Creature* c : nearby)
+            if (c && c->IsAlive() && c->IsBattleMaster())
+            {
+                float const d = player->GetDistance(c);
+                if (d < bestDist)
+                {
+                    bestDist = d;
+                    best = c;
+                }
+            }
+        if (best)
+        {
+            job->_bmGuid = best->GetGUID();
+            job->_bmMap = best->GetMapId();
+            job->_bmX = best->GetPositionX();
+            job->_bmY = best->GetPositionY();
+            job->_bmZ = best->GetPositionZ();
+            job->_bmO = best->GetOrientation();
+        }
+    }
 
     LOG_INFO("playerbots.dungeonclear",
              "BGQUEUEFILL {} observed {} (level {}, {}) queueing for {}{}", job->_id,
@@ -440,6 +474,17 @@ void DcBgQueueFillJob::TickPlanning()
     if (sBattlegroundMgr->isTesting())
         _minPerTeam = 1;
     _maxPerTeam = tmpl->GetMaxPlayersPerTeam();
+    if (_arenaType)
+    {
+        // ARENAFILL1A: the team size is the arena size, not the template's 5.
+        if (!_bmGuid)
+        {
+            Release("no arena battlemaster within 80 yards of the player — queue next to one");
+            return;
+        }
+        _minPerTeam = _arenaType;
+        _maxPerTeam = _arenaType;
+    }
 
     // Seeded off the job id and the level, exactly as the dungeon fill is: two
     // fills in the same second differ, one fill replays from its log line.
@@ -457,7 +502,7 @@ void DcBgQueueFillJob::TickPlanning()
     req.bracketMaxLevel = _bracketMaxLevel;
     req.playerLevel = _level;
     req.levelSpread = DcSettings::GetUInt(ObjectGuid::Empty, "BgQueueFill.LevelSpread");
-    req.healersPerSide = DcSettings::GetUInt(ObjectGuid::Empty, "BgQueueFill.HealersPerSide");
+    req.healersPerSide = _arenaType ? 0 : DcSettings::GetUInt(ObjectGuid::Empty, "BgQueueFill.HealersPerSide");
     req.playerTeam = _team;
     req.seed = _seed;
 
@@ -545,7 +590,7 @@ void DcBgQueueFillJob::TickPlayer()
         Battleground* const bg = player->GetBattleground(true);
         if (!bg)
             return;  // the instance is still being set up; next tick
-        if (bg->GetBgTypeID() != _bgTypeId)
+        if (!_arenaType && bg->GetBgTypeID() != _bgTypeId)
         {
             Release("player entered a different battleground");
             return;
@@ -914,6 +959,33 @@ void DcBgQueueFillJob::TickSlotQueueing(std::size_t i)
         return;
     }
 
+    if (bot && bot->IsInWorld() && !slot.queueSent && _arenaType)
+    {
+        // ARENAFILL1A: the join handler looks the battlemaster up by guid on the bot's own map, so get there first.
+        if (bot->IsBeingTeleported())
+            return;
+        if (bot->GetMapId() != _bmMap)
+        {
+            if (!slot.teleportSent)
+            {
+                bot->TeleportTo(_bmMap, _bmX, _bmY, _bmZ, _bmO);
+                slot.teleportSent = true;
+            }
+            else if (slot.stageMs >= SetupTimeoutMs() && !RedrawSlot(i))
+                FailSlot(i, "could not reach the arena battlemaster's map");
+            return;
+        }
+        std::uint8_t const slotId = _arenaType == 2 ? 0 : (_arenaType == 3 ? 1 : 2);
+        WorldPacket* data = new WorldPacket(CMSG_BATTLEMASTER_JOIN_ARENA, 8 + 1 + 1 + 1);
+        *data << _bmGuid;
+        *data << std::uint8_t(slotId);
+        *data << std::uint8_t(0);               // join as group: never
+        *data << std::uint8_t(0);               // rated: never
+        bot->GetSession()->QueuePacket(data);
+        slot.queueSent = true;
+        return;
+    }
+
     if (bot && bot->IsInWorld() && !slot.queueSent)
     {
         WorldPacket* data = new WorldPacket(CMSG_BATTLEMASTER_JOIN, 8 + 4 + 4 + 1);
@@ -1029,7 +1101,18 @@ void DcBgQueueFillJob::TickInvites(std::uint32_t diff)
         // The port handler refuses in combat, and resurrects the dead itself
         // but only after that check.
         ResurrectAndCalm(bot);
-        DcBgQueueFillManager::QueuePortPacket(bot, 0, _bgTypeId, 1);
+        std::uint32_t portType = _bgTypeId;
+        if (_arenaType)
+        {
+            // The port handler finds an arena instance under its concrete map type, not under "all arenas".
+            GroupQueueInfo ginfo;
+            if (sBattlegroundMgr->GetBattlegroundQueue(qt).GetPlayerGroupInfoData(bot->GetGUID(), &ginfo) &&
+                ginfo.IsInvitedToBGInstanceGUID)
+                if (Battleground* const invited =
+                        sBattlegroundMgr->GetBattleground(ginfo.IsInvitedToBGInstanceGUID, BATTLEGROUND_TYPE_NONE))
+                    portType = invited->GetBgTypeID();
+        }
+        DcBgQueueFillManager::QueuePortPacket(bot, _arenaType, portType, 1);
         LOG_DEBUG("playerbots.dungeonclear", "BGQUEUEFILL {} accepting the invite for {} ({}s unanswered)",
                   _id, bot->GetName(), slot.invitedMs / 1000);
     }
@@ -1061,7 +1144,7 @@ void DcBgQueueFillJob::TickNudge(std::uint32_t diff)
             bot->IsInvitedForBattlegroundQueueType(qt))
             continue;
 
-        sBattlegroundMgr->ScheduleQueueUpdate(0, 0, qt, BattlegroundTypeId(_bgTypeId),
+        sBattlegroundMgr->ScheduleQueueUpdate(0, _arenaType, qt, BattlegroundTypeId(_bgTypeId),
                                               BattlegroundBracketId(_bracketId));
         return;
     }

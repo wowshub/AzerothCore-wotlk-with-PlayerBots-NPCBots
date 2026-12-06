@@ -130,7 +130,7 @@ private:
     // was left premade because the cap was full when it joined.
     static bool DemoteQueuedGroup(BattlegroundQueue& queue, GroupQueueInfo* ginfo);
 
-    void OpenJob(Player* player, std::uint32_t bgTypeId, bool demoted);
+    void OpenJob(Player* player, std::uint32_t bgTypeId, bool demoted, std::uint8_t arenaType = 0);
 
     // ---- joins seen by OnAddGroup, consumed by OnPlayerJoinBG ------------
     struct PendingJoin
@@ -139,6 +139,7 @@ private:
         std::uint32_t bgTypeId = 0;
         bool premade = false;  // filed premade (and not demoted)
         bool demoted = false;
+        std::uint8_t arenaType = 0;  // ARENAFILL1A: 2, 3 or 5 for a skirmish arena queue, else 0
     };
     std::vector<PendingJoin> _pending;
 

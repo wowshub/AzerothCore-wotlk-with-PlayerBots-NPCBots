@@ -48,3 +48,53 @@ RebornBGCatalogData = {
       { name = "待核对：尚未查到可靠的新增战场清单", src = "待核对", placeholder = true },
   }},
 }
+
+-- BGCAT2A arena list. ok = true when the server has this arena installed (white); otherwise grey.
+-- src "wiki" = warcraft.wiki.gg/wiki/Arena (read 2026-12-06, expansion only; patch numbers not on the page).
+RebornArenaCatalogData = {
+  { key = "x2", title = "2.x 燃烧的远征", items = {
+      { name = "纳格兰竞技场", arena = 4, src = "wiki" },
+      { name = "刀锋山竞技场", arena = 5, src = "wiki" },
+      { name = "洛丹伦废墟", arena = 8, src = "wiki" },
+  }},
+  { key = "x3", title = "3.x 巫妖王之怒", items = {
+      { name = "达拉然竞技场", arena = 10, src = "wiki" },
+      { name = "勇气之环", arena = 11, src = "wiki" },
+  }},
+  { key = "x5", title = "5.x 熊猫人之谜", items = {
+      { name = "托维恩竞技场 (Tol'viron)", src = "wiki", note = "服务端模块已整理，尚未装入" },
+      { name = "虎峰 (Tiger's Peak)", src = "wiki", note = "服务端模块已整理，尚未装入" },
+  }},
+  { key = "x7", title = "7.x 军团再临", items = {
+      { name = "阿莎曼之陨", src = "wiki" },
+      { name = "黑鸦堡垒竞技场", src = "wiki" },
+  }},
+  { key = "x8", title = "8.x 争霸艾泽拉斯", items = {
+      { name = "钩点", src = "wiki" },
+      { name = "穆甘巴拉", src = "wiki" },
+      { name = "机械竞技场", src = "wiki" },
+  }},
+  { key = "x9", title = "9.x 暗影国度", items = {
+      { name = "晋升之路领域", src = "wiki" },
+      { name = "玛卓克萨斯斗兽场", src = "wiki" },
+      { name = "谜题熔炉", src = "wiki" },
+  }},
+  { key = "x10", title = "10.x 巨龙时代", items = {
+      { name = "诺库德试炼场", src = "wiki" },
+  }},
+  { key = "x11", title = "11.x 地心之战", items = {
+      { name = "屠杀之笼", src = "wiki" },
+  }},
+  { key = "x12", title = "12.x 至暗之夜", items = {} },
+  { key = "coa", title = "飞升 (CoA)", items = {
+      { name = "待核对：尚未查到可靠的新增竞技场清单", src = "待核对", placeholder = true },
+  }},
+  { key = "turtle", title = "乌龟服", items = {
+      { name = "待核对：尚未查到可靠的新增竞技场清单", src = "待核对", placeholder = true },
+  }},
+}
+
+-- ARENAPICK1A: first row of the arena panel = "random among all arenas" (default).
+table.insert(RebornArenaCatalogData, 1, { key = "pick", title = "选择竞技场", items = {
+    { name = "随机（全部竞技场）", arenaRandom = true, src = "default" },
+}})

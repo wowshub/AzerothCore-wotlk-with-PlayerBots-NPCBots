@@ -27,11 +27,18 @@ public:
     DungeonClearBgQueueFillPlayerScript()
         : PlayerScript("DungeonClearBgQueueFillPlayerScript", {
             PLAYERHOOK_ON_PLAYER_JOIN_BG,
+            PLAYERHOOK_ON_PLAYER_JOIN_ARENA,
             PLAYERHOOK_ON_LOGOUT,
         }) {}
 
     // After AddGroup and the queue slot: the player IS queued, validated.
     void OnPlayerJoinBG(Player* player) override
+    {
+        DcBgQueueFillManager::Instance().OnPlayerJoinBG(player);
+    }
+
+    // ARENAFILL1A: a skirmish (non-rated) arena queue is filled like a battleground one.
+    void OnPlayerJoinArena(Player* player) override
     {
         DcBgQueueFillManager::Instance().OnPlayerJoinBG(player);
     }

@@ -108,8 +108,11 @@ std::string DcBgQueueFillManager::RefuseReason(Player* player, std::uint8_t aren
         return "module disabled";
     if (!DcSettings::GetBool(ObjectGuid::Empty, "BgQueueFill.Enable"))
         return "BgQueueFill.Enable is off";
-    if (arenaType || isRated)
-        return "arena or rated queue";
+    // ARENAFILL1A: skirmish arenas (2v2/3v3/5v5) are filled; rated arenas never are.
+    if (isRated)
+        return "rated arena queue";
+    if (arenaType != 0 && arenaType != 2 && arenaType != 3 && arenaType != 5)
+        return "unknown arena size";
 
     // A random bot queueing is stock RandomBotJoinBG behaviour — and, more to
     // the point, every one of OUR bots joining fires this same hook. A selfbot
@@ -189,7 +192,7 @@ void DcBgQueueFillManager::OnAddGroup(BattlegroundQueue* queue, std::uint32_t& i
                                       bool isRated, bool isPremade)
 {
     // Our own bots join through here by the dozen: the cheapest test first.
-    if (!leader || !queue || arenaType || isRated || IsBotNotSelf(leader))
+    if (!leader || !queue || isRated || IsBotNotSelf(leader))
         return;
 
     _pending.erase(std::remove_if(_pending.begin(), _pending.end(),
@@ -201,8 +204,9 @@ void DcBgQueueFillManager::OnAddGroup(BattlegroundQueue* queue, std::uint32_t& i
     PendingJoin pj;
     pj.leader = leader->GetGUID();
     pj.bgTypeId = bgTypeId;
+    pj.arenaType = arenaType;
 
-    if (isPremade && bracketEntry && RefuseReason(leader, arenaType, isRated).empty() &&
+    if (!arenaType && isPremade && bracketEntry && RefuseReason(leader, arenaType, isRated).empty() &&
         (index == BG_QUEUE_PREMADE_ALLIANCE || index == BG_QUEUE_PREMADE_HORDE))
     {
         if (OpposingHumanPremadeQueued(*queue, bracketEntry->GetBracketId(), SideOf(leader)))
@@ -242,10 +246,10 @@ void DcBgQueueFillManager::OnPlayerJoinBG(Player* player)
         return;  // said so in OnAddGroup
 
     bool transient = false;
-    std::string const refusal = RefuseReason(player, 0, false, &transient);
+    std::string const refusal = RefuseReason(player, pj.arenaType, false, &transient);
     if (!refusal.empty())
     {
-        if (transient)
+        if (transient && !pj.arenaType)  // a deferred retry does not carry the arena size: arenas just decline
         {
             Defer(player, pj.bgTypeId);
             LOG_INFO("playerbots.dungeonclear",
@@ -259,17 +263,17 @@ void DcBgQueueFillManager::OnPlayerJoinBG(Player* player)
     }
 
     ForgetDeferred(player->GetGUID());
-    OpenJob(player, pj.bgTypeId, pj.demoted);
+    OpenJob(player, pj.bgTypeId, pj.demoted, pj.arenaType);
 }
 
-void DcBgQueueFillManager::OpenJob(Player* player, std::uint32_t bgTypeId, bool demoted)
+void DcBgQueueFillManager::OpenJob(Player* player, std::uint32_t bgTypeId, bool demoted, std::uint8_t arenaType)
 {
     // Refusal already let this through, so any fill still on the books for
     // this player is one they have moved on from.
     if (DcBgQueueFillJob* const old = JobFor(player->GetGUID()))
         old->Release("player queued again");
 
-    if (std::unique_ptr<DcBgQueueFillJob> job = DcBgQueueFillJob::Observe(player, bgTypeId, demoted))
+    if (std::unique_ptr<DcBgQueueFillJob> job = DcBgQueueFillJob::Observe(player, bgTypeId, demoted, arenaType))
         _jobs.push_back(std::move(job));
 }
 

@@ -88,6 +88,7 @@ public:
         std::uint8_t requeues = 0;      // times put back after falling out of the queue
         std::uint32_t invitedMs = 0;    // how long the current invite has gone unanswered
         std::uint32_t portRetryMs = 0;  // countdown to the next fallback accept
+        bool teleportSent = false;      // ARENAFILL1A: already sent to the arena battlemaster's map
     };
 
     // Record an intent. `player` is the queuing player (the group leader for a
@@ -95,7 +96,7 @@ public:
     // Random queue), `demoted` true when the join hook moved their premade
     // group into the normal queue.
     static std::unique_ptr<DcBgQueueFillJob> Observe(Player* player, std::uint32_t bgTypeId,
-                                                     bool demoted);
+                                                     bool demoted, std::uint8_t arenaType = 0);
 
     void Tick(std::uint32_t diff);
 
@@ -199,7 +200,15 @@ private:
     std::uint8_t _team = DcBgQueueFillPlanner::kTeamAlliance;
     bool _demoted = false;
 
-    std::uint32_t _bgTypeId = 0;     // what the player queued for (BATTLEGROUND_RB for Random)
+    // ARENAFILL1A: skirmish arena fill. _arenaType is 2/3/5 (0 = a battleground fill); the bots join through
+    // the arena battlemaster nearest the player when they queued — the join handler only needs that creature
+    // to exist on the bot's map, so each bot is sent to the battlemaster's map first.
+    std::uint8_t _arenaType = 0;
+    ObjectGuid _bmGuid;
+    std::uint32_t _bmMap = 0;
+    float _bmX = 0.0f, _bmY = 0.0f, _bmZ = 0.0f, _bmO = 0.0f;
+
+    std::uint32_t _bgTypeId = 0;     // what the player queued for (BATTLEGROUND_RB for Random; BATTLEGROUND_AA for arenas)
     std::uint32_t _queueTypeId = 0;
     std::uint32_t _bracketId = 0;
     std::uint32_t _bracketMinLevel = 0;
