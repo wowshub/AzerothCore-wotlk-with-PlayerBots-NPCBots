@@ -1,0 +1,8 @@
+[worldserver]
+
+###################################################################################################
+# mod-reborn-arena-pick (ARENAPICK1A) - choose the arena map for non-rated (skirmish) arena matches
+###################################################################################################
+
+# 1 = enabled, 0 = disabled (the core then draws the map at random as before)
+ArenaPick.Enable = 1

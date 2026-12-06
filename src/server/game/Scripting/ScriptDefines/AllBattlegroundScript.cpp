@@ -114,6 +114,11 @@ bool ScriptMgr::GetPlayerMatchmakingRating(ObjectGuid playerGuid, BattlegroundTy
     CALL_ENABLED_BOOLEAN_HOOKS_WITH_DEFAULT_FALSE(AllBattlegroundScript, ALLBATTLEGROUNDHOOK_GET_PLAYER_MATCHMAKING_RATING, script->GetPlayerMatchmakingRating(playerGuid, bgTypeId, outRating));
 }
 
+void ScriptMgr::OnBeforeSelectArenaMap(uint8 arenaType, std::vector<GroupQueueInfo*> const& groups, BattlegroundTypeId& outBgTypeId)
+{
+    CALL_ENABLED_HOOKS(AllBattlegroundScript, ALLBATTLEGROUNDHOOK_ON_BEFORE_SELECT_ARENA_MAP, script->OnBeforeSelectArenaMap(arenaType, groups, outBgTypeId));
+}
+
 AllBattlegroundScript::AllBattlegroundScript(char const* name, std::vector<uint16> enabledHooks) :
     ScriptObject(name, ALLBATTLEGROUNDHOOK_END)
 {

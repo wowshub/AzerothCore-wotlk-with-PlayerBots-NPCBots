@@ -647,6 +647,7 @@ public: /* BGScript */
     void OnBattlegroundCreate(Battleground* bg);
     bool CanAddGroupToMatchingPool(BattlegroundQueue* queue, GroupQueueInfo* group, uint32 poolPlayerCount, Battleground* bg, BattlegroundBracketId bracketId);
     bool GetPlayerMatchmakingRating(ObjectGuid playerGuid, BattlegroundTypeId bgTypeId, float& outRating);
+    void OnBeforeSelectArenaMap(uint8 arenaType, std::vector<GroupQueueInfo*> const& groups, BattlegroundTypeId& outBgTypeId);
 
 public: /* Arena Team Script */
     void OnGetSlotByType(const uint32 type, uint8& slot);

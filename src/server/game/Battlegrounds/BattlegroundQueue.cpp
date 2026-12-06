@@ -1016,8 +1016,18 @@ void BattlegroundQueue::BattlegroundQueueUpdate(uint32 diff, BattlegroundTypeId 
         if (CheckNormalMatch(bg_template, bracket_id, MinPlayersPerTeam, MaxPlayersPerTeam) ||
             (bg_template->isArena() && CheckSkirmishForSameFaction(bracket_id, MinPlayersPerTeam)))
         {
+            // RebornWOW ARENAPICK1A: let a module choose the arena map from the selected groups
+            BattlegroundTypeId forcedArenaMap = BATTLEGROUND_TYPE_NONE;
+            if (arenaType)
+            {
+                std::vector<GroupQueueInfo*> selectedGroups;
+                for (uint8 t = 0; t < PVP_TEAMS_COUNT; ++t)
+                    selectedGroups.insert(selectedGroups.end(), m_SelectionPools[t].SelectedGroups.begin(), m_SelectionPools[t].SelectedGroups.end());
+                sScriptMgr->OnBeforeSelectArenaMap(arenaType, selectedGroups, forcedArenaMap);
+            }
+
             // create new battleground
-            Battleground* bg = sBattlegroundMgr->CreateNewBattleground(bgTypeId, bracketEntry, arenaType, false);
+            Battleground* bg = sBattlegroundMgr->CreateNewBattleground(bgTypeId, bracketEntry, arenaType, false, forcedArenaMap);
             if (!bg)
             {
                 LOG_ERROR("bg.battleground", "BattlegroundQueue::Update - Cannot create battleground: {}", bgTypeId);

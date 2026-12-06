@@ -376,9 +376,15 @@ uint32 BattlegroundMgr::CreateClientVisibleInstanceId(BattlegroundTypeId bgTypeI
 }
 
 // create a new battleground that will really be used to play
-Battleground* BattlegroundMgr::CreateNewBattleground(BattlegroundTypeId originalBgTypeId, PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated)
+Battleground* BattlegroundMgr::CreateNewBattleground(BattlegroundTypeId originalBgTypeId, PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated, BattlegroundTypeId forcedArenaMap)
 {
     BattlegroundTypeId bgTypeId = GetRandomBG(originalBgTypeId, bracketEntry->minLevel);
+
+    // RebornWOW ARENAPICK1A: a module may force a concrete arena map (non-rated only; the template must be an arena)
+    if (originalBgTypeId == BATTLEGROUND_AA && forcedArenaMap != BATTLEGROUND_TYPE_NONE && forcedArenaMap != BATTLEGROUND_AA)
+        if (Battleground* forcedTemplate = GetBattlegroundTemplate(forcedArenaMap))
+            if (forcedTemplate->isArena() && bracketEntry->minLevel >= forcedTemplate->GetMinLevel())
+                bgTypeId = forcedArenaMap;
 
     if (originalBgTypeId == BATTLEGROUND_AA)
         originalBgTypeId = bgTypeId;

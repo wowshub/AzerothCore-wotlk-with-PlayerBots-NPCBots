@@ -43,6 +43,7 @@ enum AllBattlegroundHook
     ALLBATTLEGROUNDHOOK_ON_BATTLEGROUND_CREATE,
     ALLBATTLEGROUNDHOOK_CAN_ADD_GROUP_TO_MATCHING_POOL,
     ALLBATTLEGROUNDHOOK_GET_PLAYER_MATCHMAKING_RATING,
+    ALLBATTLEGROUNDHOOK_ON_BEFORE_SELECT_ARENA_MAP,
     ALLBATTLEGROUNDHOOK_END
 };
 
@@ -166,6 +167,19 @@ public:
      * @return True if rating was provided, false otherwise
      */
     [[nodiscard]] virtual bool GetPlayerMatchmakingRating(ObjectGuid /*playerGuid*/, BattlegroundTypeId /*bgTypeId*/, float& /*outRating*/) { return false; }
+
+    /**
+     * @brief RebornWOW ARENAPICK1A: lets a module choose the arena map of a non-rated arena match.
+     *
+     * Called right before the core creates the match, with the groups already selected for both teams.
+     * Set outBgTypeId to a concrete arena battleground type id to force that map; leave it as
+     * BATTLEGROUND_TYPE_NONE to keep the core's weighted random draw.
+     *
+     * @param arenaType 2, 3 or 5
+     * @param groups The groups selected for both teams
+     * @param outBgTypeId Forced arena battleground type id (BATTLEGROUND_TYPE_NONE = no preference)
+     */
+    virtual void OnBeforeSelectArenaMap(uint8 /*arenaType*/, std::vector<GroupQueueInfo*> const& /*groups*/, BattlegroundTypeId& /*outBgTypeId*/) { }
 };
 
 // Compatibility for old scripts
