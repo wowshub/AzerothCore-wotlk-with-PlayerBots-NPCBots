@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: Reborn Battleground Catalog
+## Notes: Battleground list by era (1.x-12.x, Ascension, Turtle). Ported = clickable, unported = grey.
+## Author: Claude
+## Version: BGCAT1A-V3
+## SavedVariables: RebornBGCatalogDB
+## OptionalDeps: RebornBattlegroundUI, RebornBGHinterland
+Data.lua
+RebornBGCatalog.lua
