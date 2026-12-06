@@ -1,0 +1,2 @@
+-- Bootstrap kept for packaging compatibility.
+-- Runtime code is split into Core/*.lua and Data/*.lua.

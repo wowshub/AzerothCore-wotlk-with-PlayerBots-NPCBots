@@ -1,0 +1,78 @@
+## Interface: 30300
+## Title: Solo Adventure Guide
+## Notes: Independent adventure guide, encounter, loot, and model product
+## Author: haha2345
+## Version: 0.1.0-alpha.3
+## RequiredDeps: SoloStoryCore
+## SavedVariables: SoloAdventureGuideDB
+
+Bootstrap.lua
+AssetResolver.lua
+Generated\AdventureGuideCatalog.lua
+Core\AdventureGuide\Story\DungeonPlaceholders.lua
+Core\AdventureGuide\Story\CatalogExtension.lua
+Data\AdventureGuide\EncounterIndex.lua
+Data\AdventureGuide\EncounterIndex_Part01.lua
+Data\AdventureGuide\EncounterIndex_Part02.lua
+Data\AdventureGuide\EncounterIndex_Part03.lua
+Data\AdventureGuide\EncounterIndex_Part04.lua
+Data\AdventureGuide\PortraitIndex.lua
+Data\AdventureGuide\ModelFramingIndex.lua
+Data\AdventureGuide\LootIndex.lua
+Data\AdventureGuide\LootIndex_Bosses01.lua
+Data\AdventureGuide\LootIndex_Bosses02.lua
+Data\AdventureGuide\LootIndex_Bosses03.lua
+Data\AdventureGuide\LootIndex_Bosses04.lua
+Data\AdventureGuide\LootIndex_Items01.lua
+Data\AdventureGuide\LootIndex_Items02.lua
+Data\AdventureGuide\LootIndex_Items03.lua
+Data\AdventureGuide\LootIndex_Items04.lua
+CatalogRuntime.lua
+Protocol.lua
+Core\AdventureGuide\Assets.lua
+Core\AdventureGuide\PageTemplate.lua
+Core\AdventureGuide\Shared\CardGrid.lua
+Core\AdventureGuide\Shared\ProgressBar.lua
+Core\AdventureGuide\Shared\StateBadge.lua
+Core\AdventureGuide\Shared\RewardDisplay.lua
+Core\AdventureGuide\LFGDungeonMapIndex.lua
+Core\AdventureGuide\MapDifficultyIndex.lua
+Core\AdventureGuide\InstanceData.lua
+Core\AdventureGuide\EncounterData.lua
+Core\AdventureGuide\LootData.lua
+Core\AdventureGuide\Journey\Model.lua
+Core\AdventureGuide\Progress.lua
+Core\AdventureGuide\Journey\MapCard.lua
+Core\AdventureGuide\Journey\ChapterTrack.lua
+Core\AdventureGuide\Journey\CompletionPanel.lua
+Core\AdventureGuide\Journey\Detail.lua
+Core\AdventureGuide\Journey\EpicLines.lua
+Core\AdventureGuide\Journey\View.lua
+Core\AdventureGuide\Story\StoryData.lua
+Core\AdventureGuide\Story\StoryView.lua
+Core\AdventureGuide\Companions\View.lua
+Core\AdventureGuide\Goals\Model.lua
+Core\AdventureGuide\Goals\View.lua
+Core\AdventureGuide\Detail\Layout.lua
+Core\AdventureGuide\Detail\Tabs.lua
+Core\AdventureGuide\Detail\Breadcrumb.lua
+Core\AdventureGuide\Detail\BossList.lua
+Core\AdventureGuide\Detail\ModelRequest.lua
+Core\AdventureGuide\Detail\BossModel.lua
+Core\AdventureGuide\Detail\LootList.lua
+Core\AdventureGuide\Detail\ContentPane.lua
+Core\AdventureGuide\Detail\View.lua
+Core\AdventureGuide\ActivityLayout.lua
+Core\AdventureGuide\Pages\Story.lua
+Core\AdventureGuide\Pages\Journey.lua
+Core\AdventureGuide\Pages\Dungeon.lua
+Core\AdventureGuide\Pages\ExtraTabs.lua
+Core\AdventureGuide\Pages\Goals.lua
+Core\AdventureGuide\Pages\Companions.lua
+Core\AdventureGuide\Pages\Dungeons.lua
+Core\AdventureGuide\Pages\Raids.lua
+Core\AdventureGuide\Frame.lua
+Core\AdventureGuide\Navigation.lua
+Core\AdventureGuide\Button.lua
+Core\AdventureGuide\AdventureGuide.lua
+Runtime.lua

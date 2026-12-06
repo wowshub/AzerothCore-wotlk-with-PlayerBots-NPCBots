@@ -1,0 +1,22 @@
+## Interface: 30300
+## Title: Solo Main Quest
+## Notes: Independent task tracking, map, target interaction, and CQM1 product
+## Author: haha2345
+## Version: 0.1.0-alpha.3
+## RequiredDeps: SoloStoryCore
+## SavedVariables: SoloMainQuestDB
+
+Bootstrap.lua
+Generated\MainQuestCatalog.lua
+CatalogRuntime.lua
+Core\TaskTypes.lua
+Protocol.lua
+Core\MarkerResolver.lua
+Core\ObjectiveTracker.lua
+Core\TargetQuestBadge.lua
+Core\MapReadModel.lua
+Core\Map.lua
+Core\QuestDialog.lua
+Core\Options.lua
+Runtime.lua
+SoloMainQuest.lua

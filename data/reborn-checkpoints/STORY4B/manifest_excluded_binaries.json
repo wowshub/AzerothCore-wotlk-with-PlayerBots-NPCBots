@@ -1,0 +1,3451 @@
+{
+ "stage": "STORY4B",
+ "excluded_binary_files": 689,
+ "files": [
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/CompanionSilhouette.tga",
+   "bytes": 65580,
+   "sha256": "5428759b06b809ccb3e71ea356edad13d7fcabf50e83d5228d57fe4c3e577d03"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/UI-EJ-BACKGROUND-Default.blp",
+   "bytes": 175948,
+   "sha256": "36876d3c38e2fafbcc7d3c5f1804ed35d8c2c51f28b2bb9045ef350300a8d466"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/UI-EJ-BOSS-Default.blp",
+   "bytes": 12132,
+   "sha256": "0531b5efbc8f45a2ed61f0e47426b543cfac11c1290f595ed2f5de904d0a5167"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/UI-EJ-BurningCrusade.blp",
+   "bytes": 88572,
+   "sha256": "232fdd7d429ed086cd0527823a0a3da0aa3916ee06b9726ea9b07a52375d5a50"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/UI-EJ-Cataclysm.blp",
+   "bytes": 88572,
+   "sha256": "85d1db07431b008a7933dbb12a2dafd6dfe7576a0256510a31a29129ae571ddb"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/UI-EJ-Classic.blp",
+   "bytes": 88572,
+   "sha256": "0e4368fc751edd619f01e3e2141ef6269626c18074ca13527daccc826aa546ff"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/UI-EJ-Icons.blp",
+   "bytes": 17556,
+   "sha256": "f70610f5a81217130cbfcd67f797fc200e3ab94ccc91670db36b6b06b9e17af6"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/UI-EJ-JournalBG.blp",
+   "bytes": 263316,
+   "sha256": "aeed4a10139541b4f7375bdeefda2e2749d1bda4130729a958d71cdd7ee1d9f2"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/UI-EJ-LOREBG-Default.blp",
+   "bytes": 350724,
+   "sha256": "532eaf1f5b48c481509c155008a2baa6912909977b640933bd7506bf4dd0a50a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/UI-EJ-PortraitIcon.blp",
+   "bytes": 3916,
+   "sha256": "94b1927aff0a0095d6befd870f26a7ddd085d5c7acf013eb00dc92dac136b421"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/UI-EJ-WrathoftheLichKing.blp",
+   "bytes": 88572,
+   "sha256": "93e8c8ae08ae27774d801eda416c653a545722b7623369f1b789ad83797bbc6f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/UI-EncounterJournalTextures.blp",
+   "bytes": 700260,
+   "sha256": "d4ab31ca714de8c0d5b6d1199817c86e2b1fd2b452148df5a2409a48cfbaa2dd"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/UI-EncounterJournalTextures_Tile.blp",
+   "bytes": 44964,
+   "sha256": "2b3320d1e5b2bbaaa1859bbf9abd102722fc8b25f9f885be7759b9b0bc74be84"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/10115.tga",
+   "bytes": 32812,
+   "sha256": "a4aac1fc76207d463feefce3ff53a33a1accdedf43edea7740778adbd70db086"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/10193.tga",
+   "bytes": 32812,
+   "sha256": "e03cccc807a488366685339e4307c81c3c973517e59dacfc53a59a13b9829fbb"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/10248.tga",
+   "bytes": 32812,
+   "sha256": "4ff33663d127f5d478b0dcce86eb281c87759066a9dbf5c561ea8f86d5423e39"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/10433.tga",
+   "bytes": 32812,
+   "sha256": "06761474be2d0764dbea94c928349ea3e660b4bc10dc5291a105380a30372c91"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/10482.tga",
+   "bytes": 32812,
+   "sha256": "0bdb90e71ee6edd38ec56ae190d8f5fa061c31db892316dd32dce1f33fab0e94"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/10546.tga",
+   "bytes": 32812,
+   "sha256": "439b8fa095972a724cfcad3ad2956470b9bd5f9a07cfb945b65881c9064e34b2"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/10691.tga",
+   "bytes": 32812,
+   "sha256": "dfd7d660dd037062238bf2a21dd1f2e04290c1461206419ba4145fd8e8a8b3d7"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/10698.tga",
+   "bytes": 32812,
+   "sha256": "34234153ba8d1ad29e841e90ddca097d6fc2056a2e253ceb72e4c4b7f7b509c5"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/10729.tga",
+   "bytes": 32812,
+   "sha256": "656eef676d5646846b746329dc726bb81e23aad191aff357ed44ccf233a78fe8"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/10771.tga",
+   "bytes": 32812,
+   "sha256": "1baf69ff0fa9c3593458e39444e599991791fdf49e824189411b2fed6c107bc5"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/10798.tga",
+   "bytes": 32812,
+   "sha256": "ded21f42aa164ba71b614ecf7e54a9631dba8db4cddf3456bde0223d7c86b058"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/10901.tga",
+   "bytes": 32812,
+   "sha256": "045b38f32ba71b5204bb36f5990f97ad8567da1aeb828f0ce507e14dc53b21a7"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11070.tga",
+   "bytes": 32812,
+   "sha256": "afc5f1b7897d66a289cdf0a4e8ba5edadd002bbf858f1722ccfa266c1a9666df"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11072.tga",
+   "bytes": 32812,
+   "sha256": "9635f458100779dbe7ba890b7196929dd561b3496d8ef68be2f9db3c35a77722"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11073.tga",
+   "bytes": 32812,
+   "sha256": "e24ad2be951fd64280b08edec865212c5103f2bca54414d9d9847341e3408b86"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11121.tga",
+   "bytes": 32812,
+   "sha256": "5039755901f14485c14531fac9664c7fb85bf681cc9884e45346d17e8c732ce1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11165.tga",
+   "bytes": 32812,
+   "sha256": "b1b8348a636e9e563afe04f89f8a833aadc1a806df30d24ad43691fe740f9d12"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11172.tga",
+   "bytes": 32812,
+   "sha256": "cdc46dae9da03e09f909e976f8c93ac480f4003d5065bc2542e254f5a18ee3e0"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11179.tga",
+   "bytes": 32812,
+   "sha256": "8d9b962782608791b7f7bebb969761dd87208c0163d696e1f0e06b963e65a1c4"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11256.tga",
+   "bytes": 32812,
+   "sha256": "54c6182facb0810236bd1bec7402887e328d6772af0ad92b3577c046e516300e"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/1126.tga",
+   "bytes": 32812,
+   "sha256": "5f593f780f6635558d3bb8bdf0d592b54d0b0c460c54ebf39f012ed1a253f3de"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11268.tga",
+   "bytes": 32812,
+   "sha256": "553e73986e0ca8e289ac3366b6725e8d68a5e4289b4388cdb2534dc06a7fe7c5"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11270.tga",
+   "bytes": 32812,
+   "sha256": "f41af1e84dc5558845f98ada706e10a2ac37f2d688ff883d6758544738db958e"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11288.tga",
+   "bytes": 32812,
+   "sha256": "6547d99dd0e4b5d02dd1e27b67adfdfc18567af14ae5b2946091930fa8158d38"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11311.tga",
+   "bytes": 32812,
+   "sha256": "e7a4c30932a7fcc7aaffe27ece5d0f1c05981e96a4664b9e83f99b84df1d5023"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11335.tga",
+   "bytes": 32812,
+   "sha256": "fc7756d75a7f2280052e31430c999d00973b187f9bb92749c579e88ef843761a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11343.tga",
+   "bytes": 32812,
+   "sha256": "ecaa05ec1a584f0eb976a51c7e4763d57da35bc780af7132680ef9d08f69d0af"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11380.tga",
+   "bytes": 32812,
+   "sha256": "d959da0781f53251d893449a30e170e68d077470fee4ecb21b15b1b1e1c0c9c6"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11396.tga",
+   "bytes": 32812,
+   "sha256": "9e10d07323d0b78f5166fcd22e4e8c4196cb2fc5103a3f70b18852350c89e864"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11429.tga",
+   "bytes": 32812,
+   "sha256": "f5143ec96d26d9fb1298550b57b020239b1ca160cf4ec2e5e6fc82fd8a14ebd1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11492.tga",
+   "bytes": 32812,
+   "sha256": "80b0abc435ab2ca092d5840ae46de6816869c6ae5ffa82483549061fc13b73af"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11537.tga",
+   "bytes": 32812,
+   "sha256": "b53a0ce8d7286c6db40bb5c7f36b2c928b4a84e3241aa684ecb42e6c47fd6f6d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11545.tga",
+   "bytes": 32812,
+   "sha256": "d762254cfad819827ad0a706f696c9666cf1962e18dabc6f3071089e373cf177"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11561.tga",
+   "bytes": 32812,
+   "sha256": "873d3380f5b992bccd3b3ea15d4145312fd3fd22ed0bdb0654f981b3563c9e75"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11564.tga",
+   "bytes": 32812,
+   "sha256": "420f5863b7c5be1ab9f769783195683141cf304cb5f6deb2d362963abb8f5700"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11565.tga",
+   "bytes": 32812,
+   "sha256": "5bc72b25a76a6225d16cc2a62646c242be966c78cebc544af4a93b9749084415"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11583.tga",
+   "bytes": 32812,
+   "sha256": "935002b8d63d503fee6670196cda148a6f2a3e667dac6664e4df2a75be3ea188"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11611.tga",
+   "bytes": 32812,
+   "sha256": "40b086fc3e701e5903de07ec0557503d22ab7b27256af05010851dd07be18bd8"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11835.tga",
+   "bytes": 32812,
+   "sha256": "7794609a1e1285b31f9b80ccc462fc20fb57c20a5516927ac0ee56929b2d0981"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/11986.tga",
+   "bytes": 32812,
+   "sha256": "c5ec6789b7f21c7213a975f069f5517a711980659302171409fbfe4f43039cb1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/12029.tga",
+   "bytes": 32812,
+   "sha256": "be7ba53695b797a3a2a502682c2128d40a0523180355fc2aea30387fabbf3d11"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/1204.tga",
+   "bytes": 32812,
+   "sha256": "70eb605d7d2915fb8a42cb733aa125f5f40e5e820b7c2ef864c931a8d46b6ed3"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/12073.tga",
+   "bytes": 32812,
+   "sha256": "1353c3d333e5580421fce501dfe6ba33b5bb117df1c1c4da63b31c9d69e59838"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/12110.tga",
+   "bytes": 32812,
+   "sha256": "dfdf188c16844fb48f12a8af2edc75e47a6d9f1307966a32b5228fcbae05d400"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/12129.tga",
+   "bytes": 32812,
+   "sha256": "b078bc0691985c971c0742fc4dbf5b71be8fac6102bd3bee93fd00daf7cb0c0c"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/12162.tga",
+   "bytes": 32812,
+   "sha256": "9354d3e6d67b7cd167beefc56208689c295d484811a0b9685a2d567806a17cfc"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/12292.tga",
+   "bytes": 32812,
+   "sha256": "fa57f5d2965c2a5cb17caf6ad88f92035daa5a01c1968995ff61dbe6cca5bba3"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/12293.tga",
+   "bytes": 32812,
+   "sha256": "533c1995d5c9f7a3f59cbfe3750760465867cf3f4ebb1ee86fe729417cda4f00"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/12334.tga",
+   "bytes": 32812,
+   "sha256": "2792685de0f87f5b9f8867b35b4ee56de27e8509699ed10b70d12283e7664cfa"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/12350.tga",
+   "bytes": 32812,
+   "sha256": "ee84f9d10145d1c55e89fe042252a9b40acd20b2bf16f77006ac6a4942c237a0"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/12389.tga",
+   "bytes": 32812,
+   "sha256": "2f9f136a5cfa6c1ae861dac366035e17dd39dc0fc69ff5d2b3c6e7136e846e02"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/12818.tga",
+   "bytes": 32812,
+   "sha256": "349232975684ca1ef8201d0cf22313abc1cfb9fcb7fa7b79b6aa79f0b5a08bc7"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/12822.tga",
+   "bytes": 32812,
+   "sha256": "8fac33047bed2991a8c0d67f407740958ec9b34a09244491b6cac2fea7d87ee2"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/13030.tga",
+   "bytes": 32812,
+   "sha256": "5070220220b587c52aa76d40f7f2da74e915b2c5531b4ac977a1c812f5a7ba66"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/13031.tga",
+   "bytes": 32812,
+   "sha256": "e616bf70a22380ffea7d928aa3cff17e89a1db4a1f74509f44f5b67161bc4a36"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/13032.tga",
+   "bytes": 32812,
+   "sha256": "0a037b31c25668c82fdf33bf13eb2362acefd9d1239db3dc5275203370ee78dd"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/1305.tga",
+   "bytes": 32812,
+   "sha256": "9662e3f7839b866d5333d58fb6e28fee4ab7eaef34d779335bd1cc580874bb7b"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/13109.tga",
+   "bytes": 32812,
+   "sha256": "c250b4a3a856e62b1f31ce09578700bd63333202d168f8ebeea8963b894073e1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/13589.tga",
+   "bytes": 32812,
+   "sha256": "d3d47aeef2dbbc249be772775fc8c235da6306fc5cccca72aab65d2d1bbe8b7a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/13992.tga",
+   "bytes": 32812,
+   "sha256": "36fdea83b4c66c5acd2eb2dd900f8d75911f9c1d3b12b3aaab6f1db95f85778f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/14173.tga",
+   "bytes": 32812,
+   "sha256": "666010463c647690fef66b8b2e64f9f358ffb175759b039144162d7153615994"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/14308.tga",
+   "bytes": 32812,
+   "sha256": "f102b8fc333af6c29711333759e80bbe1723f96e846d444788f0da6b2e05486a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/14367.tga",
+   "bytes": 32812,
+   "sha256": "29690ca0ba183a84576736320ef100c3570cef5a824ce9af83bb9e2ed8311334"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/14383.tga",
+   "bytes": 32812,
+   "sha256": "acdbb2b2ca3ad1a656188cb8fd9ff7517b19df17c1fac1a093e7d7e6725c0d0d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/14384.tga",
+   "bytes": 32812,
+   "sha256": "f052f73c33b84d9e2e6f49e08be0696f5253aa4099e625e5b6448167fc29a0ec"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/14403.tga",
+   "bytes": 32812,
+   "sha256": "cf36070cd80938c124e49b7e2bcdafb2506362380c115034d135a8751a5bb486"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/14416.tga",
+   "bytes": 32812,
+   "sha256": "7231f3d4f08a60602cd6b15c8eecd394c116c6c9c657bb3365d972606e225a8e"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15216.tga",
+   "bytes": 32812,
+   "sha256": "cea4c61cfaf15e4014af3975bcfefaa56fece445693c4e590c5cf02feeb2a149"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15217.tga",
+   "bytes": 32812,
+   "sha256": "010e5c45fc381c4e18a276dc9ea5ed7ea529cffb9912ab6f66a6ffdbf04d8c13"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15218.tga",
+   "bytes": 32812,
+   "sha256": "3a2689b651f0de258c8a5e12fc7156f9685d2b399e24cf7e1733b448ec140bfd"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15219.tga",
+   "bytes": 32812,
+   "sha256": "5594ff42582dd952cf1ceaef89d82a5852c8aacb1c8e2916c753c4447a5dc6d1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15220.tga",
+   "bytes": 32812,
+   "sha256": "9cf4b34253a0d047175d6516e4cc73f1c9803f1fa5a5c8b0415f521c430cfdef"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15267.tga",
+   "bytes": 32812,
+   "sha256": "5119afa3b1949adc65fabf1435f07fa0b1843d7641ee335bf511659584360d73"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15288.tga",
+   "bytes": 32812,
+   "sha256": "7893a28d012dfed726c39e079ca5abebf9310a449dd48f241d3ae69f5155ad69"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15295.tga",
+   "bytes": 32812,
+   "sha256": "19af51c46e85726369fd01d85307958d6353d3a448de7b98ea28889b7cbcb18d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15345.tga",
+   "bytes": 32812,
+   "sha256": "235a3cdb32b2eabca51505220da5b252ce733bc6efa0a9fa48fc90b98e6d2553"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15363.tga",
+   "bytes": 32812,
+   "sha256": "8178bd0c65b9a620e8ed8a167da81ef2bbbf210e53b9ceda9438c98018e948dc"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15376.tga",
+   "bytes": 32812,
+   "sha256": "9dc198d5258fe65ec349508649c37c441d735d6e03878a8e4cad3512e079b649"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15392.tga",
+   "bytes": 32812,
+   "sha256": "4da18a2d3a24454674433c94e951805f964b9a267342e851291eba2a8238e4dc"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15431.tga",
+   "bytes": 32812,
+   "sha256": "08eecc422fb4cbe0e6c5a3b8ea3d3338fc30a98fb9013768a71d328c6c4cd488"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15432.tga",
+   "bytes": 32812,
+   "sha256": "10c462bb939ab2f2b4b64c2738381b8914545df2f64dbb7ca61fb6e30b523d6a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15509.tga",
+   "bytes": 32812,
+   "sha256": "c84cf6b1bea4fe5b324b87de9f541fb6dd2538625a6edaca7f98b031e7d8e71f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15583.tga",
+   "bytes": 32812,
+   "sha256": "e9f0fc0a082ad628f1cb5a06cae3577f008c487e37d098a2f3528446cee1ca75"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15654.tga",
+   "bytes": 32812,
+   "sha256": "409293bce9195138d63753b483d5bc94ad0afd0fa86581fb1ede59bc13266f95"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15658.tga",
+   "bytes": 32812,
+   "sha256": "d1c9bf81309f648b0ef4af9f04802adebf8d78dff8cc7a028031fe47594c6af1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15686.tga",
+   "bytes": 32812,
+   "sha256": "2d5bd0e206edeb06b1547c5a18770db627a3111df026a628e1e4de9f802f4dc8"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15739.tga",
+   "bytes": 32812,
+   "sha256": "76f40e5cd501f6927d9eb904505169fd310972947dba7db03e8e244368426d4d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15742.tga",
+   "bytes": 32812,
+   "sha256": "4fa8f4b5578b11c32679dac21d30f2d85757098ab1964b6d7b90db14d80aa881"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15743.tga",
+   "bytes": 32812,
+   "sha256": "1baa0371c60834013235b3ed7f62ac8b054f6cb699f3d3501867449d5e75427d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15761.tga",
+   "bytes": 32812,
+   "sha256": "921e5b195456043cf0438166ff61ae3a18a883f057ba48e62883e299201d2ae6"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15787.tga",
+   "bytes": 32812,
+   "sha256": "1f8aade146546d28caab379fddb1ca6bc4f61433aca92cd7ad076197e3e9a6e9"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15928.tga",
+   "bytes": 32812,
+   "sha256": "317dea1d6e3ebfd39b441afe2705d2f4c37743f51eb091fa76dd49dfa39714ef"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15931.tga",
+   "bytes": 32812,
+   "sha256": "7dc225b8026f0f7f8269a76e6f19cbe8ac23e68a17935629bf81f96d83bc4fae"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15940.tga",
+   "bytes": 32812,
+   "sha256": "2b5e9306e9cbc8d3567302bf346f9872e56e6188704a65a804d8304bfcc953f9"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/15945.tga",
+   "bytes": 32812,
+   "sha256": "156903219e1b8b098d88a6bca36ed459bb44e667e75897c63c4bb708496076dd"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16033.tga",
+   "bytes": 32812,
+   "sha256": "65e54d33d91762aeeee2b3ad6f7018440f40a8efe69e17c50ab9247982599ec6"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16035.tga",
+   "bytes": 32812,
+   "sha256": "2dfbb0983891c2503676f68ce6730e40fe27854f305e81de42242112add60fa1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16040.tga",
+   "bytes": 32812,
+   "sha256": "cb56a57b7b17fb9ce6fd1ed1368e7d1b4ae4ae3ba3e7f452da4beb82abe542f1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16064.tga",
+   "bytes": 32812,
+   "sha256": "b745c9b43586b9293af53cbb5abba453ac85830d6f76cd528403bee22baab5ff"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16110.tga",
+   "bytes": 32812,
+   "sha256": "98b65d8633cbd2bacb5bd1d03477789f9eec30f2149e4d6be959d64bc12a5b30"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16137.tga",
+   "bytes": 32812,
+   "sha256": "134378dc6f2dc36631b0e0be768965bb8b94d925c5db01ca2ab98ae363da747b"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16174.tga",
+   "bytes": 32812,
+   "sha256": "00e5a68fd3047760def735fdabd179dd74834f55d5c5bdcdf37a163de31dbce1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16198.tga",
+   "bytes": 32812,
+   "sha256": "797ff745292aecbca389fef3aa1cf34a0b968366ff96f0def66a0f5ee0056358"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/1621.tga",
+   "bytes": 32812,
+   "sha256": "056842be0a5d161bb92a1ac0d8eca5033c92d5cab66176bf2ae9e9c23b88caa0"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16279.tga",
+   "bytes": 32812,
+   "sha256": "4bd370f78ffc5e639fcdf417f58bcb526c827c9b35e45eb5bf4c052c5f2d23a7"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16309.tga",
+   "bytes": 32812,
+   "sha256": "401e00b777032cbfc7c1607a160530dcb762781fbba145c03a094e3a66a892fa"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16540.tga",
+   "bytes": 32812,
+   "sha256": "bc60cf7ce295f598f7a7464dfe5bcb77bd33beb446f56f5eefebfbad37eff173"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16582.tga",
+   "bytes": 32812,
+   "sha256": "0b7aa5569834f9ff78fbda38c878f5f94749ae3c6a3f5549a63d9a21f7f4cc2a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16590.tga",
+   "bytes": 32812,
+   "sha256": "de53e5449df937a7a26cbb82c997a98aecba6d73f7be840d58656c125af8420c"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16616.tga",
+   "bytes": 32812,
+   "sha256": "aa3c2547ab7470578d247f9ac50c64a83f13896cc46e2d07ed76e25a4ed88364"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16621.tga",
+   "bytes": 32812,
+   "sha256": "a2f3f328922660cf14aea9a55a27b81731733fd54eb923370c3090270057cf43"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16628.tga",
+   "bytes": 32812,
+   "sha256": "e9e5c7eb72f2562822cb66d4a2f984d20b026df6013282dfe1cd06af18592b7d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/16958.tga",
+   "bytes": 32812,
+   "sha256": "119eb9fe27d57c7ed8f96911559951f8ace77dd65c7121d8207be6de69e93653"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/17153.tga",
+   "bytes": 32812,
+   "sha256": "87564becb80c83b808e760f78dd275917de3392876f28e54fba62a705494528f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/17228.tga",
+   "bytes": 32812,
+   "sha256": "120324e7c9323899b36b8f28030c50a9bf3a3c4a4f9cf46ccb72b56c012cc016"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/17386.tga",
+   "bytes": 32812,
+   "sha256": "e957da2abf9a7a61cff1cfd68179c3274fe9ee623e71101056042df120bbb82c"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/17387.tga",
+   "bytes": 32812,
+   "sha256": "3050374444fa275e3d066313d56c66e4810a6a7fdc5167438c7a2cdff7dded35"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/17444.tga",
+   "bytes": 32812,
+   "sha256": "a364582441eff00faad0e9932cd536132ac688efa9a1c08e0d52f6130f7c4562"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/17528.tga",
+   "bytes": 32812,
+   "sha256": "050a9129a4ed5472252d1cf4a88fab2b84f338777f855f022b8351f21e8e4616"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/17715.tga",
+   "bytes": 32812,
+   "sha256": "d89bdc91af2b3a6ead0c982f0ec8250dcbab8fd06c7a0b735511002af259119d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/17725.tga",
+   "bytes": 32812,
+   "sha256": "c904e3438990425f75e3d0d5fab27a14e61ea847cf77a78175166702876f9c01"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/17728.tga",
+   "bytes": 32812,
+   "sha256": "137a5de129d9a6bcef3a23b9c451151e562d61fcfc7a33767751e735ebcad79c"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/17729.tga",
+   "bytes": 32812,
+   "sha256": "7167fb7e3b01fb5044e5d060668cafd93dad2155706868e6a4340ce10e4cef0e"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/1773.tga",
+   "bytes": 32812,
+   "sha256": "0e4a68483af8e6b522d4a39596f941e852026c2169f5118727f722cfde51b426"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/17886.tga",
+   "bytes": 32812,
+   "sha256": "a0ae34040c4f32c59e9bd00af34606f514045cc89588584c65928fac1227b301"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18031.tga",
+   "bytes": 32812,
+   "sha256": "1288a4c9f816eab3a01096c646b58bf714406bd39cf7e424db47a6628175d6be"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18058.tga",
+   "bytes": 32812,
+   "sha256": "ffdb6081cb52888006ec2572c1ab46df8767d02ff6f5312dee0bd10bb52bd711"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18062.tga",
+   "bytes": 32812,
+   "sha256": "2697bb5e77b03c1a094f90e401bb01d2056aa85466f9e3eee405969e3103fe2e"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/1816.tga",
+   "bytes": 32812,
+   "sha256": "59c78977354aca448d552f60e9ada22187beb4de0da7ba543582ff71bbcf7067"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18194.tga",
+   "bytes": 32812,
+   "sha256": "cf155469d3cb672cbadc6036d043d4a965a591beaf86a8678385bff4911701e7"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18224.tga",
+   "bytes": 32812,
+   "sha256": "88dea44f36be70127c776e2a3453c36e9beaaf6411133d11d381e08e06509c72"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18236.tga",
+   "bytes": 32812,
+   "sha256": "eeeb8516e11ca5dfb54b770966a35edc9c3da4b6afa13ee7e1babf1629989b00"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18237.tga",
+   "bytes": 32812,
+   "sha256": "7b5a4fb73b3d5d64497a6467eeff666d02503fd890eaeae377e019a904cbd860"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18239.tga",
+   "bytes": 32812,
+   "sha256": "cf8a1072df6aca202d50648f020e77f7ad53443dde95a72470e47a05ad9f1ab0"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18369.tga",
+   "bytes": 32812,
+   "sha256": "d83d2c512261ce69943d9b0dfd55e04ed6084e66bd7236cbb5db3c70704a3db1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18407.tga",
+   "bytes": 32812,
+   "sha256": "e2281b386016db398fb650491cc0ef8870204934a118393f2396e2d58b952536"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18526.tga",
+   "bytes": 32812,
+   "sha256": "1c1e0edfed4f69696bc54f1536c82f45f7bf15a646450d2e3004db3a03d0784a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18527.tga",
+   "bytes": 32812,
+   "sha256": "92486b9adb9c58945ea1de4bcc58a1addffad1f14e745b2daf4bda3dc2c8cbfb"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18535.tga",
+   "bytes": 32812,
+   "sha256": "18b0e10a11944ce33e1cc97bff61501ff983e2546245e6617f1133b1f418e831"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18570.tga",
+   "bytes": 32812,
+   "sha256": "2dbc88d21db3cd2de100973b55fb897df8f7fb84643fe7b1d5005a03585ca1d8"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18636.tga",
+   "bytes": 32812,
+   "sha256": "4ed7f117a40ec4c4e9c077f254957c07e115eace618f0ede5cdea5cdd706c028"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18638.tga",
+   "bytes": 32812,
+   "sha256": "48169834307e99bfce8cb68397cef1d9b0c47de9d9af98de7f79f72028318490"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18649.tga",
+   "bytes": 32812,
+   "sha256": "11d478f497392745f93b60be86332c47afba9419f34750502e4e423e1f69bb06"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18698.tga",
+   "bytes": 32812,
+   "sha256": "3858dda47df9ab4e7cae0f463ec25ceb4f62936b439a44b8da31d06a70b4d0fe"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18821.tga",
+   "bytes": 32812,
+   "sha256": "2774bcc64b20d08948d03d389093ce72cbc7cca7a6a30d53acfb19598faf8472"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18839.tga",
+   "bytes": 32812,
+   "sha256": "8ea24d5df18f49db65ba048599588520bde8cad12511363314774cea32c7b8a0"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18916.tga",
+   "bytes": 32812,
+   "sha256": "23527c26c1091c67b739efa4e48353da79d9636f72484939e0a0d37fd263527e"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18929.tga",
+   "bytes": 32812,
+   "sha256": "2e354bd1502ffe13371c30dabe4364968d14af923d17c403770050b2ff6aa73f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18945.tga",
+   "bytes": 32812,
+   "sha256": "449ba85e20fb5c37d4c820b4403f79c8a796eee221bc2f13e643cd2e34b7e74c"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/18951.tga",
+   "bytes": 32812,
+   "sha256": "df8390a343f769c658976ca35d9b491277e94f00a4feb151c2e2982b055ec5a1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19045.tga",
+   "bytes": 32812,
+   "sha256": "178dd1a25647da6da5c475a8a5a06fcd89c3d253846da5da2724932219728cf7"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19066.tga",
+   "bytes": 32812,
+   "sha256": "6921934800a52a4abfb3f49069d65498d02a89dfc6aa11976f1a6ac1faaf3780"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19135.tga",
+   "bytes": 32812,
+   "sha256": "e9dc6acab1c574f1a1e28b9f731c45904e55316b0dcec1faea406a1f3c375d5a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19162.tga",
+   "bytes": 32812,
+   "sha256": "abf1eb2cdc554067696fcc512a0f8a48aa0454f8ccb99382058c5e69738456fb"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19166.tga",
+   "bytes": 32812,
+   "sha256": "30f8a3fae4a4c1a90342ede8bd15f243e9434b2b803f395f6b54a0051edf6604"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19274.tga",
+   "bytes": 32812,
+   "sha256": "f8506818f7bac84a116978489c3a7ae548309b276e0aee23ca5c6b2d7c8d4ed7"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19332.tga",
+   "bytes": 32812,
+   "sha256": "d60ca3692ae8f1a01e3121018dc1288a62c9a629d31c423353320cf565cbeb32"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19372.tga",
+   "bytes": 32812,
+   "sha256": "d7e3335a4230f8e093644541dae3322d14bed5714ea12ff098ea1c2598fb8cac"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19438.tga",
+   "bytes": 32812,
+   "sha256": "a823364da0064b7bc3deca2bfe05479cd5f85775b33e94f807e5b7f5f1800302"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19780.tga",
+   "bytes": 32812,
+   "sha256": "84148eefe57aa54ca1fb23ef2d536e110c5cb6500df550fe42dd3fd0bee334d2"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19799.tga",
+   "bytes": 32812,
+   "sha256": "515a43beeb838368ec6c34b0c3113374c4ff05fb5ed01cbee14b35564e0a14f3"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19882.tga",
+   "bytes": 32812,
+   "sha256": "39bf4cb347ca51145fb106684c427ecf12491ed645b2b81c4f403bff798973a3"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19888.tga",
+   "bytes": 32812,
+   "sha256": "0c9d2f21d429aa214c90c0252823277c4b0018e709b23b0c0610a4342e748d02"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19943.tga",
+   "bytes": 32812,
+   "sha256": "ae2e2161193727f99167c33d8d8929a4efadf5f29f1d77909c9d7d1c31ca880f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/19977.tga",
+   "bytes": 32812,
+   "sha256": "0e8328a6de9a9ae0bb1fb275bbf4553d3013c3d29828f35cbc9f21fbb117e3b9"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20023.tga",
+   "bytes": 32812,
+   "sha256": "fe53bb4755bedae60ac9a289a65e9c06c5fddf18d96ba645cbde8ee84db807f9"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20033.tga",
+   "bytes": 32812,
+   "sha256": "4b5002b0f702fd932f8e03dd5c84cdc3b5505d77bcfe623e0797be0fb862bbfc"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/2007.tga",
+   "bytes": 32812,
+   "sha256": "09282330b2b71850e080dec7a40d1c70a4faf411c56e834023e843990b9a0cd8"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20162.tga",
+   "bytes": 32812,
+   "sha256": "bdb26e55ab72253168ae739733e42ddb254d8bea2f7337ef7ee9e74ed12db8ab"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20180.tga",
+   "bytes": 32812,
+   "sha256": "a8e923b6989d16712e03bc640af08bfdd36509f6234de0452d6e44c44b5fc23b"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20216.tga",
+   "bytes": 32812,
+   "sha256": "23ff02ea4ea2853e9d0ce568f8b4cdcd7f2c91a30c746df7f375aafbb7bb4b0c"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20235.tga",
+   "bytes": 32812,
+   "sha256": "a89ee068ae51f638b193d09725fa2f10c80cabb28ca4a718d25583342f2ab947"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/2026.tga",
+   "bytes": 32812,
+   "sha256": "457fd6b31adc83aaf6534858bb183416e11fe3d92425e2719deaffaade1967d4"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/2029.tga",
+   "bytes": 32812,
+   "sha256": "81c084b7c6c84afbc93bfd655e0e877ecc71e14384696c0a4493ec6cd0e6b8a9"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/2040.tga",
+   "bytes": 32812,
+   "sha256": "f0506d25976b681ce3965f6f3815b5a5b532a32f308aa039a3280869bac49879"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/2041.tga",
+   "bytes": 32812,
+   "sha256": "6d9ba745e70b94e690a003a443f11fb50f5847020965f703ec198edd9d39da64"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/2043.tga",
+   "bytes": 32812,
+   "sha256": "e8a065fc8eac76054606717ad925bc5ab408d3ac6a71b4669e993f545f9848a2"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/2044.tga",
+   "bytes": 32812,
+   "sha256": "519bcac80aee5b453afc984540be3cd64d8f8cc5b50cabf58e1bd8d8e13dffad"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20510.tga",
+   "bytes": 32812,
+   "sha256": "7a570e6fae908ca1133d567ac48ea90eb8b836fb88a7de7350454a93f950ca48"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20513.tga",
+   "bytes": 32812,
+   "sha256": "12952b8dd6cc0cdd65de3367d21348d8849072ad60b7d91c6d0024194e3ee594"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20514.tga",
+   "bytes": 32812,
+   "sha256": "0d72772eff91714a96b5263ac4d0c164c9766aade804107bce5a8dfaf451ac83"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20590.tga",
+   "bytes": 32812,
+   "sha256": "3581a95fc7b09b93496323ef069adb44dc17e417d079fcb9d3a6f5b098609210"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20599.tga",
+   "bytes": 32812,
+   "sha256": "245473ed5dea9a86e92f424bd6ac26cbddcb220e3777d6e57bea249510fdd4a3"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20662.tga",
+   "bytes": 32812,
+   "sha256": "abf478a3a6bd2e05bff3953122104b0e101b0951c31c7f51d19b7a5a84100c33"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20739.tga",
+   "bytes": 32812,
+   "sha256": "fb3179f63a1b9ef0a6915e0c8a9f8349ea4a989be67296d294de779c8607bfa0"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20748.tga",
+   "bytes": 32812,
+   "sha256": "01ce497ee061f843f4bb52436174e453c06b64a95218f5096a8920c613d1929d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20909.tga",
+   "bytes": 32812,
+   "sha256": "da6665a9062ce68b1443f9ace586513cf089e42a58a3a5acb6a9c1bd06ca3d50"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20939.tga",
+   "bytes": 32812,
+   "sha256": "cf90b9f02a73098eb61f90cc8548cbb6dd545d525fd756e4fb927a2b2a8f0042"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/20981.tga",
+   "bytes": 32812,
+   "sha256": "76ff2b7671c747ebf569286b5bb702a73932a1607bb8a4c38e8e0874e2b55638"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21012.tga",
+   "bytes": 32812,
+   "sha256": "292c66980fa60d90b7fdeefbf2125070ccc934488e53fd3d0067f13088afbadb"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21069.tga",
+   "bytes": 32812,
+   "sha256": "4df099b3386e9e6e9cb5bf1112a499317cfedd9284fe7833d2a25d1e5427d68b"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21135.tga",
+   "bytes": 32812,
+   "sha256": "93fa36edbcd9830fb1611fdc6157ac5f1abde2ece94a877e74dde20d649e3738"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21145.tga",
+   "bytes": 32812,
+   "sha256": "90e2fe1270a834374a82ea54772537f64e3e687a91b91f8c9a0cae3c0f91fef4"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21174.tga",
+   "bytes": 32812,
+   "sha256": "5439027c3c1a7d0e6e3b5d255f1aa1519d0da014bed3c575a643ef5e79c2d370"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21252.tga",
+   "bytes": 32812,
+   "sha256": "909049bd13c126bc57282d0638aa4ddbfb2af524eb2737c8c9169f216f253cd0"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21262.tga",
+   "bytes": 32812,
+   "sha256": "ee5b339dbfb03732a43da1957fc70302ef09749cd6b242106400e92b942d34a8"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21357.tga",
+   "bytes": 32812,
+   "sha256": "db67cb5c294d0d8f5883f9877dc25a7a138a6a87da7da7e2429552e67aeda3a5"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21443.tga",
+   "bytes": 32812,
+   "sha256": "422be6d549ae9623ea62486d43c6a0900523a53abad755b069fd8910d08b9f6b"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21484.tga",
+   "bytes": 32812,
+   "sha256": "2877116cb84d5cb4769daecc370222d8583a421202bf18c9ecebad78be0107a0"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/2149.tga",
+   "bytes": 32812,
+   "sha256": "8a1b21b99005c823eb33a97f8f8228f770f1d0e9523be79e4409092e843fc48f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21492.tga",
+   "bytes": 32812,
+   "sha256": "be55906166a84682c8be6c327f1bf531d6a395c4d2d050e844790fa4c479c66c"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21601.tga",
+   "bytes": 32812,
+   "sha256": "045e3b6fcfe5277ddc2708375a4dc65f91cb2c45fabb465b3a7225a95a6c4ef9"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21630.tga",
+   "bytes": 32812,
+   "sha256": "af4f5edf90b5017bb008d5cc9039f97c482b044a1addc7f3404e3f14bf512e47"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21631.tga",
+   "bytes": 32812,
+   "sha256": "d4aa9efabf518a9f14b445a1205917b2b2e5c9d7f329d20cd30118e9d0ebb40f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21632.tga",
+   "bytes": 32812,
+   "sha256": "dbcb2829fc7b3c42eb60f001bb232960a201fd67567f88be1daae8f98ef86952"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21633.tga",
+   "bytes": 32812,
+   "sha256": "1876fdc683e1f29b81f7d130d1bcb51e29cb56b139a3b895d9d7f8dfab880bcc"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/2172.tga",
+   "bytes": 32812,
+   "sha256": "69ae4c6c1fac4538c4d56752ecb8d06d404ee6f9e4c2e8d2d7bcb69ef044215b"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/21953.tga",
+   "bytes": 32812,
+   "sha256": "295e0b95636fa3effe9f724e5573d0bf849b778a854a64e5bf3b68346dbd1ab1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/22332.tga",
+   "bytes": 32812,
+   "sha256": "41e8324ef0fbba78f26f836fb4495e2864225cacfd409c124752e3b386d18343"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/22596.tga",
+   "bytes": 32812,
+   "sha256": "88dca7a47840b08b573333f8f29d19a52555c838f739984d616cfcc4b29bd6e8"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/22642.tga",
+   "bytes": 32812,
+   "sha256": "59b7c12f350991d4b2ca2a4c1fc3c876beb19677a995e91b1c3b3acb81549fdb"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/22711.tga",
+   "bytes": 32812,
+   "sha256": "70a703945bd02848b3a79932618be69d74344ac14608db53599330e65259f9ff"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/22731.tga",
+   "bytes": 32812,
+   "sha256": "bc7d5f7597ab357259018799151e257498f90301167dd4b51981bfe4e02cac68"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/22838.tga",
+   "bytes": 32812,
+   "sha256": "9f16f4534f498a85bd7abb38d291b376ad36f3cae798ed695ff4db97686a979e"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/22906.tga",
+   "bytes": 32812,
+   "sha256": "bfe8e9214a64c844549ce5935c515d571626873c1b15a96bcaf27e87944a5078"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/23177.tga",
+   "bytes": 32812,
+   "sha256": "d139cc6f048d9dbe46d938293028701b34c0a3e75cc127d3724c1f1c8aedf1bd"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/23200.tga",
+   "bytes": 32812,
+   "sha256": "baf15adf42396776202dde9401374e46d52e35c98ba41f8cb418db7f4478c125"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/23428.tga",
+   "bytes": 32812,
+   "sha256": "8dffb221790a8cca6a1a155ea004ed4742ce664304b656d537a5d01bc8459152"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/2353.tga",
+   "bytes": 32812,
+   "sha256": "5ec67a4daa8b944f42d7ffb7a37118b00c58864c31d9c2bebde787ff939375d9"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/24066.tga",
+   "bytes": 32812,
+   "sha256": "66a9a9c97d4ef7b6a1f66fb657aabdc195a7305b298513125c472846064bc758"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/24307.tga",
+   "bytes": 32812,
+   "sha256": "d2e006b52d6b24a12ce1fc33f3d8d7e7ff5e96ff0fbce8e9faf17e11ec162d5b"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/24366.tga",
+   "bytes": 32812,
+   "sha256": "923714ab615294b5a6c65e835a904f8f29b7efee51fe15a1c3f3bac773e6551d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/2450.tga",
+   "bytes": 32812,
+   "sha256": "dd08ef73126d9d4b420853195af71ade543aa658965d3c2bf6e2f28a4c0513b1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/25010.tga",
+   "bytes": 32812,
+   "sha256": "93344ddf3d7491857d5bd7f0e5a7ab4a98b65f8a9972cb1cd949bca9d62c139a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/25338.tga",
+   "bytes": 32812,
+   "sha256": "6bbf35bec0166bdb5984fdd4f6facb5781f824583ab162b804e492629210892f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/2605.tga",
+   "bytes": 32812,
+   "sha256": "c8f89ecbb3b5bc3dc56892866483ebc8c79ff2d3511f37b477fe70c2f3021fd2"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/2606.tga",
+   "bytes": 32812,
+   "sha256": "5c022b5e7cef400e6cea077c52e1e0b8cc2dbd56110496a36134aaae3393bf61"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26096.tga",
+   "bytes": 32812,
+   "sha256": "56190f01bb37b09872d6860cba57c7cc21fc8b4a9992969e7f913d1b41547a60"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26259.tga",
+   "bytes": 32812,
+   "sha256": "b8ef5eba41849183dd57f4520733867e30545d60cdc01d735acc4455cefacf42"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26292.tga",
+   "bytes": 32812,
+   "sha256": "5d3ed501f850ef1934c58c54f563694e57c042d00f1954d183a5c6833e87ecce"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26298.tga",
+   "bytes": 32812,
+   "sha256": "13a490b4c76d9553ceeb23a13c0a36d128bf74a8406e75486538c0e567fa8de5"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26349.tga",
+   "bytes": 32812,
+   "sha256": "25903402ffc6c291f501304611f35ab72858f576e9bab6302b224173e336b002"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26352.tga",
+   "bytes": 32812,
+   "sha256": "c3f01e7ea51fa8cf54a9d22b3fc155cbc8678e010297b2d488d3f35bfb1709a7"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26579.tga",
+   "bytes": 32812,
+   "sha256": "12d9e625847f037cf92d54a6406e20f5b47285e77a270303af3881b162f0b0ee"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26580.tga",
+   "bytes": 32812,
+   "sha256": "ea126e43971a09e0aa8c0daeaeeb2e92d2806737390519c9c59d89cf64efdfda"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26581.tga",
+   "bytes": 32812,
+   "sha256": "bf9b882675f920f3118e821a40ffd223baa278f14af1b1bb5408e729e67bf12c"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26628.tga",
+   "bytes": 32812,
+   "sha256": "fe6365a794c0286ccddfb0890d51d028c3e1a57558628e8ab263b707db2aa4eb"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26644.tga",
+   "bytes": 32812,
+   "sha256": "bf433e7aa329292d8c11219f5a32323031f4fd822e0dbdedf3d2d029bda69ec1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26657.tga",
+   "bytes": 32812,
+   "sha256": "26936a024d670047d739540bdfb9c18573149b435ace3eedfceb3f3b01812062"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26752.tga",
+   "bytes": 32812,
+   "sha256": "5a943c823e4d8ca7eccadb485f4550f89b32e9f4ca50e8d81fba7606e7c1a14e"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26776.tga",
+   "bytes": 32812,
+   "sha256": "b22a485b6b2e8f979879d97f26e21c5e7ad180ebb7047c9fc7a43709bfb39872"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26777.tga",
+   "bytes": 32812,
+   "sha256": "0b66de22a503c7de55c5fcd776f6edb46e60b35fae7949c5339999948e94f94c"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/26967.tga",
+   "bytes": 32812,
+   "sha256": "a765c99d97bf5d91f268fae4f5d584bab2f0fb1b8622f6ffb5f90078dc62dd91"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27028.tga",
+   "bytes": 32812,
+   "sha256": "363e4b49c822a0c1beb543eff6b6085ffa0bb6cee2d278ceeffec541797f3812"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27032.tga",
+   "bytes": 32812,
+   "sha256": "63111c68b050d1f06f494dfb9809362e4ea3a0a05ed9633d8279580bc3c7e057"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27033.tga",
+   "bytes": 32812,
+   "sha256": "d34eba0b7f6d2b081ce10a2e65c01479afb4265bb8bbd9334ae0678f295c26a3"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27034.tga",
+   "bytes": 32812,
+   "sha256": "0c0cf23e29436599483809637dbae1d798acda72895c83e917a09424d3f112ef"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27035.tga",
+   "bytes": 32812,
+   "sha256": "0bfa9d913142a34d6c1a69f2dad7b237573375d1be4d26631657773b3e47b97a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27039.tga",
+   "bytes": 32812,
+   "sha256": "62a3c1021873da9869e7aec5a5b2f379c11af35f7e90d2336d9643133c8fb0f1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27059.tga",
+   "bytes": 32812,
+   "sha256": "59aa61af8a1810b7ea4a189c1107cb54feecbb804fde747461ccdc89d5f9cb2d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27061.tga",
+   "bytes": 32812,
+   "sha256": "e504009bb023ad6c6f74385bd6647328dba58a02522f7d8d081fac0cd3319572"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27071.tga",
+   "bytes": 32812,
+   "sha256": "e20190c42f2b4da2e0a4474da3cfe5f7879252197e8a244140835b9d4e710ee8"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27082.tga",
+   "bytes": 32812,
+   "sha256": "f6de63774696c3d16f7bf7c3aea128bd94c640a6c8dad17efa90bd0578dd786f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27108.tga",
+   "bytes": 32812,
+   "sha256": "3cc8818237eb3fce6341ed6568071a435523c55ea1f98e4c4433b6b6cabb37c5"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27301.tga",
+   "bytes": 32812,
+   "sha256": "809a1611846b52441500cc25dee6e0da69839ca2850aa24dce1589bff56d2e2e"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27394.tga",
+   "bytes": 32812,
+   "sha256": "bce90e394eb48ba126f110d69fb518927ec17073e687dea85c2ff780ab912af6"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27406.tga",
+   "bytes": 32812,
+   "sha256": "4daa7964b713dfeb2c310e38a94c113b81179b76b7b99eab0ea6caa79cbe769c"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27407.tga",
+   "bytes": 32812,
+   "sha256": "6e73f516d3b61d41cd0bab640461da5a3a6568790b132375b0428400095efc25"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27408.tga",
+   "bytes": 32812,
+   "sha256": "8875cc2ffecb9d6bfa17ad7f1fc27368ab7095ec99fadd810a12c2dda638ee3e"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27418.tga",
+   "bytes": 32812,
+   "sha256": "0c1b78776f63ddb2fac25e90a08b7d10ba421cb39d254af17fbfc64c70fe9de5"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27419.tga",
+   "bytes": 32812,
+   "sha256": "a0b7ef3f29c642bf9b020976bc2d40e47f91c231cac5004576dae4427fe24e90"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27421.tga",
+   "bytes": 32812,
+   "sha256": "4acc2d0c62159f20e67a642f98acec50d48826a8d9998e4d382d4fe6d4b7837a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27422.tga",
+   "bytes": 32812,
+   "sha256": "8bb1962a8589ea31d66f8452f58f8f85e13817a627b70ba98b9d9dfe96e8c901"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27483.tga",
+   "bytes": 32812,
+   "sha256": "3161bb952dde9aeb04b04259c2f94ba9e4670fda011887ecd0e5fe087c17651a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27484.tga",
+   "bytes": 32812,
+   "sha256": "6ece3287218e89020a372e86048d869afbb16fae637ab55a2854f180b154e1a7"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27485.tga",
+   "bytes": 32812,
+   "sha256": "071c47e263ab8d59eaa3183192c6eb0184d209bb50ce8be1ac0441a919e9f0dd"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27488.tga",
+   "bytes": 32812,
+   "sha256": "f39baff9c6bf91970902f87399b5c3fbff560b1b0f36acb1bd29d5f884985700"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27508.tga",
+   "bytes": 32812,
+   "sha256": "bf474a539fc9c93f3abac497a03347f194cd47ed642b7bef3699b665723f1537"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/27856.tga",
+   "bytes": 32812,
+   "sha256": "19d25bbf7256bc48025e9d46eb5f9bdedc2e5582bffddbf8f85a76b18e2a33e8"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/28019.tga",
+   "bytes": 32812,
+   "sha256": "a6ea1c21ee1450613a91e6ed3e5dc7f5ea3abf3f10fe5842258473b12679139f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/28133.tga",
+   "bytes": 32812,
+   "sha256": "2366da74718ca13fbda3d3ef61d7184046433788374be85f914a52c1edd62c7d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/28281.tga",
+   "bytes": 32812,
+   "sha256": "702435c6fd41fc8defe4b56782782a3fc4ca8d488a0e4d9171a03c321b2f3a6f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/2837.tga",
+   "bytes": 32812,
+   "sha256": "07184f778ecf4fb2cbf8860d4a46cd1baf4689898d0b2546c76e35148a0ce398"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/28548.tga",
+   "bytes": 32812,
+   "sha256": "cc55b3f0348ae0dad88bf20caed893cf7245f0c21a88f2db1e0daeb8de283c52"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/28611.tga",
+   "bytes": 32812,
+   "sha256": "8cf544b99ba5dc6428a91bdd0a732b17f78c0cdcab53a606018468cd7714d97e"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/28638.tga",
+   "bytes": 32812,
+   "sha256": "dd4f5e52c5a81b32e0a347356d1c3b7ad44602e7ab60bc427df729bce6b58b1a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/28651.tga",
+   "bytes": 32812,
+   "sha256": "ef1c81189c4111e60bdcc26a69105c9f530e898e04d4601d39f8c685a9f97a15"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/28787.tga",
+   "bytes": 32812,
+   "sha256": "0496cb183089b9a971518e6bb803193bb2b460396c2585c6dc2d2546af0e2730"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/28817.tga",
+   "bytes": 32812,
+   "sha256": "84d013faa566d20e24801a4338a4e5ccb1e79a986a0dffe17e593aa2da2f4f1b"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/28831.tga",
+   "bytes": 32812,
+   "sha256": "ab45eaa7d5c0c6106d3af0f8af91a6af2b44cb11e16e070c66b57e78b2da7cf0"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/28875.tga",
+   "bytes": 32812,
+   "sha256": "5c684f80fdf0b4230be671fb9e4c2d4e025ab9a36d20b3b8a20d54b974c4f0af"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/29185.tga",
+   "bytes": 32812,
+   "sha256": "dffde4bd7172d6b22cc75c09e0bfdc231a528cf70553e4ca155cc321262c9e11"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/29267.tga",
+   "bytes": 32812,
+   "sha256": "6df58d1d5a6a82ac72d3a5fde30b3141ce08365a2eee854492ed4ee5ce9e04c3"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/29268.tga",
+   "bytes": 32812,
+   "sha256": "4683fa6052fa3cf9bd7ba4fdf4a5904dac617fe69d98f4222d0874d9005bc9ef"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/29524.tga",
+   "bytes": 32812,
+   "sha256": "c6a72ff0654f8e2f10c7d4b1441e96a9cbf598aa0dab23c9ba7c8f3ac631df7e"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/29615.tga",
+   "bytes": 32812,
+   "sha256": "b2a1edfe14a0ef81fce448048368a9b1fa0d3d69390a317ff9664c42e24c3f51"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/30148.tga",
+   "bytes": 32812,
+   "sha256": "fe35868e74af73a34e7c1c891bece0fd4371f06d252ab10a8568674520afe0f9"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/30226.tga",
+   "bytes": 32812,
+   "sha256": "254de919f78d7dcc424753cdfc6b014af85a41b7ef049025ead6a09499cb92f3"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/30277.tga",
+   "bytes": 32812,
+   "sha256": "9cfbb17ef27ad7e1b19202391d4dd81c355429e79509f35a416281ecca56d538"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/30347.tga",
+   "bytes": 32812,
+   "sha256": "ea9efdf203d3abc32b7ebc2de88718446b4a0c211e6aad3c323645db4e98dead"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/30362.tga",
+   "bytes": 32812,
+   "sha256": "c6d5af737569f5beb5a1a66dd40d303e8833a2564581d759120eb9ce5e2f5456"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/30721.tga",
+   "bytes": 32812,
+   "sha256": "865223156f0bad57fe612e019bb83a2d5837d86bc8819a666fae278b0b0fab68"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/30790.tga",
+   "bytes": 32812,
+   "sha256": "2d205358f765947095a14b0e84d787337ee60630064bd1cd71d96ab681fdd435"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/30843.tga",
+   "bytes": 32812,
+   "sha256": "b90ef3a797dc9674b0e438df87b53e6e2984c916f3c5696c9a8b8619c378a3a5"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/30858.tga",
+   "bytes": 32812,
+   "sha256": "e3c4d72ad8421408382656c37fc72094c0f5309a292c08ce3fb87078488947c4"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/30881.tga",
+   "bytes": 32812,
+   "sha256": "028878c7e291065111f5c19ade49763722f7536267a23b3a6d3c74c81c1eaae0"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/30893.tga",
+   "bytes": 32812,
+   "sha256": "b75485e00c43da20a77089f86ce3b8f277687e0bd59e3edefeafa865f2175123"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/30972.tga",
+   "bytes": 32812,
+   "sha256": "d7c4bbcb4aac6bc0cd08a65e7d8a09e4cc2b8d174cb3f967e2c58f74314500b9"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/30973.tga",
+   "bytes": 32812,
+   "sha256": "c51b42dae33ee50980c645bd8bf96d72a4b306e20d0ce587a62f567f3f4c7194"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/31005.tga",
+   "bytes": 32812,
+   "sha256": "a34e99040c8d40a21b21674373fb374c57e17416f5b37217ef6181c71bf477ac"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/31006.tga",
+   "bytes": 32812,
+   "sha256": "2cee512b49d62be6476a1e1f321d81a0f03f40a8870e7240aa85ba86ab0e582f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/31089.tga",
+   "bytes": 32812,
+   "sha256": "4ea1b87e9b61db7e6d7421d6ec8ae48344f59e06a91108b8280074ca2af407c6"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/31119.tga",
+   "bytes": 32812,
+   "sha256": "f943b1a2952241b308649d3a3ba6f3d5cfea92827401fb5907333213cdb50ac5"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/31165.tga",
+   "bytes": 32812,
+   "sha256": "017aad6a418f4573bb08ef911f640e40cd35715f05dcadb22cdbd5070814ce0d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/31577.tga",
+   "bytes": 32812,
+   "sha256": "1f23877feba9490f255b686843ac9df51db87e5845b708d60dc284a699ef5170"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/31761.tga",
+   "bytes": 32812,
+   "sha256": "c716ae495c5445160ef928996ffb80aa382285c3cb57f620f563dc5c8ca66ddd"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/31952.tga",
+   "bytes": 32812,
+   "sha256": "23578f17b9f20d119fa5c3d4e993126acd3af527f4146e6e41bc8a3f1bee3f7f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/32179.tga",
+   "bytes": 32812,
+   "sha256": "2c5fc163c21725f8475801e0302f1a4e8d9dbcc83f4454fcae0adcf2d5a38e83"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/3222.tga",
+   "bytes": 32812,
+   "sha256": "471082fa251509ac028a77e10352c63b5198512265607f80ce76bc3907e99f72"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/3250.tga",
+   "bytes": 32812,
+   "sha256": "51c5489cb131ff8fbe4810abbb6123b11f9d1645fb0928aca51ef431d2eb6108"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/4088.tga",
+   "bytes": 32812,
+   "sha256": "4d079352038bcf4eff19c28be9cdabb0e6863ff934e583ddd9d115fefbd5c9c3"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/4203.tga",
+   "bytes": 32812,
+   "sha256": "d769fd47887e7f436cc5ee5c5843a0c7ad76839175fbbfce6cacd934bd138427"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/4213.tga",
+   "bytes": 32812,
+   "sha256": "d6d4caca7ce4f6bfe1a31d98e2953c8c279e3220503ace9525defc9304d132e7"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/4214.tga",
+   "bytes": 32812,
+   "sha256": "fb21ac79cee306e64f0435ca8611a9d4e909601c48b25a4dff911394bd8ed856"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/4215.tga",
+   "bytes": 32812,
+   "sha256": "e6e4af439c3845fa996b37e364e931d383a7c471faa99ce9120952fb9832ce0e"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/4256.tga",
+   "bytes": 32812,
+   "sha256": "78b78f994a2d424947790fd26c1259d9acf65bec3752a1df4944592239b3971b"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/4313.tga",
+   "bytes": 32812,
+   "sha256": "d7bc0433f4313ff3f6608b7b3265f3334d0c36fd173043f931794467551cfc59"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/4644.tga",
+   "bytes": 32812,
+   "sha256": "58593af7e4734e03ed51b07456e32d7aafe7631ea8ba4d22fb7b69e5d475ebda"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/4652.tga",
+   "bytes": 32812,
+   "sha256": "f03ef9bc3cd1f7e16f0cfa7fca441155b90456d41433f8409ff33850b058b7de"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/4939.tga",
+   "bytes": 32812,
+   "sha256": "d493065617990b11dfc4f1281315a0e20efb33fc169422beabd09a79a9f455a7"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/4979.tga",
+   "bytes": 32812,
+   "sha256": "ad8cc7dcd2bd613b39e7ce3e17ed121b17e31def2baf2cb88cad82f3b6f54644"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/5027.tga",
+   "bytes": 32812,
+   "sha256": "9bb0a32f83742d0f01e9db8539b91596e0d1f7121d1d1216ab2f788464b6a807"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/5126.tga",
+   "bytes": 32812,
+   "sha256": "050c94d0616ecf4948acbde35640b35fd776d56dcd54cbaedb3f04f8ad0bb5bb"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/517.tga",
+   "bytes": 32812,
+   "sha256": "73b4513387d022169ecd9a3d8ec7e44bc72860db8c68c9d96f4294d4f8b89608"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/522.tga",
+   "bytes": 32812,
+   "sha256": "9e31b42e8733eba261bbf93c0ca67cf9ee25cd2aa43421a81c243c3aaa067d2b"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/524.tga",
+   "bytes": 32812,
+   "sha256": "2fb5b7cf542f9c7af75db6a8a4c7bbbaf25313c6deab24de0235d0c7b93081e6"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/5240.tga",
+   "bytes": 32812,
+   "sha256": "3bdb744550293ea7fe3f841fbf4671732ea14d1506e3dc5b2f687c0fe2641ede"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/5266.tga",
+   "bytes": 32812,
+   "sha256": "803adecbaf80fdcea6fdf823c88338a5906926867602bd6b7ab413a410748706"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/5489.tga",
+   "bytes": 32812,
+   "sha256": "47393f96f314bac5e8e70eb34ef5eebf4e2b0c72e5bf07822daf328bbea4501a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/5497.tga",
+   "bytes": 32812,
+   "sha256": "6c58a992a7567f465f972db2aa788be1f784f4b231fc7052579d9413cc79af98"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/571.tga",
+   "bytes": 32812,
+   "sha256": "6645a6700f6686165d5e87b77028ac48d4192a57d357ae13458681a3d04fb863"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/5710.tga",
+   "bytes": 32812,
+   "sha256": "bbef361a97473f37f12194a0587e0dff6fde1bc6d192cf47136a3c7fbe9e1241"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/5781.tga",
+   "bytes": 32812,
+   "sha256": "6c6f06824f5655542fbd32adfb1aa9fcb4da2aeb0b3b4b122e4d85f5166bacd6"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/5945.tga",
+   "bytes": 32812,
+   "sha256": "7f833243b9b53dbb7325a2da78e63f4a101d87208fee3085564ec034cfc55130"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/5988.tga",
+   "bytes": 32812,
+   "sha256": "7d7e3888228f088cac20e6ef08180b9546ee5810bb31cf33a0124d18d8c767a9"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6059.tga",
+   "bytes": 32812,
+   "sha256": "3eef0c89318bdac6554ffb4825d4673db3e9c028291a71413911f834dc8962cb"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6089.tga",
+   "bytes": 32812,
+   "sha256": "375c41657ad22b8faea01929b8af6d2e1924745e226a20b3578ad8591995ace0"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6097.tga",
+   "bytes": 32812,
+   "sha256": "815245363f4b02ead8c59c1767a6fb027132c8747bb6a6666b14dd0cdeec2d2a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6110.tga",
+   "bytes": 32812,
+   "sha256": "4f7e2d7387debcf0ec8bfed4733958e6522bad0b92c2c23d6748677ddc7ab197"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6375.tga",
+   "bytes": 32812,
+   "sha256": "bbac248c3a367bf0e0f97aac00a119311c41fa3a7e7f7d9a537661cd693d4b66"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6377.tga",
+   "bytes": 32812,
+   "sha256": "091ac49cbd3f9f3315f7c9f730d26463b4bc31695501fdb47ead70df1a66c3e4"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6434.tga",
+   "bytes": 32812,
+   "sha256": "cfdf914e0f19c2b8b3c9577e1e191cd28e9bac671dfd418ee122a681290e192f"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6439.tga",
+   "bytes": 32812,
+   "sha256": "6bbbd725f13bafd51ebce52a790142a4af86d6534f5552a0c666a946aa2497aa"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6441.tga",
+   "bytes": 32812,
+   "sha256": "ed2d3df7e439482c30e4b327ea170b3f88d7c0719a33869e2628433551826cc3"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6533.tga",
+   "bytes": 32812,
+   "sha256": "1e309a19561f21d6339d325346360194a49330e1f5680c941f9f40882e432aad"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6685.tga",
+   "bytes": 32812,
+   "sha256": "ae7287985fc93df5e1615ecdbde88275da2dbc5bbd88fbca14bf1e9af293bdba"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6690.tga",
+   "bytes": 32812,
+   "sha256": "1710865b76f6cb3257e0946c6818ed5e31a83b8b97d3129a6ad6a1a1e14dde67"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6696.tga",
+   "bytes": 32812,
+   "sha256": "352c446412ecf1421657088a3435760c850da408f6d9430df2a03e71db746e10"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6708.tga",
+   "bytes": 32812,
+   "sha256": "6c0de9f08e8b445badceee937a6b2a92e25992eb82cddcb03155db46dd7928a8"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6774.tga",
+   "bytes": 32812,
+   "sha256": "8f754d6176d1f54b41bd33be62bc026e7db8d79cb2d806986c2bcbdb117dea18"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/6915.tga",
+   "bytes": 32812,
+   "sha256": "f576dcdd836b601f35b679a65a9715a396cf36c750e4d9c0d9ae49c9345685fd"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7113.tga",
+   "bytes": 32812,
+   "sha256": "14c727352c5dd6a28171e93f7333b08aa3c9e17d42534bdd6fa6b9dacaf1f6a5"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7124.tga",
+   "bytes": 32812,
+   "sha256": "abc6070cf4f13ba6df4af3df99eb2138fd66a33afd2731a2abbd11aa435e5a10"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7125.tga",
+   "bytes": 32812,
+   "sha256": "1cd4f6867d345ba7a92e0ceec2f50e9b47a6b692236f8c4381087f7715cd2679"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7271.tga",
+   "bytes": 32812,
+   "sha256": "241fae754a7d9be47b651157a69966a6a20e68e1e18d4643017a6c95169a109d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7353.tga",
+   "bytes": 32812,
+   "sha256": "865512e09d241ee14ff965c6b087c59be7336c1dd65049bb15fe1373cf0290be"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7534.tga",
+   "bytes": 32812,
+   "sha256": "b653d5b3475316ee9f85f1b4579dbb1c70b470bc9cdbad180d2ee30066794ac0"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7553.tga",
+   "bytes": 32812,
+   "sha256": "02a4c2777373d8dba01ac75cd0b1ba4e8a8bb0fca915498503b23bde7780dd5a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7806.tga",
+   "bytes": 32812,
+   "sha256": "3645d10926c6e3f7518b7ce8697ad2d6a9f377e12de877aea06512a9cfb2c576"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7845.tga",
+   "bytes": 32812,
+   "sha256": "1e1a42943b2ec744bed0be19be9fd9ced24864fb613c82e49ced645fe9506c68"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7864.tga",
+   "bytes": 32812,
+   "sha256": "f82777e902ec29be39dcf080018b61c43fbc67263c281793e579a2cb75301e25"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7873.tga",
+   "bytes": 32812,
+   "sha256": "48ca76370191e0cecd1c0093652dd40883179cf0dac400ef3facb5b980a18744"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7919.tga",
+   "bytes": 32812,
+   "sha256": "14c17cc9d67b477b8c5d5934d0740a20e6167fcd544da30855703e24b2f1b270"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7970.tga",
+   "bytes": 32812,
+   "sha256": "4f43ceeeb6b4d209cd51e1eec1892ad05c0ac9e706e0aea04092a81db85fa216"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7971.tga",
+   "bytes": 32812,
+   "sha256": "64b8d09e8f665ecb0a79ae28ec5ab2843b231149cd9e33898c51285e7b41fbc9"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/7975.tga",
+   "bytes": 32812,
+   "sha256": "29a381d528c17f3e50872517c43c7c5b7bfd0a6acbbc1db208fc1ff61885540d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8053.tga",
+   "bytes": 32812,
+   "sha256": "ab0b6b80b2e898ca4c1a20153645d228752004d0366663f78a2680dd4ef4f67c"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8055.tga",
+   "bytes": 32812,
+   "sha256": "221149e2b91b3ee766e8a2e9c76fc8c0461c7ad552e83a07f1f943eebe9c8c7c"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8177.tga",
+   "bytes": 32812,
+   "sha256": "072ebf04a04a117304f67431dbbc826b4aee1b61b4ccb8ccff65864f598be998"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/825.tga",
+   "bytes": 32812,
+   "sha256": "502cecd8d08c07fa39cd729b5cbd3f601bfbe3d64e8fa9d62f7d777fce74c62d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8329.tga",
+   "bytes": 32812,
+   "sha256": "48149e18b2377ce3a2b1cda7d7ba84bb50e5cd72fc23be7475df25737ba4973d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8570.tga",
+   "bytes": 32812,
+   "sha256": "7ee5283c015b0966a3fc1a416f001ec54bdea81921fdd99980819cfd6d170824"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8652.tga",
+   "bytes": 32812,
+   "sha256": "b52cb3841e63a4c0ecadb7da10118b2769c4862cfe9cb78ed311d12c348b2d0b"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8658.tga",
+   "bytes": 32812,
+   "sha256": "f09c4678320f1b11988b5578e959de299adc63aa8fbb5d7908b3dd2d46e0593a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8667.tga",
+   "bytes": 32812,
+   "sha256": "a410bbb46689c80a80067e8d16c8a72f7419215a16764ba7646ac65a421d8754"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8686.tga",
+   "bytes": 32812,
+   "sha256": "f4ec82b4012a313e492ca4c279e78a335adb7e57bfca4fbee3c955b6b813468d"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8704.tga",
+   "bytes": 32812,
+   "sha256": "58288ab4c2930cc0367ffb671f1e553ae86aa367a5450d2a979c5306bd018c21"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8711.tga",
+   "bytes": 32812,
+   "sha256": "db8745270abd15675e1f7b4f3e740de6c7e3842c4cfea55c5d3400b9d51bffac"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8756.tga",
+   "bytes": 32812,
+   "sha256": "9582b48277f87d7539dddbbc24ea1e5783a6ff32760e63fc967e5d2cac752ab1"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8759.tga",
+   "bytes": 32812,
+   "sha256": "abd2884e6b09a86e2b737a99a91e1c2387bd1863dd95f039916ad177709a9ae0"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8761.tga",
+   "bytes": 32812,
+   "sha256": "2a933f26346daff01a0662d3d8bb719ca480f3c619da3c493698a074a0c4ec83"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8762.tga",
+   "bytes": 32812,
+   "sha256": "220a6df8859d1fc66df735bd601948e38fe5432ebb1102e632d09fc0373743be"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/8807.tga",
+   "bytes": 32812,
+   "sha256": "4f389475ceef9ea8a2a24385d8fa03f64f2dc4154282bd83aaed8aa9ab0a4eab"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/9089.tga",
+   "bytes": 32812,
+   "sha256": "bbe139773e6dd469d3c92543d310069e1f8b5d3fdc31b89dbb765c7a1ce1aa57"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/9212.tga",
+   "bytes": 32812,
+   "sha256": "52e497551a8ad38131fc7b68d676ec0d4481ece4b47a3392aa2064d437e83863"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/9329.tga",
+   "bytes": 32812,
+   "sha256": "c23f353a966787501a1a4f6b4c1f18020ea15ae425592e40f9877d0b9ced9dd4"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/9564.tga",
+   "bytes": 32812,
+   "sha256": "ea32e73e771ed1125cf2b4bda2a829d0b22be8e3851a9d04c63036dd8a38755c"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/9567.tga",
+   "bytes": 32812,
+   "sha256": "f7825fbe73bc20d8d57f681ac998b1c768cd3d55412946579694c36d93d5d605"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/9581.tga",
+   "bytes": 32812,
+   "sha256": "fd8b4fb2ebce250ec47fa8a0f3e7e510cdbf1c143cfcd68bc2e5242ab8f1e250"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/9584.tga",
+   "bytes": 32812,
+   "sha256": "0cab4fe5800e84e26d9bc2bc5d57c6340eaebe37254f5377c76656c321891ac0"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/9732.tga",
+   "bytes": 32812,
+   "sha256": "d1488dd03d3bdfa678ff3fd287b1b07799030636258c3f991568747312505abd"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/9738.tga",
+   "bytes": 32812,
+   "sha256": "561b24f169847902cf0c851aa41d79d0bfafc0240102aedd8193896bb602ade2"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/9778.tga",
+   "bytes": 32812,
+   "sha256": "731f79bb7550a0161dcf5a717989f5f9a773127011f17d505f9b091361b5101a"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/9793.tga",
+   "bytes": 32812,
+   "sha256": "b7b566bee12e3f5fa9a24841ad55d8ad8e15ae2a27d9a3ffc419173bc69a24e8"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/BossPortraits/9929.tga",
+   "bytes": 32812,
+   "sha256": "60b52dfc46aa0362f4542ff7466d77b2462aed650d3a8550796d41f9f56be8bb"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/Journeys/dun_morogh.tga",
+   "bytes": 131116,
+   "sha256": "e4cebb7655e634c7c13d9e81b4c794429a5c14d915e6b3430c73faa058c4f259"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/Journeys/duskwood.tga",
+   "bytes": 131116,
+   "sha256": "6e7177912593d654b23449a942fac7325f1a41a53d47f1465713d126108edbc9"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/Journeys/eastern_kingdoms.tga",
+   "bytes": 131116,
+   "sha256": "270b76970d4f3be49050958c3a41943d2f5acf43cf55279190898a6e05ba7994"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/Journeys/elwynn_forest.tga",
+   "bytes": 131116,
+   "sha256": "459760a65d6e38102401048b80b9b5a5e240db395ab09bc1bf9a99234b125d49"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/Journeys/kalimdor.tga",
+   "bytes": 131116,
+   "sha256": "79129167f64d681b52e8f142e3b1def9c5709c070bfa305978bcd5ac7938a804"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/Journeys/northrend.tga",
+   "bytes": 131116,
+   "sha256": "cdda8d7d08c134dd5ef11f354bd5952db355e86d00f78aa2bb966be958f79198"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/Journeys/outland.tga",
+   "bytes": 131116,
+   "sha256": "70f1cbb159808e9bfc6675531d1478014cb8f46a98851a42b078d9e92d2ab075"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/Journeys/redridge_mountains.tga",
+   "bytes": 131116,
+   "sha256": "88ba24e51f949afab90a0c089f4a9cd558c8b5e43793f7b682731c5eed07ba13"
+  },
+  {
+   "path": "Interface/AddOns/SoloAdventureGuide/Textures/Journeys/westfall.tga",
+   "bytes": 131116,
+   "sha256": "ff9e60fe1ab40e738e8ea9b5391808b990684651e3d2542551565ab3d53a855d"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Sounds/UI_Bonus_Event_System_Vignettes.ogg",
+   "bytes": 27992,
+   "sha256": "5ff33a4304ed70ec450a807650637149ca0a5370751af77826dd7a627ad1c31f"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Sounds/UI_Scenario_Stage_End.ogg",
+   "bytes": 25464,
+   "sha256": "972b1cb39cdeb171d2fa660940145ce233d18b5dded589d1813f31a29a86ced2"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/AvailableBonusObjectiveQuest.tga",
+   "bytes": 4140,
+   "sha256": "0e76c8919b3d1910e0b651cd0b6316d2dfa6b6942dc27c7a9a09e5eae5f8849e"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/AvailableCampaignQuest.tga",
+   "bytes": 4140,
+   "sha256": "bb3fa4aa35f16c21c96d48e1888c358b0111b9fc8a2b97cdfe4fb6b921915f59"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/AvailableChallengeQuest.tga",
+   "bytes": 4140,
+   "sha256": "bc75d3e752f5c9d6753986f66db1051f987ab8615a6845872b79b26d0942e580"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/AvailableEpicQuest.tga",
+   "bytes": 4140,
+   "sha256": "1972572b1598779e6909b813fd39d6aa62e4c469a66f487a3781e9ee25f31991"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/AvailableFollowerQuest.tga",
+   "bytes": 4140,
+   "sha256": "80129c3b271c77a2c07d7af95500b3b639324ad625cc7a04f2bcf56fbd4ecb58"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/AvailableImportantQuest.tga",
+   "bytes": 4140,
+   "sha256": "1ca984ea22e93bac66c002d90a6268f41d8b88876bebb409b2d3a5b4a263f0e5"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/AvailableLegendaryQuest.tga",
+   "bytes": 4140,
+   "sha256": "3bb11ed1034cf416604022368d69603c99add20036056c0c3d91a7b8e0e9a3c6"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/AvailableQuestlineQuest.tga",
+   "bytes": 4140,
+   "sha256": "a39c1f00f8e0d36a558463119fd1b38bfdd516a9c6bb716a941f79dbfd89113f"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/AvailableWorldQuestQuest.tga",
+   "bytes": 4140,
+   "sha256": "07ad5286b6f2a1b55b9f9abe384bf5f24de174492514b8dd74cd170886a50f46"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/CompleteBonusObjectiveQuest.tga",
+   "bytes": 4140,
+   "sha256": "7ad7e604c4caf346fbcb823018f8fe26111f53cc5587adaa653d6861dfb06fee"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/CompleteCampaignQuest.tga",
+   "bytes": 4140,
+   "sha256": "f35183aa7e6638f64bd88b57ee6fb23f42aa95454726c3166339afb135733a78"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/CompleteChallengeQuest.tga",
+   "bytes": 4140,
+   "sha256": "c7080fb5fb4bfbf3c721af6ce2c6dad66b0c14436ef4ff889318da2180fa62e6"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/CompleteEpicQuest.tga",
+   "bytes": 4140,
+   "sha256": "98baa50620304d46ae58469d7f540c9ba8d79d3487208fb7b8c41c1a4ac873f1"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/CompleteFollowerQuest.tga",
+   "bytes": 4140,
+   "sha256": "bdfb691fae516ebeb37305eb5f5e6bf653539bd397d290f0412dfe43947530ac"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/CompleteImportantQuest.tga",
+   "bytes": 4140,
+   "sha256": "2fbdab3598b254156f1ff1d1cd95083156eef1d76022bd3861fcfe7c95717af5"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/CompleteLegendaryQuest.tga",
+   "bytes": 4140,
+   "sha256": "2dced02733d825e82c47f912ef57c5b971de9df4fdcc7f805c598fa78ba2a919"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/CompleteQuestlineQuest.tga",
+   "bytes": 4140,
+   "sha256": "62f4d2fb3486fa972ff940bf6e5577042c49a573e3d70844af1887e9df0a45af"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/CompleteWorldQuestQuest.tga",
+   "bytes": 4140,
+   "sha256": "1873fd0e9c83fc577c336ded14611848e978b1f047c7e9c71bcd51960655f9a7"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/IncompleteBonusObjectiveQuest.tga",
+   "bytes": 4140,
+   "sha256": "9fc05c399c7b201259d8ee29b2c5bcc962ae661e100156b6e6dbd35a8589e956"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/IncompleteCampaignQuest.tga",
+   "bytes": 4140,
+   "sha256": "297e082aab829fdba50231e494f53fe6d909f3e1ada07190cc1bb7089912d59e"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/IncompleteChallengeQuest.tga",
+   "bytes": 4140,
+   "sha256": "985f4dcb347d32c0636211f2368a4c36813f517632e7a08f6f80bb49a2b6c6ab"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/IncompleteEpicQuest.tga",
+   "bytes": 4140,
+   "sha256": "985f4dcb347d32c0636211f2368a4c36813f517632e7a08f6f80bb49a2b6c6ab"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/IncompleteFollowerQuest.tga",
+   "bytes": 4140,
+   "sha256": "9245b6ac1cc406f2d930803cc8f3aba25a75fe3d3ab8da32ca972113acee87d9"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/IncompleteImportantQuest.tga",
+   "bytes": 4140,
+   "sha256": "56563af538f2d141d28d19a22c8f13a0c9fad9a56f0cda4327d7c31b8f7ea811"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/IncompleteLegendaryQuest.tga",
+   "bytes": 4140,
+   "sha256": "d08b1353a7b764b77f120a7055fd0f134470f1db853f8722d810a268540c5288"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/IncompleteQuestlineQuest.tga",
+   "bytes": 4140,
+   "sha256": "e7055bcea35da452bb341fab1008272e91749c82c42823af5b9618aa4222eb62"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/IncompleteWorldQuestQuest.tga",
+   "bytes": 4140,
+   "sha256": "9624ef6daa3f7809f2b358d5dbca4b0f805722da85e524bd5ca7f8155cb8d414"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/MapBonusObjectiveQuest.tga",
+   "bytes": 4140,
+   "sha256": "d5a2aad0fd9893f0accd888a076120bb207cc0dc7cc490877ef072cf145c852d"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/MapCampaignQuest.tga",
+   "bytes": 4140,
+   "sha256": "bb3fa4aa35f16c21c96d48e1888c358b0111b9fc8a2b97cdfe4fb6b921915f59"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/MapChallengeQuest.tga",
+   "bytes": 4140,
+   "sha256": "bc75d3e752f5c9d6753986f66db1051f987ab8615a6845872b79b26d0942e580"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/MapEpicQuest.tga",
+   "bytes": 4140,
+   "sha256": "1972572b1598779e6909b813fd39d6aa62e4c469a66f487a3781e9ee25f31991"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/MapFollowerQuest.tga",
+   "bytes": 4140,
+   "sha256": "14913463d1f5ec450d83a9d7c10ce8baa56a2ed954ec5dd2998c4829bad803b7"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/MapImportantQuest.tga",
+   "bytes": 4140,
+   "sha256": "1ca984ea22e93bac66c002d90a6268f41d8b88876bebb409b2d3a5b4a263f0e5"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/MapLegendaryQuest.tga",
+   "bytes": 4140,
+   "sha256": "2bca596229d0f78303e2ce9f0c9fefdea64afc1b267897620354c0eb6d37c9bb"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/MapQuestlineQuest.tga",
+   "bytes": 4140,
+   "sha256": "d0272a25a5859adf19cfa2bc2cd90f5011c7c5a3015542d2a6d732ada5c9bd2f"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/MapWorldQuestQuest.tga",
+   "bytes": 4140,
+   "sha256": "da1227e381fec645074249445359c414eb16d8b0de1f77c8cc9bd0c2650aa317"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/SMQ_StatusBar.tga",
+   "bytes": 32812,
+   "sha256": "9aee6cd66bbed869170cf34188792efea5f9e612e1b16c22b5c4e907f8dd73ad"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/ObjectiveRewardsAtlas.blp",
+   "bytes": 263316,
+   "sha256": "20f2c390dfc96bcc62c2a2748b4cf82a03400b7840bc27b010b7866ea3a5b21d"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/VirtualArea990101Blob.tga",
+   "bytes": 1048620,
+   "sha256": "850f16b6e7925dcfd4ec2bf004453bdfd07ce28d0b124c3d7673cdc3d8b27c94"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/WorldQuestBannerAtlas.blp",
+   "bytes": 132244,
+   "sha256": "aab85feeddd8a2d9a96b49c0eb18591985603a75eb59dc479cad59d1b8650c23"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/XP_Icon_Retail.blp",
+   "bytes": 6660,
+   "sha256": "f5aa3643451b46fc2f5892f20bca26783786dc262bcde41f289f72d14d2130df"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10182Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10305Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10306Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10307Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10393Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10413Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10524Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10621Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10623Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10719Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10719Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10754Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10755Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10793Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10797Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10810Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10825Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "2d6ac9c8bca8466c09ce9a6ddcd405002dfcd664fe087054f90f716aa2612498"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10880Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest10880Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest1100Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11041Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11081Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "9113ed732d401a7e550d209fd1ea2d439a272df2b649e4770339f86d5424f697"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11081Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "72ff777c866473b3489fb46ff19087a9aed2cc30c8448f16a0ff4f2443532ce3"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11185Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11186Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11237Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11249Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "2c426968940944f9355dcfe0fe5de60f4301a11c5df1a46757bc960c4037e5e6"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11249Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11260Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "2c426968940944f9355dcfe0fe5de60f4301a11c5df1a46757bc960c4037e5e6"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11260Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11266Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11395Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "44c50b407c29acf6a80f44a574e5c8e8305008c781944c94bc81b96242687ef3"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11398Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "44c50b407c29acf6a80f44a574e5c8e8305008c781944c94bc81b96242687ef3"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11452Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11453Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest1148Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11654Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11729Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "bdb581beb8abfd953300d729f39049c65035f233e35ee4d448e2daa294e4c11b"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest11941Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "31f935c439d529fe411544e68d32e58710ac98d61cc3cf4f63249d5765fbdeee"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12055Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12057Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12059Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12067Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12085Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12105Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "a90aaf27de9f561b619ec8f1e838c286cab2693b8b1f1a893c4e2bbca9386257"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12146Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12146Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12147Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12147Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12168Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12271Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest123Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "d9c607e977a8d39002ddf826ecf844067c276212aaf597535494e9257bb7cc33"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12419Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12423Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "a90aaf27de9f561b619ec8f1e838c286cab2693b8b1f1a893c4e2bbca9386257"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12507Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "766169f5ce36222102a8c0e28473e8bed43c897c576d68404006c259be5d539c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12507Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "694460c0624418a51264c48ae7c10b4657b5f7258ca76ecb0224c7f46a4ffe12"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12631Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "3d1a8ae90dd0c0ba2c3229fef471513b85aea4bf35a3b0e87362ad926070d217"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12631Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12633Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "3d1a8ae90dd0c0ba2c3229fef471513b85aea4bf35a3b0e87362ad926070d217"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12633Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12839Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "12608d91f68af17e70085af4e75c2a8b3f75279d3f91c3abec93dd5ba01f9c05"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12888Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "e83461daced9fdd97767b85a063699b0c7cf6d9ded4278e9ca39030c443c61c1"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12922Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12922Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12922Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12979Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "e6fb60b8de2db462f9117afe4aa76c6fc7954d86e5c000212d87c0c9cee6e562"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12979Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12979Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12979Polygon4.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest12979Polygon5.tga",
+   "bytes": 1048620,
+   "sha256": "9e2e7bc17b5a82772b71c639b513155ede9f884803803d184ba63eba7ac503fe"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest13420Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4ac1c2d39f4ad8f32ffc2aad1ee0e6d18a148d42924b6d6b4e4310ff90ddaa72"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest13420Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "08ff38fb68831faa3277078ac23e71f93200feb11b5e2fde596564130fe2553d"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest136Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "33dfb25c09b9c4b89020d07db685e47b33ba0171394438e6c90b5e6d7e68bf0d"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest136Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "55a6b871311f12372a159557136a95d0b81a55ebd7b394f64f6a92da1544114f"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest136Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "3f22eab4d22774ab87621af1ccd2cbe47a673ca8efd1ebcceeea6928a21b430b"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest136Polygon4.tga",
+   "bytes": 1048620,
+   "sha256": "7dd17f69e491e127b6b951f95d956d5efe2d9ed849905c9affb28c02a3155efa"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest136Polygon5.tga",
+   "bytes": 1048620,
+   "sha256": "7a23ceeb2112a721a7c0d461ffe78761fdf1249d9f754be382e6e748767bd580"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest1392Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest1423Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest14352Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "6a9f7675ae23265cef7fc1b53964c7a8e407cf2efbce2f8044c5c4a955f46fc1"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest1480Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest1480Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest1480Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest178Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "d0681a7d5a49e22d3b8575f71d6397390fc9ed32cd876d14ae5a7ada507d5f0e"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest178Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "02bea2fa5dff2d38c948009a1c5de49be0932372d59f2b9d3749077d6bd2413f"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest184Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "8399210851c63ae5683ca0f198840640343437ed8c516768efe1fe968f543e4a"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest1918Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "cda67a51052d1f9ceb1ad8a65aee3ae9116b4939a2bb530240e8c77a0be72f65"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest2198Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest23Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "cda67a51052d1f9ceb1ad8a65aee3ae9116b4939a2bb530240e8c77a0be72f65"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest24Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4d6f69aba3c56eb2cf2d9e58f6ce72a897c15a6d19febc64e525815a79709b73"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest2766Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest2766Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest2766Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest2766Polygon4.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest2876Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest2978Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest2Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "70696055c6457098553e667a271f2e176fd8a589adea8cf3ad6bb2e708cc9511"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3181Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest337Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "8b6a9c041d3f562c684a8c6cc3d09fb5eeabc5047135787251329e0e6790bc9a"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest337Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "a1dab9611ac359fb3f1e158386dfc5604ff6cc1b46ebdd327fcafe04ad106b70"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest337Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "a16f7de1556b37df0e6f431a40692e2857dcc7fcc4e32f67247a151bb1b1b40e"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest337Polygon4.tga",
+   "bytes": 1048620,
+   "sha256": "38ecd68d6c7932b704cd89ab52bcde7c7c1d5e5717ebee4eb3e3c41b37ac7ee3"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest337Polygon5.tga",
+   "bytes": 1048620,
+   "sha256": "b4a12243c99b6f8f97f11cd383c1dabc572b41967d272a98643ce1b4ce8d8334"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest337Polygon6.tga",
+   "bytes": 1048620,
+   "sha256": "cfb2e0cd96cce4f9300c320d9c9c3d0b406d194f0bd12cb1b6f37573400e0621"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3513Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "33973ab4c228b6db92e01aa6acef8c4a18aee5bab37129c7b09c85ead8a6c7ac"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3513Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "641d7a6a1a647ecbd8821e240b7f3ba76fa9a479d6f12f0dcf35a1a6127e6b69"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3513Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "7b8933526d0950a5ae142d623dd2101dcb3be8932258f86d29b06f1201c70400"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3513Polygon4.tga",
+   "bytes": 1048620,
+   "sha256": "f9571ca274b5e3bdd8d68dbde62e0770ff4e12de978c88c88bab68036dc843c3"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3513Polygon5.tga",
+   "bytes": 1048620,
+   "sha256": "9642b224be9cec803be3e3a2ebf0215535757894c9a895f066cbb9cd312469d5"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3513Polygon6.tga",
+   "bytes": 1048620,
+   "sha256": "55c583bdfbd8d4680f8eb957188ebbe3676016cf1d016a59e8136c864a522c96"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3513Polygon7.tga",
+   "bytes": 1048620,
+   "sha256": "d05626a03c432d821f5553efa6de7e4e3c4f45f869b76a81ae9cf90c1f555157"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3513Polygon8.tga",
+   "bytes": 1048620,
+   "sha256": "1d75ff7d297da18d32f50fb37a2ddaab2635acba5b5c14fc6f11665e850b6515"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3513Polygon9.tga",
+   "bytes": 1048620,
+   "sha256": "bd4d831f8171c50ee44e58fa7d23a7afedf004ed915d65921ffcd31169e3320c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest351Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest351Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest351Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest361Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "6a037a042e9f1e5d30d8004f6ed83add3e96334ca08600d2ccc62ad86f936a90"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3884Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "fa1f7a1f8666267f14cef7bc70c581c1741223b0da65f21da697b709f76591a3"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3884Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "a7b983569e1ef31109cb27bf877eaa774d9a88e3d346e3390bafbeb4e45f43e2"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3884Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "6eaf00f4c580a7ba95b5fa8117b252f984e93e2e33620260c1a7038f0c254d34"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3884Polygon4.tga",
+   "bytes": 1048620,
+   "sha256": "cefedf4d6e4a6d3305db14b984c68b48e0f5354db888ce9b00717107472e53ad"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3884Polygon5.tga",
+   "bytes": 1048620,
+   "sha256": "c63ca8715e370d6218cc87fa351de842717b026d0e7534c0f47e681813008b89"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3884Polygon6.tga",
+   "bytes": 1048620,
+   "sha256": "66d41e1cd878914d942520e380d0444e5330900ac64916d900044ab6ae16ec11"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest3884Polygon7.tga",
+   "bytes": 1048620,
+   "sha256": "365ca47ae3bc35e2030334aade61c87a72d11df48d4592244518484c90a387c1"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest4451Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "27f15311b560740fd434c982498b3678c65ec3a1096c7ce311fbcce413824206"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest4451Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "89136e6557539fff5109f9e3a50768ff55d2024a8e415c5226cb3985a46947a0"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest460Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "8b74d55301931f8876aceb7a8a66ae26ee286ebe71ebeda53e41e64c28081c20"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest485Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "fc7e70181a873b6249d2bb5454f3013a1f8019aead4da179e653c65f17865d03"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest485Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "1965a1f818ac41f138114f98dd4fba83a6149db4495ae5eb04f304201ecc38f4"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest485Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "fa4137629afcf02aa6860910befb18f38e4ac29cdec99bce10ad4e27b6f7a5f9"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest485Polygon4.tga",
+   "bytes": 1048620,
+   "sha256": "8752f7b62590590af734e729152f252576bb83123ff958ed015e2868a45e6235"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest485Polygon5.tga",
+   "bytes": 1048620,
+   "sha256": "8d0f457fc3c248e24efb39481a8022572155324a0d2cea74a0be345a89f44e90"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest4881Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "e55e7803a2bad7791096f43a09837b5bc669b28e53c0f90b04b43d2ca073f03c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest4882Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest4882Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest5083Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest5083Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest5083Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest5083Polygon4.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest5123Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest5202Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "37bb7274b9a701e451989bb89a68a816196d42366d687de25d49c3a4bf783df9"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest522Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest551Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest594Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest594Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest624Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest635Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest635Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest635Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest635Polygon4.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest635Polygon5.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest635Polygon6.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest6922Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "ce5e97403e8944213769c0a42df912fa4c184d7eae64e7e38f2daa0243ac51f2"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest6981Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "6dd5a9932a09d1a6746e76fbef80e0fe8b596f094accb01c97a6c12274d80860"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest7704Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest770Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "2822832117264c58c87657cc86178ee2260f62f37df3ce67288e8aa053c333a3"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest7735Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest7738Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest7761Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest7810Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest819Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "1aae6f361644e7758610671fb4744075036d5d7951f274e6354f53722bab12c6"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest819Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "1aae6f361644e7758610671fb4744075036d5d7951f274e6354f53722bab12c6"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest819Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "47b0b6ea668c1da71519681bc31c427688362cf977e5d38fac00895579671be2"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest819Polygon4.tga",
+   "bytes": 1048620,
+   "sha256": "44d805e520002e79432ea1e0e09cb3899c29b43c0850a1caa55089918ca922a8"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest819Polygon5.tga",
+   "bytes": 1048620,
+   "sha256": "6a9f7675ae23265cef7fc1b53964c7a8e407cf2efbce2f8044c5c4a955f46fc1"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest819Polygon6.tga",
+   "bytes": 1048620,
+   "sha256": "3fd9d9526a9fdd981802588c5e121e848a11dfa8ff91d8d4485bf7825b5bfda5"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest819Polygon7.tga",
+   "bytes": 1048620,
+   "sha256": "d3389c19ee3d1a26f1b2d057d44933ff68054eec39e9b036f6c31c7261d66633"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest819Polygon8.tga",
+   "bytes": 1048620,
+   "sha256": "3fd9d9526a9fdd981802588c5e121e848a11dfa8ff91d8d4485bf7825b5bfda5"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest819Polygon9.tga",
+   "bytes": 1048620,
+   "sha256": "d3389c19ee3d1a26f1b2d057d44933ff68054eec39e9b036f6c31c7261d66633"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8308Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "3bb17e1d76f11682ee1a0c0dbed7b65833f8b841d8ca6a8ee18b6a4d62c05588"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8308Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "83650bf864ca01dfd4b32d93b7679613e88be29ea9d980d89f487ceb6df4e621"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8308Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "481b6eaf59ff942f3c5ed342c245c7852d6ec54d877a0869cc446448b35699ee"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest830Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "87eaebbfa735c68a9992cb52c5af15219b827abd228eb95d24ff376161c64f94"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest832Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "dee9f2193b5860219bcb006da677756ded9726a406cfb085a88ad2c772540f34"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8338Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4a28ab18bf0c1280156c1d64d90cda1050acae7c9c553568e5fe2cd9490d15db"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8470Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "afe49858ad4ee419a17b2337a263304ba603bd7684833390693cf9a1d1bd8840"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8471Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8471Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8471Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8471Polygon4.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8474Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "91cbde552d814ac74c96c46e997fbd7f665c65a04634b33dda5e3537610b8b50"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8482Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "633cf7335c61db64432e4a05da56c7083ecb590246fd32f4c1ee08a8f3d13f4a"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8552Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8575Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8729Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest883Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "2a370d232eb79d4582897a806e9ee14369bbbcdba63acd49e7ec679bb040e74b"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest884Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "78089b25d5428d2f0a2ff5ac96a3ba2753008be003de39e1e688bd6b84e4607d"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest885Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "47b0b6ea668c1da71519681bc31c427688362cf977e5d38fac00895579671be2"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest8887Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "c7f2d1f41ec7f3bca77e3bdf0080a7a49dc6dc1842835d4fdca8e223c8b84141"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest897Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "cf825de5dda49e710944faeea3b33e2978b18d045cd3b7559ffb65f9b32bb0f2"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9175Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "f1472e7997497195aa79db25096815d1c4d8d180eec031b4146332e888684b64"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest927Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "6e0fc4f2d0568304ced3445ab63ff999ccd275198c8c239a04f4d2555777a353"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9373Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9373Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9373Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest939Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9418Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9455Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "5388da9c153c0be333eb0d61e10bdf1bdd9f4ebd8fdf1c93076bf9f8e8cd0e2c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9455Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "3843f6f8674b01f5a354aacb0ab54c48c92609de8b9a4ef97a218f149c13b513"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9455Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "51685bacfa52e357249fe2c9be27489c1de2f1a1cff1574fc6188687a6e22900"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9514Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "c36edac931faef463b603a4cd0acd9dbc1bdc960e29ac047e66c36860ac6cbee"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9520Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "a6f2788fd0bbb200d01d40f1848d54dc71e431c07a5b3af8b92ddffb9b03e371"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9535Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "a6f2788fd0bbb200d01d40f1848d54dc71e431c07a5b3af8b92ddffb9b03e371"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9564Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "0d03fa8dce3c36069582b86cef0034d9201f0ddded5f871fcd8fc9ad9ecbf672"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9576Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "b27ecc55e8c11ef172513a545078f69821781f8a9f33641bdb29f4396d535866"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9594Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "b27ecc55e8c11ef172513a545078f69821781f8a9f33641bdb29f4396d535866"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9616Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "2104c0f2e3db671b7c5ceed21144a1d14d60800f5879718da41ac1f7a3871c52"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9616Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "aabe06ab53de6dd0b71cf55aa992e8d11b44ee1111c7cb4f934824746305389a"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9616Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "c96e0ccf9524fd428454e8897517e87e1f0b16f407b211cb567c5d9359fc810b"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest968Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "a34ea890571f852cffcfdda4e601d925b9c1b64468b45e7269a9f849c75c77ec"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest968Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "d14700cd7675307d158602ac9c6cd90173d3d543d08b19d3ba7d1cbccd93e073"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9731Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9731Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9731Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9731Polygon4.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9798Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "af21f54c3ec31f43c539be45c43c28680b419968927159aa40cadaddfe9d97cc"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9827Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9828Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9861Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "45dec31275dcf6b5898da04a879675a85f1c4afd8732d514d11d05efef626bac"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9861Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "45dec31275dcf6b5898da04a879675a85f1c4afd8732d514d11d05efef626bac"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9861Polygon3.tga",
+   "bytes": 1048620,
+   "sha256": "45dec31275dcf6b5898da04a879675a85f1c4afd8732d514d11d05efef626bac"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9861Polygon4.tga",
+   "bytes": 1048620,
+   "sha256": "45dec31275dcf6b5898da04a879675a85f1c4afd8732d514d11d05efef626bac"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9861Polygon5.tga",
+   "bytes": 1048620,
+   "sha256": "45dec31275dcf6b5898da04a879675a85f1c4afd8732d514d11d05efef626bac"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9861Polygon6.tga",
+   "bytes": 1048620,
+   "sha256": "45dec31275dcf6b5898da04a879675a85f1c4afd8732d514d11d05efef626bac"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9871Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9871Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9872Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9872Polygon2.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  },
+  {
+   "path": "Interface/AddOns/SoloMainQuest/Textures/BonusObjective/Areas/AreaQuest9911Polygon1.tga",
+   "bytes": 1048620,
+   "sha256": "4378a639e654850a7684d2c852adecdd39f75a8807572cca2a9551616c01281c"
+  }
+ ]
+}

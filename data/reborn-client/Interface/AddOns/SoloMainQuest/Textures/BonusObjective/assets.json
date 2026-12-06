@@ -1,0 +1,62 @@
+{
+  "source": "World of Warcraft retail 12.0.7 local CASC",
+  "extractor": "ladislav-zezula/CascLib",
+  "atlases": [
+    {
+      "file": "WorldQuestBannerAtlas.blp",
+      "fileDataId": 5370151,
+      "width": 512,
+      "height": 64,
+      "sha256": "aab85feeddd8a2d9a96b49c0eb18591985603a75eb59dc479cad59d1b8650c23",
+      "members": {
+        "UI-World-Quest-Black": [134, 464, 16, 17],
+        "UI-World-Quest-golden-line": [83, 433, 9, 14],
+        "UI-World-Quest-golden-line-glow": [83, 433, 1, 7],
+        "UI-World-Quest-Filigree": [1, 50, 42, 61],
+        "UI-World-Quest-Filigree-glow": [83, 132, 16, 35],
+        "UI-World-Quest-Spark": [52, 75, 42, 47]
+      }
+    },
+    {
+      "file": "ObjectiveRewardsAtlas.blp",
+      "fileDataId": 959719,
+      "width": 512,
+      "height": 512,
+      "sha256": "20f2c390dfc96bcc62c2a2748b4cf82a03400b7840bc27b010b7866ea3a5b21d",
+      "members": {
+        "Rewards-Top": [342, 509, 177, 199],
+        "Rewards-Shadow": [301, 455, 216, 232],
+        "OBJFX_LineGlow": [233, 463, 244, 266],
+        "Objective-ItemBorder": [1, 82, 269, 299]
+      }
+    }
+  ],
+  "icons": {
+    "XP_Icon_Retail": {
+      "cascPath": "interface/icons/xp_icon.blp",
+      "file": "XP_Icon_Retail.blp",
+      "width": 64,
+      "height": 64,
+      "format": "BLP2 DXT5",
+      "sha256": "f5aa3643451b46fc2f5892f20bca26783786dc262bcde41f289f72d14d2130df"
+    }
+  },
+  "virtualAreaBlobs": {
+    "990101": {
+      "file": "VirtualArea990101Blob.tga",
+      "referenceQuestId": 33,
+      "width": 512,
+      "height": 512,
+      "mapBounds": [0.441980259, 0.540444711, 0.320499802, 0.464883127],
+      "sha256": "850f16b6e7925dcfd4ec2bf004453bdfd07ce28d0b124c3d7673cdc3d8b27c94"
+    }
+  },
+  "sounds": {
+    "UI_BONUS_EVENT_SYSTEM_VIGNETTES": {
+      "soundKitId": 45142,
+      "fileDataId": 1053670,
+      "file": "../../Sounds/UI_Bonus_Event_System_Vignettes.ogg",
+      "sha256": "5ff33a4304ed70ec450a807650637149ca0a5370751af77826dd7a627ad1c31f"
+    }
+  }
+}
