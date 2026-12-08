@@ -1,0 +1,131 @@
+﻿# 购船价格与等级(可选)。复制需要改的行到 worldserver.conf 末尾，去掉行首 #。
+# 改完在游戏里输入 .reload config 即可，不用重启。不写的项用数据库目录里的默认值。
+# 价格单位是金(0 到 200000)。
+
+# 1. 暴风城小艇
+#RebornBoat.Price.stormwind_skiff = 20
+#RebornBoat.Level.stormwind_skiff = 20
+
+# 2. 银月城小艇
+#RebornBoat.Price.silvermoon_boat = 80
+#RebornBoat.Level.silvermoon_boat = 20
+
+# 3. 达纳苏斯轻舟
+#RebornBoat.Price.darnassus_boat = 50
+#RebornBoat.Level.darnassus_boat = 20
+
+# 4. 维库长船
+#RebornBoat.Price.vrykul_longship = 1500
+#RebornBoat.Level.vrykul_longship = 50
+
+# 5. 维库突袭船
+#RebornBoat.Price.vrykul_raider = 500
+#RebornBoat.Level.vrykul_raider = 40
+
+# 6. 牛头人独木舟
+#RebornBoat.Price.tauren_canoe = 10
+#RebornBoat.Level.tauren_canoe = 20
+
+# 7. 联盟战船
+#RebornBoat.Price.alliance_warship = 5000
+#RebornBoat.Level.alliance_warship = 70
+
+# 8. 部落战船
+#RebornBoat.Price.horde_warship = 5000
+#RebornBoat.Level.horde_warship = 70
+
+# 9. 狼人划艇（待导入）
+#RebornBoat.Price.worgen_rowboat = 30
+#RebornBoat.Level.worgen_rowboat = 20
+
+# 10. 德莱尼小船（待导入）
+#RebornBoat.Price.draenei_boat = 40
+#RebornBoat.Level.draenei_boat = 20
+
+# 11. 巨魔划艇（待导入）
+#RebornBoat.Price.troll_rowboat = 60
+#RebornBoat.Level.troll_rowboat = 20
+
+# 12. 阿曼尼独木舟（待导入）
+#RebornBoat.Price.amani_canoe = 100
+#RebornBoat.Level.amani_canoe = 30
+
+# 13. 鲜血巨魔独木舟（待导入）
+#RebornBoat.Price.blood_canoe = 150
+#RebornBoat.Level.blood_canoe = 30
+
+# 14. 海象人船（待导入）
+#RebornBoat.Price.tuskarr_boat = 200
+#RebornBoat.Level.tuskarr_boat = 30
+
+# 15. 库尔提拉斯驳船（待导入）
+#RebornBoat.Price.kultiras_barge = 200
+#RebornBoat.Level.kultiras_barge = 30
+
+# 16. 阿拉索小船（待导入）
+#RebornBoat.Price.arathor_boat = 250
+#RebornBoat.Level.arathor_boat = 30
+
+# 17. 夜之子贡多拉（待导入）
+#RebornBoat.Price.nightborne_gondola = 350
+#RebornBoat.Level.nightborne_gondola = 40
+
+# 18. 巨魔大独木舟（待导入）
+#RebornBoat.Price.troll_canoe = 400
+#RebornBoat.Level.troll_canoe = 40
+
+# 19. 虚灵船（待导入）
+#RebornBoat.Price.ethereal_boat = 500
+#RebornBoat.Level.ethereal_boat = 40
+
+# 20. 仙灵小舟（待导入）
+#RebornBoat.Price.fae_boat = 600
+#RebornBoat.Level.fae_boat = 40
+
+# 21. 情人节爱心船（待导入）
+#RebornBoat.Price.love_boat = 600
+#RebornBoat.Level.love_boat = 40
+
+# 22. 地精冲浪板（待导入）
+#RebornBoat.Price.goblin_surfboard = 800
+#RebornBoat.Level.goblin_surfboard = 40
+
+# 23. 地精内河船（待导入）
+#RebornBoat.Price.goblin_riverboat = 900
+#RebornBoat.Level.goblin_riverboat = 40
+
+# 24. 幽灵渔艇（待导入）
+#RebornBoat.Price.ghost_skiff = 1000
+#RebornBoat.Level.ghost_skiff = 50
+
+# 25. 联盟机械船（待导入）
+#RebornBoat.Price.alliance_skyship = 1500
+#RebornBoat.Level.alliance_skyship = 50
+
+# 26. 维库幽灵船（待导入）
+#RebornBoat.Price.vrykul_ghostship = 3000
+#RebornBoat.Level.vrykul_ghostship = 60
+
+# 27. 海盗船（待导入）
+#RebornBoat.Price.pirate_ship = 6000
+#RebornBoat.Level.pirate_ship = 70
+
+# 28. 被遗忘者战舰（待导入）
+#RebornBoat.Price.forsaken_warship = 6500
+#RebornBoat.Level.forsaken_warship = 70
+
+# 29. 联盟帆船（待导入）
+#RebornBoat.Price.alliance_galleon = 7000
+#RebornBoat.Level.alliance_galleon = 70
+
+# 30. 部落帆船（待导入）
+#RebornBoat.Price.horde_galleon = 7000
+#RebornBoat.Level.horde_galleon = 70
+
+# 31. 联盟旗舰（待导入）
+#RebornBoat.Price.alliance_flagship = 8000
+#RebornBoat.Level.alliance_flagship = 70
+
+# 32. 库尔提拉斯战列舰（待导入）
+#RebornBoat.Price.kultiras_battleship = 15000
+#RebornBoat.Level.kultiras_battleship = 80

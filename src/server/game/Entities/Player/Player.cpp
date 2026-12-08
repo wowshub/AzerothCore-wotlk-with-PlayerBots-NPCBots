@@ -958,7 +958,12 @@ void Player::HandleDrowning(uint32 time_diff)
     }
 
     // In dark water
-    if (m_MirrorTimerFlags & UNDERWATER_INDARKWATER)
+    // BOAT1A: no fatigue on the reborn boat (driver and passengers); it applies again after leaving the boat.
+    Unit const* vehicleBase = GetVehicleBase();
+    bool const onRebornBoat = vehicleBase && vehicleBase->ToCreature()
+        && vehicleBase->ToCreature()->GetScriptName() == "npc_reborn_boat";
+
+    if ((m_MirrorTimerFlags & UNDERWATER_INDARKWATER) && !onRebornBoat)
     {
         // Fatigue timer not activated - activate it
         if (m_MirrorTimer[FATIGUE_TIMER] == DISABLED_MIRROR_TIMER)

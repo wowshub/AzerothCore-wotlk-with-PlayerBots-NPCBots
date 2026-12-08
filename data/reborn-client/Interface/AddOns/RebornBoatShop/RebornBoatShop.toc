@@ -1,0 +1,10 @@
+## Interface: 30300
+## Title: Reborn Boat Shop
+## Title-zhCN: 购船图鉴
+## Notes: /boatshop
+## SavedVariables: RebornBoatShopDB
+
+Data.lua
+RebornBoatShop.lua
+Zones.lua
+Buoys.lua
