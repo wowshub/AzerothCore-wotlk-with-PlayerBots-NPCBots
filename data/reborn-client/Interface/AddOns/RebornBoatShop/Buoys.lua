@@ -9,6 +9,7 @@ local BUOYS = {
     { map = 0, x = -8303, y = 1602, zh = "暴风城港口航标", en = "Stormwind Harbor buoy" },
     { map = 0, x = -14298, y = 800, zh = "藏宝海湾航标", en = "Booty Bay buoy" },
     { map = 1, x = -1020, y = -3994, zh = "棘齿城航标", en = "Ratchet buoy" },
+    { map = 12900, x = -90, y = 0, zh = "返航航标", en = "Return buoy", back = true },
 }
 
 -- yards across the minimap at zoom 0..5, outdoors
@@ -52,7 +53,11 @@ local function Tooltip(self)
     if d then
         GameTooltip:AddLine(string.format(Zh() and "约 %d 码" or "about %d yd", d), 1, 1, 1)
     end
-    GameTooltip:AddLine(Zh() and "开船到光柱旁停几秒即可启航" or "Stop your boat beside it for a few seconds to set sail",
+    local sail = Zh() and "开船到光柱旁停几秒即可启航" or "Stop your boat beside it for a few seconds to set sail"
+    if self.buoy.back then
+        sail = Zh() and "开船到光柱旁停几秒即可返航" or "Stop your boat beside it for a few seconds to sail home"
+    end
+    GameTooltip:AddLine(sail,
         0.7, 0.8, 0.85)
     GameTooltip:Show()
 end

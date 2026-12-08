@@ -11,6 +11,8 @@
  * - GM: ".boat sea" sails to the trial sea, ".boat home" returns. Sailing past its edge brings you back to the middle.
  * - Sea routes: sail your boat to the buoy off Stormwind Harbor, Booty Bay or Ratchet to reach the trial sea,
  *   and to the buoy there to sail back. ".boat route" tells you where the nearest buoy is.
+ * - NAVAL1A: on the trial sea boats carry weapons, hull points and gold upgrades; AI pirate ships and
+ *   the island bosses shoot back (RebornNaval*.h).
  */
 #include "Chat.h"
 #include "CommandScript.h"
@@ -22,6 +24,7 @@
 #include "Group.h"
 #include "Log.h"
 #include "Map.h"
+#include "MotionMaster.h"
 #include "ObjectMgr.h"
 #include "ObjectAccessor.h"
 #include "PassiveAI.h"
@@ -29,6 +32,12 @@
 #include "PlayerScript.h"
 #include "ScriptedGossip.h"
 #include "SpellAuraDefines.h"
+#include "SpellAuraEffects.h"
+#include "SpellAuras.h"
+#include "SpellInfo.h"
+#include "SpellMgr.h"
+#include "SpellScript.h"
+#include "SpellScriptLoader.h"
 #include "StringFormat.h"
 #include "TemporarySummon.h"
 #include "Vehicle.h"
@@ -254,12 +263,18 @@ namespace
         if (!boat)
             return false;
 
+        LOG_INFO("module", "mod-reborn-boat: removing the boat of {} at {:.1f} {:.1f} {:.1f}, hull {:.0f}%, captain alive {}",
+            player->GetName(), boat->GetPositionX(), boat->GetPositionY(), boat->GetPositionZ(), boat->GetHealthPct(),
+            player->IsAlive());
+
         if (Vehicle* kit = boat->GetVehicleKit())
             kit->RemoveAllPassengers();
 
         boat->DespawnOrUnsummon();
         return true;
     }
+
+#include "RebornNaval.h"
 
     // Looks for deep enough water under the player or a short way ahead (so it also works from a dock or beach).
     bool FindWater(Player* player, float draft, Position& out)
@@ -320,15 +335,27 @@ namespace
         return boarded;
     }
 
-    Creature* SummonBoat(Player* player, Hull const& hull)
+    // relaunch: the same voyage putting the boat back (arrival, refloat), allowed in a fight.
+    Creature* SummonBoat(Player* player, Hull const& hull, bool relaunch = false)
     {
         ChatHandler handler(player->GetSession());
 
-        if (!player->IsAlive() || player->IsInCombat() || player->GetVehicle() || player->GetTransport() || player->IsInFlight()
+        if (!player->IsAlive() || (!relaunch && player->IsInCombat()) || player->GetVehicle() || player->GetTransport() || player->IsInFlight()
             || player->GetMap()->IsDungeon() || player->GetMap()->IsBattlegroundOrArena())
         {
             handler.SendSysMessage("现在不能召唤船（死亡、战斗、载具、飞行中，或在副本和战场里）。");
             return nullptr;
+        }
+
+        bool const naval = player->GetMapId() == SEA_MAP && NavalEnabled();
+        if (naval && !relaunch)
+        {
+            time_t const left = SunkUntil()[player->GetGUID()] - GameTime::GetGameTime().count();
+            if (left > 0)
+            {
+                handler.PSendSysMessage("船刚被击沉，{} 秒后才能再下水。", uint32(left));
+                return nullptr;
+            }
         }
 
         Position pos;
@@ -349,6 +376,12 @@ namespace
 
         sBoats[player->GetGUID()] = boat->GetGUID();
         boat->SetWaterWalking(true);
+        if (naval)
+        {
+            auto carried = CarriedHealth().find(player->GetGUID());
+            ArmBoat(boat, player, hull, carried != CarriedHealth().end() ? carried->second : 100.0f);
+        }
+        CarriedHealth().erase(player->GetGUID());
         player->EnterVehicle(boat, 0);
         handler.PSendSysMessage("{}已下水。W/S 前后，A/D 转向；再输入 .boat 收回。", hull.name);
         return boat;
@@ -417,7 +450,7 @@ namespace
                 return;
             }
 
-            if (captain->GetVehicle() || !SummonBoat(captain, *hull))
+            if (captain->GetVehicle() || !SummonBoat(captain, *hull, true))
                 return;
 
             for (uint32 delay : { 2000u, 6000u })
@@ -472,6 +505,11 @@ namespace
             if (Player* mate = ObjectAccessor::GetPlayer(*captain, guid))
                 mates.push_back(mate);
 
+        // A refloat or sea-edge return must not repair the hull for free.
+        if (Creature* boat = FindBoat(captain))
+            if (boat->GetMapId() == dest.GetMapId() && boat->IsAlive())
+                CarriedHealth()[captain->GetGUID()] = boat->GetHealthPct();
+
         RemoveBoat(captain);
         if (!captain->TeleportTo(dest))
         {
@@ -501,7 +539,7 @@ namespace
         Creature* boat = FindBoat(captain);
         Hull const* hull = boat ? FindHull(boat->GetEntry()) : nullptr;
         float level = 0.0f;
-        if (!hull || !captain->IsAlive() || captain->IsBeingTeleported()
+        if (!hull || !boat->IsAlive() || !captain->IsAlive() || captain->IsBeingTeleported()
             || (captain->GetVehicleBase() != boat && !captain->IsWithinDist(boat, CREW_RANGE))
             || !SurfaceAt(boat, level))
             return false;
@@ -591,9 +629,49 @@ namespace
     }
 }
 
-struct npc_reborn_boatAI : public NullCreatureAI
+#include "RebornNavalCombat.h"
+
+struct npc_reborn_boatAI : public NavalHullAI
 {
-    explicit npc_reborn_boatAI(Creature* creature) : NullCreatureAI(creature) { }
+    explicit npc_reborn_boatAI(Creature* creature) : NavalHullAI(creature) { }
+
+    // Taking a hit drops the boat out of full speed.
+    void DamageTaken(Unit* attacker, uint32& damage, DamageEffectType /*type*/, SpellSchoolMask /*school*/) override
+    {
+        if (!naval.armed || !damage || attacker == me)
+            return;
+        damage = std::max<uint32>(1, damage * (100 - std::min<uint32>(naval.armor, 90)) / 100);
+        naval.calm = 0;
+        if (naval.gear == 2)
+        {
+            naval.gear = 1;
+            NavalSpeed(me, naval);
+        }
+    }
+
+    // Sunk: everyone goes into the water and the captain waits before launching again.
+    void JustDied(Unit* killer) override
+    {
+        LOG_INFO("module", "mod-reborn-boat: boat {} sunk by {} at {:.1f} {:.1f} {:.1f}", me->GetName(),
+            killer ? killer->GetName() : "unknown", me->GetPositionX(), me->GetPositionY(), me->GetPositionZ());
+        ObjectGuid const owner = OwnerGuid();
+        if (Vehicle* kit = me->GetVehicleKit())
+            kit->RemoveAllPassengers();
+        auto itr = sBoats.find(owner);
+        if (itr != sBoats.end() && itr->second == me->GetGUID())
+            sBoats.erase(itr);
+        if (naval.armed)
+        {
+            uint32 const wait = NavalOption("SunkSeconds", 60);
+            SunkUntil()[owner] = GameTime::GetGameTime().count() + wait;
+            if (Player* captain = ObjectAccessor::GetPlayer(*me, owner))
+            {
+                ChatHandler(captain->GetSession()).PSendSysMessage("你的船被击沉了！{} 秒后可以重新下水。", wait);
+                SendShop(captain, Acore::StringFormat("SUNK\t{}", wait));
+            }
+        }
+        me->DespawnOrUnsummon(5s);
+    }
 
     ObjectGuid OwnerGuid() const
     {
@@ -603,6 +681,23 @@ struct npc_reborn_boatAI : public NullCreatureAI
 
     void UpdateAI(uint32 diff) override
     {
+        if (naval.armed && me->IsAlive())
+        {
+            if (naval.boostMs)
+            {
+                naval.boostMs -= std::min(naval.boostMs, diff);
+                if (!naval.boostMs)
+                    NavalSpeed(me, naval);
+            }
+            if (naval.timer > diff)
+                naval.timer -= diff;
+            else
+            {
+                naval.timer = 1000;
+                NavalTick(this, me);
+            }
+        }
+
         if (_checkTimer > diff)
         {
             _checkTimer -= diff;
@@ -718,6 +813,8 @@ struct npc_reborn_boatAI : public NullCreatureAI
             Creature* boat = FindBoat(captain);
             if (!captain->IsInWorld() || !boat || boat->GetGUID() != boatGuid)
                 return;
+            LOG_INFO("module", "mod-reborn-boat: automatic refloat for {}, boat at {:.1f} {:.1f} {:.1f}",
+                captain->GetName(), boat->GetPositionX(), boat->GetPositionY(), boat->GetPositionZ());
             if (Refloat(captain))
                 ChatHandler(captain->GetSession()).SendSysMessage("船沉到水下了，已浮回水面。");
         }, 100ms);
@@ -741,6 +838,10 @@ struct npc_reborn_boatAI : public NullCreatureAI
 
         if (!apply)
         {
+            if (who == owner && naval.armed)
+                if (Player* captain = passenger->ToPlayer())
+                    SendShop(captain, "SEAOFF");
+
             // The captain left the helm: party bots get off too.
             if (who == owner)
                 boat->m_Events.AddEventAtOffset([boat]()
@@ -817,7 +918,9 @@ public:
         SENDER_CHOOSE = 2,
         SENDER_ROUTE = 3,
         SENDER_PAGE = 4,
-        SENDER_WINDOW = 5
+        SENDER_WINDOW = 5,
+        SENDER_UPGRADE_MENU = 6,
+        SENDER_UPGRADE = 7
     };
 
     static void ShowPage(Player* player, Creature* creature, uint32 page)
@@ -859,7 +962,38 @@ public:
             AddGossipItemFor(player, GOSSIP_ICON_CHAT, "下一页", SENDER_PAGE, page + 1);
         if (page)
             AddGossipItemFor(player, GOSSIP_ICON_CHAT, "上一页", SENDER_PAGE, page - 1);
+        AddGossipItemFor(player, GOSSIP_ICON_TRAINER, "改装当前船只（船炮 / 船体）", SENDER_UPGRADE_MENU, 0);
         AddGossipItemFor(player, GOSSIP_ICON_TAXI, "出海的航标在哪里？", SENDER_ROUTE, 0);
+        SendGossipMenuFor(player, SHIPWRIGHT_TEXT, creature->GetGUID());
+    }
+
+    // Gold buys cannon and hull levels for the chosen boat.
+    static void ShowUpgrades(Player* player, Creature* creature)
+    {
+        ClearGossipMenuFor(player);
+        if (Hull const* hull = ChosenHull(player))
+        {
+            NavalUpgrade const upgrade = LoadUpgrade(player, *hull);
+            for (uint32 part = 0; part < 2; ++part)
+            {
+                uint32 const level = part ? upgrade.hull : upgrade.cannon;
+                char const* const name = part ? "船体" : "船炮";
+                if (level >= NAVAL_MAX_UPGRADE)
+                {
+                    AddGossipItemFor(player, GOSSIP_ICON_CHAT, Acore::StringFormat("{} {}：已满级", hull->name, name),
+                        SENDER_UPGRADE_MENU, 0);
+                    continue;
+                }
+                uint32 const price = UpgradePrice(*hull, level);
+                std::string const text = Acore::StringFormat("{} {} {} 级 -> {} 级（{} +{}%）  {} 金",
+                    hull->name, name, level, level + 1, part ? "血量" : "炮击伤害",
+                    NavalOption("UpgradeStepPct", 7), price);
+                AddGossipItemFor(player, GOSSIP_ICON_MONEY_BAG, text, SENDER_UPGRADE, part, "确定升级吗？", price * GOLD, false);
+            }
+        }
+        else
+            ChatHandler(player->GetSession()).SendSysMessage("请先购买并选择一艘船。");
+        AddGossipItemFor(player, GOSSIP_ICON_CHAT, "返回", SENDER_PAGE, 0);
         SendGossipMenuFor(player, SHIPWRIGHT_TEXT, creature->GetGUID());
     }
 
@@ -874,6 +1008,15 @@ public:
         if (sender == SENDER_PAGE)
         {
             ShowPage(player, creature, action);
+            return true;
+        }
+
+        if (sender == SENDER_UPGRADE_MENU || sender == SENDER_UPGRADE)
+        {
+            if (sender == SENDER_UPGRADE)
+                if (Hull const* hull = ChosenHull(player))
+                    BuyUpgrade(player, *hull, action == 0);
+            ShowUpgrades(player, creature);
             return true;
         }
 
@@ -942,7 +1085,7 @@ public:
             Hull const* picked = FindById(*number);
             if (!gm || !picked || !picked->entry)
             {
-                handler->SendSysMessage("只有 GM 可以用编号试船，且这艘船必须已经开放（1 到 8 是现有船）。");
+                handler->SendSysMessage("只有 GM 可以用编号试船，且这艘船必须已经开放。");
                 return true;
             }
             RemoveBoat(player);
@@ -1106,4 +1249,5 @@ void AddSC_mod_reborn_boat()
     new npc_reborn_shipwright();
     new reborn_boat_commandscript();
     new reborn_boat_playerscript();
+    AddSC_reborn_naval();
 }

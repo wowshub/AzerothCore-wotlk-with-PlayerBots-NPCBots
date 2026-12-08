@@ -920,7 +920,26 @@ local function MakeFloatButton()
     return btn
 end
 
+-- The rested-XP marker belongs to the experience bar under the vehicle bar, but draws above it and covers
+-- the "aim down" arrow. Keep it away while sailing and give it back afterwards.
+local hidTick = false
+
+local function UpdateRestedTick(sailing)
+    local tick = ExhaustionTick
+    if not tick then return end
+    if sailing then
+        if tick:IsShown() then
+            hidTick = true
+            tick:Hide()
+        end
+    elseif hidTick then
+        hidTick = false
+        tick:Show()
+    end
+end
+
 local function UpdateFloatButton()
+    UpdateRestedTick(OnBoat())
     if not OnBoat() then
         if floatButton then floatButton:Hide() end
         return
