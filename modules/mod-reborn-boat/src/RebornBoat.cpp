@@ -759,6 +759,7 @@ namespace
 
 #include "RebornNavalCombat.h"
 #include "RebornNavalExpedition.h"
+#include "RebornNavalHonors.h"
 #include "RebornNavalArena.h"
 
 struct npc_reborn_boatAI : public NavalHullAI
@@ -796,6 +797,7 @@ struct npc_reborn_boatAI : public NavalHullAI
         {
             SeaNews(me->GetMap(), Acore::StringFormat("【海战】{} 击沉了 {} 的船！", sunkBy->GetName(), sailor->GetName()));
             WarSinking(me, sailor, sunkBy, killer->ToCreature());
+            NavalHonors(sunkBy);
         }
         else if (naval.armed)
             WarStreakOver(owner);
@@ -1578,7 +1580,10 @@ public:
     void OnPlayerDuelEnd(Player* winner, Player* loser, DuelCompleteType type) override
     {
         if (type == DUEL_WON && winner && loser && HullAI(FindBoat(winner)) && HullAI(FindBoat(loser)))
+        {
             WarDuel(winner, loser);
+            NavalHonors(winner);
+        }
         for (Player* side : { winner, loser })
             if (Creature* boat = side ? FindBoat(side) : nullptr)
                 if (HullAI(boat))
@@ -1639,6 +1644,7 @@ public:
 
     void OnPlayerLogin(Player* player) override
     {
+        NavalHonors(player);
         ArenaLogin(player);
     }
 

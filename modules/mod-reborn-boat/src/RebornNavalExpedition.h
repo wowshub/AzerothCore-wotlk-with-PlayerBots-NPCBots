@@ -199,6 +199,8 @@ namespace
             : Acore::StringFormat("第 {} 波（共 {} 波）：敌船来袭，共 {} 艘！", exp.wave, EXPEDITION_WAVE_COUNT, raiders + gunboats));
     }
 
+    void NavalHonors(Player* player);          // RebornNavalHonors.h
+
     void ExpeditionClear(Expedition& exp, Player* any)
     {
         for (ObjectGuid const& guid : exp.ships)
@@ -247,7 +249,7 @@ namespace
             if (!rec.best || exp.age < rec.best)
                 tag += Acore::StringFormat("；新纪录 {} 分 {} 秒", exp.age / 60, exp.age % 60);
             uint32 const best = (!rec.best || exp.age < rec.best) ? exp.age : rec.best;
-            CharacterDatabase.Execute("INSERT INTO reborn_naval_record (account, difficulty, clears, best_seconds, day, today) VALUES ({}, {}, 1, {}, {}, 1) "
+            CharacterDatabase.DirectExecute("INSERT INTO reborn_naval_record (account, difficulty, clears, best_seconds, day, today) VALUES ({}, {}, 1, {}, {}, 1) "
                 "ON DUPLICATE KEY UPDATE clears = {}, best_seconds = {}, day = {}, today = {}",
                 account, diff, best, today, rec.clears + 1, best, today, rec.today + 1);
             if (pay)
@@ -255,6 +257,7 @@ namespace
             handler.PSendSysMessage("远征成功！用时 {} 分 {} 秒，击沉 {} 艘敌船，奖励 {} 金币（{}）。",
                 exp.age / 60, exp.age % 60, exp.launched, pay, tag);
             SendShop(player, Acore::StringFormat("EXPED\tEND\t1\t{}\t{}\t{}\t{}\t{}", exp.age, exp.launched, exp.sunk, pay, tag));
+            NavalHonors(player);
         }
         ExpeditionSay(crew, "黑帆旗舰沉没，海域恢复了平静。");
     }

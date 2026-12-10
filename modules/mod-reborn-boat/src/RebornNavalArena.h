@@ -616,7 +616,11 @@ namespace
                     : uint32(winner) == side.team ? std::string("你方获胜！") : std::string("你方落败。")) + how);
         }
         if (match.ranked)
+        {
             ArenaRecordResult(match.bracket, entrants, winner);
+            for (ArenaEntrant const& entrant : entrants)
+                NavalHonors(entrant.player);
+        }
         else
             for (ArenaEntrant const& entrant : entrants)
                 if (entrant.player)
