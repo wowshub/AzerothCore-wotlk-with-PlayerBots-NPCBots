@@ -14,17 +14,20 @@
  * - NAVAL1A: on the trial sea boats carry weapons, hull points and gold upgrades; AI pirate ships and
  *   the island bosses shoot back (RebornNaval*.h).
  */
+#include "CharacterCache.h"
 #include "Chat.h"
 #include "CommandScript.h"
 #include "Config.h"
 #include "Creature.h"
 #include "CreatureScript.h"
+#include "DBCStores.h"
 #include "DatabaseEnv.h"
 #include "GameGraveyard.h"
 #include "GameTime.h"
 #include "Group.h"
 #include "Log.h"
 #include "Map.h"
+#include "MapMgr.h"
 #include "MotionMaster.h"
 #include "ObjectMgr.h"
 #include "ObjectAccessor.h"
@@ -48,7 +51,10 @@
 #include "WorldSession.h"
 #include <algorithm>
 #include <cmath>
+#include <mutex>
+#include <memory>
 #include <string>
+#include <tuple>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -60,6 +66,11 @@ namespace
     constexpr uint32 SHIPWRIGHT_TEXT = 9190020;
     constexpr float CREW_RANGE = 40.0f;
     constexpr uint32 SEA_MAP = 12900;
+    constexpr uint32 ARENA_MAP = 12901;     // NAVAL7A: open water without islands, for matches
+    constexpr uint8 ARENA_LEVEL = 80;
+
+    inline bool IsNavalSea(uint32 mapId) { return mapId == SEA_MAP || mapId == ARENA_MAP; }
+    bool ArenaBusy(ObjectGuid guid);        // RebornNavalArena.h
     constexpr float SEA_EDGE = 1450.0f;     // the sea has terrain out to 1600 yards from its middle
     constexpr float BUOY_RANGE = 20.0f;
     constexpr uint32 BUOY_SECONDS = 3;      // stay this long beside a buoy to set sail
@@ -282,6 +293,7 @@ namespace
     }
 
 #include "RebornNaval.h"
+#include "RebornNavalWar.h"
 
     // Looks for deep enough water under the player or a short way ahead (so it also works from a dock or beach).
     bool FindWater(Player* player, float draft, Position& out)
@@ -354,7 +366,13 @@ namespace
             return nullptr;
         }
 
-        bool const naval = player->GetMapId() == SEA_MAP && NavalEnabled();
+        if (!relaunch && ArenaBusy(player->GetGUID()))
+        {
+            handler.SendSysMessage("比赛中不能重新召唤船。");
+            return nullptr;
+        }
+
+        bool const naval = IsNavalSea(player->GetMapId()) && NavalEnabled();
         if (naval && !relaunch)
         {
             time_t const left = SunkUntil()[player->GetGUID()] - GameTime::GetGameTime().count();
@@ -390,6 +408,7 @@ namespace
         {
             auto carried = CarriedHealth().find(player->GetGUID());
             ArmBoat(boat, player, hull, carried != CarriedHealth().end() ? carried->second : 100.0f);
+            StartGuard(player, boat);
         }
         CarriedHealth().erase(player->GetGUID());
         player->EnterVehicle(boat, 0);
@@ -581,6 +600,65 @@ namespace
         player->GetSession()->SendPacket(&data);
     }
 
+    // The ranking window: RKB board / RKR place name class sunk lost best duelWon duelLost team (top 20)
+    // / RKM place(0 = not listed) sunk lost streak best duelWon duelLost listed allianceSunk hordeSunk / RKE board
+    // team: 0 Alliance, 1 Horde
+    // Boards 3, 4, 5 (1v1, 2v2, 5v5): the same lines with rating, wins, losses in the places of sunk, lost, best.
+    void SendArenaRank(Player* player, uint32 board)
+    {
+        uint32 const bracket = board == 3 ? 1 : board == 4 ? 2 : 5;
+        std::vector<ArenaRow> const rows = ArenaRanked(bracket);
+        ObjectGuid::LowType const self = player->GetGUID().GetCounter();
+        SendShop(player, Acore::StringFormat("RKB\t{}", board));
+        uint32 myPlace = 0;
+        for (std::size_t i = 0; i < rows.size(); ++i)
+        {
+            if (rows[i].first == self)
+                myPlace = uint32(i + 1);
+            if (i >= 20)
+                continue;
+            ArenaRecord const& r = rows[i].second;
+            if (CharacterCacheEntry const* who = sCharacterCache->GetCharacterCacheByGuid(ObjectGuid::Create<HighGuid::Player>(rows[i].first)))
+                SendShop(player, Acore::StringFormat("RKR\t{}\t{}\t{}\t{}\t{}\t{}\t0\t0\t{}", i + 1, who->Name,
+                    uint32(who->Class), r.rating, r.wins, r.losses, uint32(Player::TeamIdForRace(who->Race))));
+        }
+        ArenaRecord const mine = MyArena(bracket, self);
+        std::pair<uint32, uint32> const sides = FactionSinkings();
+        SendShop(player, Acore::StringFormat("RKM\t{}\t{}\t{}\t{}\t0\t0\t0\t{}\t{}\t{}", myPlace, mine.rating, mine.wins,
+            mine.losses, rows.size(), sides.first, sides.second));
+        SendShop(player, Acore::StringFormat("RKE\t{}", board));
+    }
+
+    void SendRank(Player* player, uint32 board)
+    {
+        if (board >= 3)
+        {
+            SendArenaRank(player, board);
+            return;
+        }
+        std::vector<WarRow> const rows = Ranked(board);
+        ObjectGuid::LowType const self = player->GetGUID().GetCounter();
+        SendShop(player, Acore::StringFormat("RKB\t{}", board));
+        uint32 myPlace = 0;
+        for (std::size_t i = 0; i < rows.size(); ++i)
+        {
+            if (rows[i].first == self)
+                myPlace = uint32(i + 1);
+            if (i >= 20)
+                continue;
+            WarRecord const& r = rows[i].second;
+            if (CharacterCacheEntry const* who = sCharacterCache->GetCharacterCacheByGuid(ObjectGuid::Create<HighGuid::Player>(rows[i].first)))
+                SendShop(player, Acore::StringFormat("RKR\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}", i + 1, who->Name,
+                    uint32(who->Class), r.sunk, r.lost, r.best, r.duelWon, r.duelLost,
+                    uint32(Player::TeamIdForRace(who->Race))));
+        }
+        WarRecord const mine = MyWar(self);
+        std::pair<uint32, uint32> const sides = FactionSinkings();
+        SendShop(player, Acore::StringFormat("RKM\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}", myPlace, mine.sunk, mine.lost,
+            mine.streak, mine.best, mine.duelWon, mine.duelLost, rows.size(), sides.first, sides.second));
+        SendShop(player, Acore::StringFormat("RKE\t{}", board));
+    }
+
     // BEGIN count / SHIP id key entry gold level seats speed*10 length*10 width*10 height*10 owned current available / END copper level
     void SendList(Player* player)
     {
@@ -643,6 +721,8 @@ namespace
             Hull const* hull = ChosenHull(player);
             if (!hull)
                 SendShop(player, "ERR\tNOTOWNED");
+            else if (RecallRefused(player))
+                SendShop(player, "ERR\tSUMMON");
             else
             {
                 RemoveBoat(player);
@@ -651,8 +731,11 @@ namespace
         }
         else if (verb == "DISMISS")
         {
-            RemoveBoat(player);
-            SendShop(player, "OK\tDISMISS\t0");
+            if (!RecallRefused(player))
+            {
+                RemoveBoat(player);
+                SendShop(player, "OK\tDISMISS\t0");
+            }
         }
         else if (verb == "UPG")
             SendUpgrades(player, id);
@@ -676,6 +759,7 @@ namespace
 
 #include "RebornNavalCombat.h"
 #include "RebornNavalExpedition.h"
+#include "RebornNavalArena.h"
 
 struct npc_reborn_boatAI : public NavalHullAI
 {
@@ -686,7 +770,11 @@ struct npc_reborn_boatAI : public NavalHullAI
     {
         if (!naval.armed || !damage || attacker == me)
             return;
+        if (HullAI(attacker))
+            naval.foeHit = GameTime::GetGameTime().count();
         damage = std::max<uint32>(1, damage * (100 - std::min<uint32>(naval.armor, 90)) / 100);
+        if (me->GetMapId() == ARENA_MAP)
+            ArenaHit(me, OwnerGuid(), damage);
         naval.calm = 0;
         if (naval.gear == 2)
         {
@@ -706,11 +794,11 @@ struct npc_reborn_boatAI : public NavalHullAI
         Player* sailor = ObjectAccessor::GetPlayer(*me, owner);
         if (naval.armed && sunkBy && sailor && sunkBy != sailor)
         {
-            std::string const news = Acore::StringFormat("【海战】{} 击沉了 {} 的船！", sunkBy->GetName(), sailor->GetName());
-            for (MapReference const& ref : me->GetMap()->GetPlayers())
-                if (Player* anyone = ref.GetSource())
-                    ChatHandler(anyone->GetSession()).SendSysMessage(news);
+            SeaNews(me->GetMap(), Acore::StringFormat("【海战】{} 击沉了 {} 的船！", sunkBy->GetName(), sailor->GetName()));
+            WarSinking(me, sailor, sunkBy, killer->ToCreature());
         }
+        else if (naval.armed)
+            WarStreakOver(owner);
         if (Vehicle* kit = me->GetVehicleKit())
             kit->RemoveAllPassengers();
         auto itr = sBoats.find(owner);
@@ -1118,6 +1206,8 @@ public:
             { "expedition", HandleExpedition, SEC_PLAYER, Console::No },
             { "ringtest", HandleRingTest, SEC_PLAYER, Console::No },
             { "duel", HandleDuel, SEC_PLAYER, Console::No },
+            { "rank", HandleRank, SEC_PLAYER, Console::No },
+            { "arena", HandleArena, SEC_PLAYER, Console::No },
             { "pvp",  HandlePvp,  SEC_PLAYER, Console::No },
             { "",     HandleBoat, SEC_PLAYER, Console::No }
         };
@@ -1170,6 +1260,35 @@ public:
             player->CastSpell(target, 62875, true);
             handler->SendSysMessage(player->duel ? "已发出船决斗邀请，等待对方接受。" : "决斗没能发起（区域不允许或对方屏蔽了你）。");
         }
+        return true;
+    }
+
+    // .boat arena [join [1|2|5] | leave | invite | accept | decline]: the sea arena.
+    static bool HandleArena(ChatHandler* handler, Optional<std::string> what, Optional<uint32> size)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+        std::string const word = what.value_or("join");
+        if (word == "join")
+            ArenaJoin(player, size.value_or(1));
+        else if (word == "leave")
+            ArenaLeave(player);
+        else if (word == "invite")
+            ArenaInvite(player);
+        else if (word == "accept" || word == "decline")
+            ArenaAccept(player, word == "accept");
+        else
+            handler->SendSysMessage("用法：.boat arena join [1|2|5] | leave | invite | accept | decline");
+        return true;
+    }
+
+    static bool HandleRank(ChatHandler* handler)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+        TellRank(handler, player);
         return true;
     }
 
@@ -1276,6 +1395,9 @@ public:
             return false;
 
         bool const gm = handler->GetSession()->GetSecurity() >= SEC_GAMEMASTER;
+
+        if (!number && RecallRefused(player))
+            return true;
 
         if (!number && RemoveBoat(player))
         {
@@ -1404,12 +1526,12 @@ public:
 
     void OnDamage(Unit* attacker, Unit* victim, uint32& damage) override
     {
-        if (!damage || !victim || !victim->IsPlayer() || victim->GetMapId() != SEA_MAP)
+        if (!damage || !victim || !victim->IsPlayer() || !IsNavalSea(victim->GetMapId()))
             return;
         if (!HullAI(victim->GetVehicleBase()) || !NavalOption("ProtectRiders", 1))
             return;
 
-        static std::unordered_map<ObjectGuid::LowType, uint32> told;    // only the sea map's thread gets here
+        thread_local std::unordered_map<ObjectGuid::LowType, uint32> told;     // the sea and arena maps run apart
         uint32 const now = uint32(GameTime::GetGameTime().count());
         uint32& last = told[victim->GetGUID().GetCounter()];
         if (now >= last + 5)
@@ -1428,7 +1550,7 @@ class reborn_boat_playerscript : public PlayerScript
 public:
     reborn_boat_playerscript() : PlayerScript("reborn_boat_playerscript",
         { PLAYERHOOK_ON_BEFORE_LOGOUT, PLAYERHOOK_ON_BEFORE_TELEPORT, PLAYERHOOK_ON_BEFORE_SEND_CHAT_MESSAGE,
-          PLAYERHOOK_ON_PLAYER_JUST_DIED, PLAYERHOOK_ON_DUEL_END, PLAYERHOOK_ON_BEFORE_CHOOSE_GRAVEYARD }) { }
+          PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_PLAYER_JUST_DIED, PLAYERHOOK_ON_DUEL_END, PLAYERHOOK_ON_BEFORE_CHOOSE_GRAVEYARD }) { }
 
     // NAVAL6A V2: dying on the trial sea releases to the nearest of its own four spirit healers (middle of the
     // sea and the three islands) instead of the faction's default graveyard on the mainland.
@@ -1453,14 +1575,17 @@ public:
     }
 
     // NAVAL8A: after a boat duel both boats go back to full hull and ammunition.
-    void OnPlayerDuelEnd(Player* winner, Player* loser, DuelCompleteType /*type*/) override
+    void OnPlayerDuelEnd(Player* winner, Player* loser, DuelCompleteType type) override
     {
+        if (type == DUEL_WON && winner && loser && HullAI(FindBoat(winner)) && HullAI(FindBoat(loser)))
+            WarDuel(winner, loser);
         for (Player* side : { winner, loser })
             if (Creature* boat = side ? FindBoat(side) : nullptr)
                 if (HullAI(boat))
                 {
                     boat->SetFullHealth();
                     boat->SetPower(POWER_ENERGY, boat->GetMaxPower(POWER_ENERGY));
+                    HullAI(boat)->naval.foeHit = 0;
                 }
     }
 
@@ -1489,7 +1614,32 @@ public:
                 ChatHandler(player->GetSession()).SendSysMessage(error);
             return;
         }
+        // NAVAL7A: the arena buttons.
+        bool const join = body == "AQJOIN" || body.rfind("AQJOIN\t", 0) == 0;
+        if (join || body == "AQLEAVE" || body == "AINVITE" || body == "AACC" || body == "ADEC")
+        {
+            if (join)
+                ArenaJoin(player, body.size() > 7 ? uint32(strtoul(body.c_str() + 7, nullptr, 10)) : 1);
+            else if (body == "AQLEAVE")
+                ArenaLeave(player);
+            else if (body == "AINVITE")
+                ArenaInvite(player);
+            else
+                ArenaAccept(player, body == "AACC");
+            return;
+        }
+        // The ranking window asks for one board: RANK <0 sinkings|1 best run|2 duels|3, 4, 5 arena 1v1, 2v2, 5v5>.
+        if (body.rfind("RANK\t", 0) == 0)
+        {
+            SendRank(player, std::min<uint32>(5, uint32(strtoul(body.c_str() + 5, nullptr, 10))));
+            return;
+        }
         HandleShopMessage(player, body);
+    }
+
+    void OnPlayerLogin(Player* player) override
+    {
+        ArenaLogin(player);
     }
 
     void OnPlayerBeforeLogout(Player* player) override
@@ -1515,6 +1665,7 @@ public:
     void OnStartup() override
     {
         LoadCatalog();
+        LoadWarRecords();
     }
 };
 
@@ -1528,4 +1679,5 @@ void AddSC_mod_reborn_boat()
     new reborn_boat_unitscript();
     AddSC_reborn_naval();
     AddSC_reborn_expedition();
+    AddSC_reborn_arena();
 }

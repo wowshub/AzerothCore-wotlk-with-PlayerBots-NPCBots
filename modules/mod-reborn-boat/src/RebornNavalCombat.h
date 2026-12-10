@@ -5,6 +5,11 @@
 
 namespace
 {
+    bool ArenaFoes(Player* a, Player* b);       // RebornNavalArena.h
+    bool ArenaShipIsFoe(Unit* around, Creature* other);
+    Creature* ArenaPrey(Creature* hunter);
+    void ArenaRadar(Creature* boat, Player* captain);
+
     // The captain at the helm of this boat, if any.
     Player* Captain(Creature* boat)
     {
@@ -53,11 +58,13 @@ namespace
         Player* b = Captain(theirs);
         if (!a || !b || a == b)
             return false;
+        if (mine->GetMapId() == ARENA_MAP)
+            return ArenaFoes(a, b);     // a match, whatever the factions
         if (DuelOpponent(a) == b)
             return true;
         if (DuelOpponent(a) || DuelOpponent(b))
             return false;       // a duel is left alone by everybody else
-        return NavalPvpOn() && a->GetTeamId() != b->GetTeamId() && !a->IsInSameRaidWith(b)
+        return !Guarded(theirs) && NavalPvpOn() && a->GetTeamId() != b->GetTeamId() && !a->IsInSameRaidWith(b)
             && InWarZone(mine) && InWarZone(theirs);
     }
 
@@ -65,14 +72,14 @@ namespace
     std::vector<Creature*> PlayerFoes(Creature* boat, float range)
     {
         std::vector<Creature*> found;
-        if (!boat || boat->GetMapId() != SEA_MAP)
+        if (!boat || !IsNavalSea(boat->GetMapId()))
             return found;
         for (MapReference const& ref : boat->GetMap()->GetPlayers())
         {
             Player* other = ref.GetSource();
             Unit* base = other ? other->GetVehicleBase() : nullptr;
             Creature* theirs = base ? base->ToCreature() : nullptr;
-            if (theirs && theirs->IsAlive() && HullAI(theirs) && boat->GetExactDist2d(theirs) <= range && BoatsAreFoes(boat, theirs))
+            if (theirs && theirs->IsAlive() && HullAI(theirs) && boat->InSamePhase(theirs) && boat->GetExactDist2d(theirs) <= range && BoatsAreFoes(boat, theirs))
                 found.push_back(theirs);
         }
         return found;
@@ -93,7 +100,7 @@ namespace
     bool IsNavalEnemy(Unit const* unit)
     {
         Creature const* creature = unit ? unit->ToCreature() : nullptr;
-        if (!creature || creature->GetMapId() != SEA_MAP)
+        if (!creature || !IsNavalSea(creature->GetMapId()))
             return false;
         if (IsNavalShip(creature->GetEntry()))
             return true;
@@ -110,6 +117,9 @@ namespace
             around->GetCreatureListWithEntryInGrid(some, entry, range);
             ships.splice(ships.end(), some);
         }
+        // NAVAL7B: in a match only the other team's ships are enemies.
+        if (around->GetMapId() == ARENA_MAP)
+            ships.remove_if([around](Creature* ship) { return !ArenaShipIsFoe(around, ship); });
         return ships;
     }
 
@@ -194,8 +204,8 @@ namespace
         Player const* sailor = Captain(boat);
         // One below the captain still shoots at the captain's level, so a low boss is not harmless.
         uint32 const mine = sailor ? sailor->GetLevel() : boat->GetLevel();
-        uint32 const level = std::min<uint32>(std::max<uint32>(shooter->GetLevel(), mine),
-            mine + NavalOption("LevelGapCap", 10));
+        uint32 const level = boat->GetMapId() == ARENA_MAP ? ARENA_LEVEL
+            : std::min<uint32>(std::max<uint32>(shooter->GetLevel(), mine), mine + NavalOption("LevelGapCap", 10));
         uint32 const weight = std::max<uint32>(1, NavalUnitHealth(uint8(std::min<uint32>(level, 80))) * power / 100);
 
         shooter->m_Events.AddEventAtOffset([shooter, boatGuid, x, y, z, radius, weight]()
@@ -232,7 +242,8 @@ namespace
         float const range = float(NavalOption("BossRange", 120)) + 30.0f;
         if (Unit* selected = captain->GetSelectedUnit())
         {
-            if (selected->IsAlive() && IsNavalEnemy(selected) && boat->GetExactDist2d(selected) <= range)
+            if (selected->IsAlive() && IsNavalEnemy(selected) && boat->GetExactDist2d(selected) <= range
+                && (boat->GetMapId() != ARENA_MAP || ArenaShipIsFoe(boat, selected->ToCreature())))
                 return selected->ToCreature();
             // NAVAL6A: a selected enemy captain (or the boat) shows that boat
             Unit* base = selected->ToPlayer() ? selected->GetVehicleBase() : selected;
@@ -277,6 +288,11 @@ namespace
     // FOES bx:by TAB dx:dy:kind:id;...  every enemy ship within sight, relative to the boat (world axes), nearest first, for the minimap.
     void NavalFoes(Creature* boat, Player* captain)
     {
+        if (boat->GetMapId() == ARENA_MAP)
+        {
+            ArenaRadar(boat, captain);
+            return;
+        }
         std::vector<std::pair<float, std::string>> found;
         for (Creature* ship : NavalShips(boat, float(NavalOption("FoeRange", 700))))
         {
@@ -370,7 +386,7 @@ namespace
             if (naval.gear == 0)
                 heal += heal / 4;
         }
-        else if (naval.calm >= 15 && !boat->IsInCombat())
+        else if (naval.calm >= 15 && !boat->IsInCombat() && boat->GetMapId() != ARENA_MAP)
             heal = boat->GetMaxHealth() / 50;
         if (heal && boat->GetHealth() < boat->GetMaxHealth())
             boat->ModifyHealth(int32(heal));
@@ -469,6 +485,8 @@ class spell_reborn_naval_gun : public SpellScript
                 return false;
             Unit* base = unit->ToPlayer() ? unit->GetVehicleBase() : unit;
             Creature* theirs = base ? base->ToCreature() : nullptr;
+            if (theirs && mine->GetMapId() == ARENA_MAP && IsNavalShip(theirs->GetEntry()))
+                return !ArenaShipIsFoe(mine, theirs);
             return theirs && HullAI(theirs) && (unit->ToPlayer() || !BoatsAreFoes(mine, theirs));
         });
         for (Creature* foe : PlayerFoes(mine, 200.0f))
@@ -476,6 +494,13 @@ class spell_reborn_naval_gun : public SpellScript
                 && foe->GetExactDist2d(fell->GetPositionX(), fell->GetPositionY()) <= blast + NavalShipReach(foe)
                 && std::find(targets.begin(), targets.end(), foe) == targets.end())
                 targets.push_back(foe);
+        // NAVAL7B: an enemy computer ship may wear friendly colours, so the stock selection misses it.
+        if (mine->GetMapId() == ARENA_MAP)
+            for (Creature* ship : NavalShips(mine, 200.0f))
+                if (ship->IsAlive() && caster->GetExactDist2d(ship) >= blind
+                    && ship->GetExactDist2d(fell->GetPositionX(), fell->GetPositionY()) <= blast + NavalShipReach(ship)
+                    && std::find(targets.begin(), targets.end(), ship) == targets.end())
+                    targets.push_back(ship);
     }
 
     void Damage(SpellEffIndex /*effIndex*/)
@@ -492,7 +517,7 @@ class spell_reborn_naval_gun : public SpellScript
         Creature* struck = hit ? hit->ToCreature() : nullptr;
         Player* victim = struck && HullAI(struck) ? Captain(struck) : nullptr;
         if (victim)
-            value = int32(NavalUnitHealth(victim->GetLevel()) * pct / 100.0f * UpgradeFactor(ai->naval.cannon)
+            value = int32(NavalUnitHealth(struck->GetMapId() == ARENA_MAP ? ARENA_LEVEL : victim->GetLevel()) * pct / 100.0f * UpgradeFactor(ai->naval.cannon)
                 * NavalOption("PvpDamagePct", 100) / 100.0f);
         // NAVAL8A: a boat that is dueling the shooter is not sunk: it stops at 1 hp and the duel ends.
         Player* loser = nullptr;
@@ -647,6 +672,12 @@ class spell_reborn_naval_aim_cannon : public SpellScript
             return;
 
         Creature* boat = GetCaster()->ToCreature();
+        if (Guarded(boat))                                  // NAVAL6B: firing gives up the relaunch guard
+        {
+            ai->naval.guardUntil = 0;
+            if (Player* captain = Captain(boat))
+                ChatHandler(captain->GetSession()).SendNotification("你开炮了，下水保护解除");
+        }
         bool const gun = GetSpellInfo()->Id == SPELL_NAVAL_GUN;
         if (gun)
             boat->ModifyPower(POWER_ENERGY, -int32(NAVAL_GUN_AMMO));
@@ -930,6 +961,11 @@ struct npc_reborn_pirate_shipAI : public NullCreatureAI
             return;
 
         ShipProfile const profile = ProfileOf(me->GetEntry());
+        if (me->GetMapId() == ARENA_MAP)
+        {
+            ArenaDuty(profile);
+            return;
+        }
         float const range = profile.range;
         Creature* boat = _target.IsEmpty() ? nullptr : ObjectAccessor::GetCreatureOrPetOrVehicle(*me, _target);
         if (boat && (!boat->IsAlive() || !HullAI(boat) || !Captain(boat) || me->GetExactDist2d(boat) > range * 1.6f
@@ -952,8 +988,9 @@ struct npc_reborn_pirate_shipAI : public NullCreatureAI
         if (fresh)
         {
             // A new fight: measure the ship against the captain and start whole. Changing targets in a fight does not heal.
-            uint32 const health = NavalUnitHealth(captain->GetLevel()) * profile.health * ShipScaleOf(me->GetGUID()).first / 100;
-            me->SetLevel(captain->GetLevel(), false);
+            uint8 const level = captain->GetLevel();
+            uint32 const health = NavalUnitHealth(level) * profile.health * ShipScaleOf(me->GetGUID()).first / 100;
+            me->SetLevel(level, false);
             me->SetCreateHealth(health);
             me->SetMaxHealth(health);
             me->SetHealth(health);
@@ -980,7 +1017,7 @@ struct npc_reborn_pirate_shipAI : public NullCreatureAI
 
         if (_shot)
             --_shot;
-        else if (me->GetExactDist2d(boat) <= range)
+        else if (me->GetExactDist2d(boat) <= profile.range)
         {
             _shot = std::max<uint32>(2, profile.shotSeconds);
             if (profile.salvo)
@@ -1008,6 +1045,66 @@ struct npc_reborn_pirate_shipAI : public NullCreatureAI
     }
 
 private:
+    // NAVAL7B: in a match the ship goes for the nearest enemy, a player's boat or another computer ship. Its health
+    // was set when it was launched.
+    void ArenaDuty(ShipProfile const& profile)
+    {
+        Creature* prey = _target.IsEmpty() ? nullptr : ObjectAccessor::GetCreatureOrPetOrVehicle(*me, _target);
+        if (!prey || !ArenaShipIsFoe(me, prey) || me->GetExactDist2d(prey) > 150.0f)
+            prey = ArenaPrey(me);
+        if (!prey)
+        {
+            _target.Clear();
+            return;
+        }
+        if (_target.IsEmpty())
+            _shot = 2;
+        _target = prey->GetGUID();
+        if (_dash && !--_dash)
+            Pace(1.0f);
+        Sail(prey, profile.orbit, _dash ? 0.8f : 0.35f);
+
+        if (_shot)
+            --_shot;
+        else if (me->GetExactDist2d(prey) <= profile.range)
+        {
+            _shot = std::max<uint32>(2, profile.shotSeconds);
+            uint32 const power = profile.power * ShipScaleOf(me->GetGUID()).second / 100;
+            if (NavalHullAI* ai = HullAI(prey))
+                NavalVolley(me, ai, prey, power);
+            else
+                ShipShell(prey, power);
+        }
+    }
+
+    // One computer ship shelling another: no red ring or warning, and two shells in three find their mark.
+    void ShipShell(Creature* prey, uint32 power)
+    {
+        float const x = prey->GetPositionX();
+        float const y = prey->GetPositionY();
+        float const z = prey->GetPositionZ();
+        uint32 const flight = uint32(me->GetExactDist2d(x, y) / 50.0f * 1000.0f);
+        uint32 const delay = std::max<uint32>(1500, flight + 100);
+        uint32 const weight = std::max<uint32>(1, NavalUnitHealth(ARENA_LEVEL) * power / 100);
+        bool const lands = roll_chance_i(int32(NavalOption("ArenaAiAimPct", 66)));
+        Creature* shooter = me;
+        ObjectGuid const guid = prey->GetGUID();
+        shooter->m_Events.AddEventAtOffset([shooter, x, y, z]()
+        {
+            if (shooter->IsAlive() && shooter->IsInWorld())
+                shooter->CastSpell(x, y, z, SPELL_NAVAL_GUN, true);
+        }, Milliseconds(delay - flight));
+        shooter->m_Events.AddEventAtOffset([shooter, guid, x, y, z, weight, lands]()
+        {
+            if (!shooter->IsAlive() || !shooter->IsInWorld())
+                return;
+            shooter->CastSpell(x, y, z, NAVAL_SPLASH, true);
+            Creature* hit = ObjectAccessor::GetCreatureOrPetOrVehicle(*shooter, guid);
+            if (lands && hit && hit->IsAlive() && ArenaShipIsFoe(shooter, hit))
+                Unit::DealDamage(shooter, hit, weight, nullptr, SPELL_DIRECT_DAMAGE, SPELL_SCHOOL_MASK_FIRE);
+        }, Milliseconds(delay));
+    }
+
     void ClearMines()
     {
         for (Mine const& mine : _mines)
@@ -1025,7 +1122,8 @@ private:
             Player* player = pair.GetSource();
             Creature* boat = player ? FindBoat(player) : nullptr;
             NavalHullAI* ai = HullAI(boat);
-            if (!ai || !ai->naval.armed || !boat->IsAlive() || Captain(boat) != player || player->IsGameMaster())
+            if (!ai || !ai->naval.armed || !boat->IsAlive() || !me->InSamePhase(boat) || Captain(boat) != player
+                || player->IsGameMaster())
                 continue;
             if (boat->GetExactDist2d(x, y) <= range)
                 found.push_back(boat);
@@ -1183,7 +1281,7 @@ private:
             return;
         NavalUpgrade upgrade;
         upgrade.ram = ai->naval.ram;
-        NavalStats const stats = StatsOf(*hull, upgrade, player->GetLevel());
+        NavalStats const stats = StatsOf(*hull, upgrade, me->GetMapId() == ARENA_MAP ? ARENA_LEVEL : player->GetLevel());
         uint32 stun = stats.stunMs;
         if (me->GetEntry() == NAVAL_FLAGSHIP)
             stun /= 2;                                   // the big ship shrugs it off
@@ -1239,7 +1337,8 @@ private:
             Player* player = pair.GetSource();
             Creature* boat = player ? FindBoat(player) : nullptr;
             NavalHullAI* ai = HullAI(boat);
-            if (!ai || !ai->naval.armed || !boat->IsAlive() || Captain(boat) != player || me->GetExactDist2d(boat) > 220.0f)
+            if (!ai || !ai->naval.armed || !boat->IsAlive() || !me->InSamePhase(boat) || Captain(boat) != player
+                || me->GetExactDist2d(boat) > 220.0f || (me->GetMapId() == ARENA_MAP && !ArenaShipIsFoe(boat, me)))
                 continue;
             Hull const* other = FindHull(boat->GetEntry());
             if (!other)
@@ -1321,7 +1420,8 @@ private:
             Player* player = pair.GetSource();
             Creature* boat = player ? FindBoat(player) : nullptr;
             NavalHullAI* ai = HullAI(boat);
-            if (!ai || !ai->naval.armed || !boat->IsAlive() || Captain(boat) != player || player->IsGameMaster())
+            if (!ai || !ai->naval.armed || !boat->IsAlive() || !me->InSamePhase(boat) || Captain(boat) != player
+                || player->IsGameMaster())
                 continue;
             float const distance = me->GetExactDist2d(boat);
             if (distance <= range && (!best || distance < me->GetExactDist2d(best)))

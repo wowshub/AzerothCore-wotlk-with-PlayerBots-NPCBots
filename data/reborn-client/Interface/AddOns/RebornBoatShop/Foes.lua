@@ -10,11 +10,11 @@ local WHITE = "Interface\\Buttons\\WHITE8X8"
 local failed = false
 local MAXDOTS = 14
 local RADIUS = { [0] = 233.33, 200, 166.67, 133.33, 100, 66.67 }   -- yards from the minimap centre to its edge, outdoors
-local COLORS = { [0] = { 1, 0.15, 0.1 }, { 1, 0.6, 0.1 }, { 0.8, 0.3, 1 } }
-local SIZES = { [0] = 7, 7, 11 }
+local COLORS = { [0] = { 1, 0.15, 0.1 }, { 1, 0.6, 0.1 }, { 0.8, 0.3, 1 }, { 0.2, 0.85, 1 } }    -- 3: own team (arena)
+local SIZES = { [0] = 7, 7, 11, 7 }
 local KINDS = {
-    zh = { [0] = "劫掠船", "炮艇", "旗舰" },
-    en = { [0] = "Raider", "Gunboat", "Flagship" },
+    zh = { [0] = "劫掠船", "炮艇", "旗舰", "队友" },
+    en = { [0] = "Raider", "Gunboat", "Flagship", "Ally" },
 }
 
 RebornBoatFoes = { list = {}, at = 0 }
@@ -93,7 +93,8 @@ local function Pin(i)
         local e = self.foe
         if not e then return end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        GameTooltip:AddLine("#" .. (self.n or "?") .. " " .. (KINDS[Lang()][e.kind] or "?"), 1, 0.3, 0.2)
+        if e.kind == 3 then GameTooltip:AddLine(KINDS[Lang()][3], 0.3, 0.85, 1)
+        else GameTooltip:AddLine("#" .. (self.n or "?") .. " " .. (KINDS[Lang()][e.kind] or "?"), 1, 0.3, 0.2) end
         GameTooltip:AddLine(string.format(Lang() == "en" and "%d yd from your boat" or "距离你的船 %d 码", e.dist), 1, 1, 1)
         GameTooltip:Show()
     end)
@@ -107,7 +108,7 @@ local function RedrawChart()
     local open = WorldMapFrame and WorldMapFrame:IsShown()
     local zone = RebornBoatShopZones and RebornBoatShopZones[GetMapInfo() or ""]
     local list = RebornBoatFoes.list
-    local ok = open and zone and zone[1] == 12900 and GetTime() - RebornBoatFoes.at <= 3
+    local ok = open and zone and (zone[1] == 12900 or zone[1] == 12901) and GetTime() - RebornBoatFoes.at <= 3
     for i = 1, MAXDOTS do
         local e, p = list[i], ok and Pin(i) or pins[i]
         if p then
@@ -116,10 +117,14 @@ local function RedrawChart()
                 local my = (zone[4] - e.x) / (zone[4] - zone[5])
                 if mx >= 0 and mx <= 1 and my >= 0 and my <= 1 then
                     p.foe, p.n = e, e.n
-                    p.num:SetText(e.n or "")
-                    local c = COLORS[e.kind] or COLORS[0]
-                    p.icon:SetVertexColor(1, 1, 1, 1)
-                    local size = e.kind == 2 and 28 or 22
+                    local ally = e.kind == 3
+                    p.num:SetText(not ally and e.n or "")
+                    if ally then
+                        p.icon:SetTexture(WHITE); p.icon:SetVertexColor(COLORS[3][1], COLORS[3][2], COLORS[3][3], 1)
+                    else
+                        p.icon:SetTexture(ART .. "FoePin"); p.icon:SetVertexColor(1, 1, 1, 1)
+                    end
+                    local size = ally and 11 or e.kind == 2 and 28 or 22
                     p:SetWidth(size); p:SetHeight(size)
                     p:ClearAllPoints()
                     p:SetPoint("CENTER", WorldMapDetailFrame, "TOPLEFT", mx * WorldMapDetailFrame:GetWidth(), -my * WorldMapDetailFrame:GetHeight())
@@ -142,7 +147,7 @@ local function OnServer(msg)
     for dx, dy, kind, id in rest:gmatch("(-?%d+):(-?%d+):(%d):(%d+)") do
         local x, y = tonumber(dx), tonumber(dy)
         id = tonumber(id)
-        if not numbers[id] then numbers[id] = nextNumber; nextNumber = nextNumber + 1 end
+        if kind ~= "3" and not numbers[id] then numbers[id] = nextNumber; nextNumber = nextNumber + 1 end
         table.insert(list, { dx = x, dy = y, kind = tonumber(kind), dist = math.sqrt(x * x + y * y),
             x = bx + x, y = by + y, id = id, n = numbers[id] })
     end

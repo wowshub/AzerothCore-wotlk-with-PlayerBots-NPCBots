@@ -25,13 +25,20 @@ local function msg(p, s) if p and p:IsInWorld() then p:SendBroadcastMessage(s) e
 local sparring = {}           -- [Garrick guid low] = player guid low
 
 -- ---------------------------------------------------------------- phases
+-- 2026-12-10: only players this script itself put into phase 2 are taken out again. Before, every Alliance player
+-- in phase 2 anywhere was reset to phase 1 each second, which broke other phased content (the sea arena).
+local moved = {}
+
 local function applyPhase(p)
     if not p or not p:IsInWorld() or p:GetTeam() ~= 0 or p:IsGM() then return end
     local now = p:GetPhaseMask()
+    local guid = p:GetGUIDLow()
     if p:GetMapId() == ISLAND then
         if now ~= ALLIANCE_PHASE then p:SetPhaseMask(ALLIANCE_PHASE, true) end
-    elseif now == ALLIANCE_PHASE then
-        p:SetPhaseMask(1, true)
+        moved[guid] = true
+    elseif moved[guid] then
+        moved[guid] = nil
+        if now == ALLIANCE_PHASE then p:SetPhaseMask(1, true) end
     end
 end
 

@@ -117,6 +117,8 @@ struct NavalState
     float speedX = 0.0f, speedY = 0.0f;     // yards per second, for the enemies' aim
     std::unordered_map<ObjectGuid, uint32> bossTimers;
     bool inWar = false;             // NAVAL6A: inside the war zone on the last tick
+    time_t guardUntil = 0;          // NAVAL6B: protected from other players' guns until then
+    time_t foeHit = 0;              // NAVAL6B: last time another player's boat hit this one
 };
 
 // How far the guns throw. Cannon upgrades add a little.
@@ -175,7 +177,9 @@ inline void ArmBoat(Creature* boat, Player* captain, Hull const& hull, float hea
     if (!ai)
         return;
 
-    NavalUpgrade const upgrade = LoadUpgrade(captain, hull);
+    // NAVAL7A: in the arena everybody sails the same fight: no upgrades, a medium hull, level 80.
+    bool const arena = boat->GetMapId() == ARENA_MAP;
+    NavalUpgrade const upgrade = arena ? NavalUpgrade() : LoadUpgrade(captain, hull);
     ai->naval.armed = true;
     ai->naval.cannon = upgrade.cannon;
     ai->naval.sail = upgrade.sail;
@@ -184,13 +188,14 @@ inline void ArmBoat(Creature* boat, Player* captain, Hull const& hull, float hea
     ai->naval.lastX = boat->GetPositionX();
     ai->naval.lastY = boat->GetPositionY();
 
-    boat->SetLevel(captain->GetLevel(), false);
+    uint8 const level = arena ? ARENA_LEVEL : captain->GetLevel();
+    boat->SetLevel(level, false);
 
-    uint32 const size = NavalSize(hull);
+    uint32 const size = arena ? 1 : NavalSize(hull);
     ai->naval.size = size;
     ai->naval.armor = std::min<uint32>(NavalOption("ArmorCap", 40),
         NavalBySize("Armor", size, 0, 8, 15) + upgrade.hull * NavalOption("ArmorPerLevel", 2));
-    uint32 const health = uint32(NavalUnitHealth(captain->GetLevel())
+    uint32 const health = uint32(NavalUnitHealth(level)
         * NavalBySize("Hull", size, 8, 11, 15) * UpgradeFactor(upgrade.hull));
     boat->SetCreateHealth(health);
     boat->SetMaxHealth(health);

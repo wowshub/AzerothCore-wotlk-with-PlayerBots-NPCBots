@@ -1,5 +1,5 @@
 -- RebornBoatShop (NAVALPVP1A): the sea PVP icon beside the expedition (PVE) icon, and its small menu.
--- The buttons only send what a captain could type: .boat duel, .boat pvp [on|off]; surrender is the client's CancelDuel().
+-- The buttons only send what a captain could type: .boat duel, .boat pvp [on|off] (ranking: Rank.lua); surrender is the client's CancelDuel().
 -- Drag the icon to move it. Menu: drag to move, bottom-right corner to scale, double-click the corner to reset,
 -- Esc or the x closes. /pvpsea opens the menu, /pvpsea reset puts icon and menu back.
 
@@ -14,7 +14,8 @@ local L = {
         duel = "发起船决斗", duelDesc = "对方也要在驾船 · 两船 120 码以内",
         quit = "认输 / 取消决斗", quitDesc = "和普通决斗的认输一样",
         zone = "阵营海战战区", zoneDesc = "在聊天框里显示位置和是否开放",
-        gmon = "开放战区 (GM)", gmoff = "关闭战区 (GM)",
+        rank = "战绩排行", rankDesc = "打开排行榜：击沉、连胜、决斗",
+        gmon = "开放战区 (GM)", gmoff = "关闭战区 (GM)", queue = "海战竞技场 1v1/2v2/5v5", ask = "邀请目标进竞技场",
         hint = "Esc 或 × 关闭 · 拖动移动 · 右下角缩放", tip = "点击打开决斗菜单", move = "按住左键可拖动位置", lang = "EN",
         reset = "海上对决图标和菜单已复位。",
     },
@@ -24,7 +25,8 @@ local L = {
         duel = "Challenge to a boat duel", duelDesc = "Both at the helm, boats within 120 yards",
         quit = "Surrender / cancel", quitDesc = "Same as giving up a normal duel",
         zone = "Faction war zone", zoneDesc = "Prints where it is and whether it is open",
-        gmon = "Open zone (GM)", gmoff = "Close zone (GM)",
+        rank = "War record", rankDesc = "Boards: sinkings, best run, duels",
+        gmon = "Open zone (GM)", gmoff = "Close zone (GM)", queue = "Sea arena", ask = "Invite target",
         hint = "Esc or x closes · drag to move · corner to scale", tip = "Click to open the duel menu", move = "Hold left button to drag", lang = "中文",
         reset = "Sea duel icon and menu are back in place.",
     },
@@ -39,7 +41,7 @@ local function Saved()
 end
 local function Command(text) SendChatMessage(text, "SAY") end     -- a dot command is taken by the server, not said
 
-local MW, MH = 430, 430
+local MW, MH = 430, 550
 local launcher, menu
 local seaAt, failed = 0, false
 
@@ -51,6 +53,7 @@ local function Fill()
     menu.hint:SetText(T("hint")); menu.lang.text:SetText(T("lang"))
     for _, b in ipairs(menu.cards) do b.name:SetText(T(b.key)); b.desc:SetText(T(b.key .. "Desc")) end
     menu.gmon:SetText(T("gmon")); menu.gmoff:SetText(T("gmoff"))
+    menu.queue:SetText(T("queue")); menu.ask:SetText(T("ask"))
     local name = UnitExists("target") and not UnitIsUnit("target", "player") and UnitName("target")
     menu.who:SetText(name and string.format(T("target"), name) or T("notarget"))
 end
@@ -106,11 +109,28 @@ local function BuildMenu()
     Card(2, "quit", "Interface\\Icons\\Spell_Shadow_SacrificialShield", function() CancelDuel() end)
     Card(3, "zone", "Interface\\Icons\\INV_BannerPVP_02", function() Command(".boat pvp") end)
 
+    Card(4, "rank", "Interface\\Icons\\Achievement_PVP_A_01", function()
+        if RebornSeaRank then f:Hide(); RebornSeaRank.Open(4) else Command(".boat rank") end
+    end)
+
+    local function Send(text) SendAddonMessage(PREFIX, text, "WHISPER", UnitName("player")) end
+    f.queue = K.MakeButton(f, 186, 40, 14, nil, "Skin_OptX")
+    f.queue:SetPoint("TOPLEFT", 24, -422)
+    f.queue:SetScript("OnLeave", function(self) self.skin:Set("Skin_OptX") end)
+    f.queue:SetScript("OnClick", function()
+        f:Hide()
+        if RebornSeaRank then RebornSeaRank.Open(1)       -- the window picks the size, queues and cancels
+        else Command(".boat arena join") end
+    end)
+    f.ask = K.MakeButton(f, 186, 40, 14)
+    f.ask:SetPoint("TOPLEFT", 220, -422)
+    f.ask:SetScript("OnClick", function() Send("AINVITE") end)
+
     f.gmon = K.MakeButton(f, 186, 36, 13)
-    f.gmon:SetPoint("TOPLEFT", 24, -354)
+    f.gmon:SetPoint("TOPLEFT", 24, -474)
     f.gmon:SetScript("OnClick", function() Command(".boat pvp on") end)
     f.gmoff = K.MakeButton(f, 186, 36, 13)
-    f.gmoff:SetPoint("TOPLEFT", 220, -354)
+    f.gmoff:SetPoint("TOPLEFT", 220, -474)
     f.gmoff:SetScript("OnClick", function() Command(".boat pvp off") end)
 
     f.hint = K.Text(f, 11); f.hint:SetPoint("BOTTOMLEFT", 30, 16); f.hint:SetTextColor(0.60, 0.70, 0.75)
@@ -215,8 +235,8 @@ clock:SetScript("OnUpdate", function(_, elapsed)
     since = 0
     local ok, err = pcall(function()
         BuildLauncher()
-        if seaAt > 0 and GetTime() - seaAt < 3 then launcher:Show()
-        else launcher:Hide(); if menu then menu:Hide() end end
+        -- NAVAL7B: the icon stays ashore too, it is the way to the arena and the ranking.
+        if Saved().hidden then launcher:Hide() else launcher:Show() end
     end)
     if not ok then failed = true; Red(err) end
 end)
@@ -225,8 +245,14 @@ SLASH_REBORNSEAPVP1 = "/pvpsea"
 SlashCmdList["REBORNSEAPVP"] = function(arg)
     local ok, err = pcall(function()
         BuildLauncher()
-        if (arg or ""):lower() == "reset" then
-            Saved().launcher = nil; Saved().menu = nil
+        local word = (arg or ""):lower()
+        if word == "hide" or word == "show" then
+            Saved().hidden = word == "hide" or nil
+            if Saved().hidden then launcher:Hide() else launcher:Show() end
+            return
+        end
+        if word == "reset" then
+            Saved().launcher = nil; Saved().menu = nil; Saved().hidden = nil
             Home()
             if menu then menu:SetScale(1); menu:Hide() end
             DEFAULT_CHAT_FRAME:AddMessage("|cff60c0ff" .. T("reset") .. "|r")
