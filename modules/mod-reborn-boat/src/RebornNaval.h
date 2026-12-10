@@ -8,6 +8,14 @@ constexpr uint32 NAVAL_PIRATE = 9190080;        // AI pirate ship (creature)
 constexpr uint32 NAVAL_DANGER_FIRST = 9190086;  // 9190086-9190093: red "enemy shells land here" rings by radius
 constexpr uint32 NAVAL_SPLASH = 51673;          // explosion shown where enemy shells land
 constexpr uint32 NAVAL_BOSSES[] = { 391, 5343, 9190043 };   // island bosses, only on the trial sea
+constexpr uint32 NAVAL_GUNBOAT = 9190081;       // small quick enemy gunboat (creature)
+constexpr uint32 NAVAL_FLAGSHIP = 9190082;      // large enemy flagship, fires salvos (creature)
+constexpr uint32 NAVAL_SHIPS[] = { NAVAL_PIRATE, NAVAL_GUNBOAT, NAVAL_FLAGSHIP };
+
+inline bool IsNavalShip(uint32 entry)
+{
+    return entry == NAVAL_PIRATE || entry == NAVAL_GUNBOAT || entry == NAVAL_FLAGSHIP;
+}
 
 constexpr uint32 SPELL_NAVAL_CANNON = 57387;    // slot 1: cannon, click the spot with the mouse (hit spell 57542)
 constexpr uint32 SPELL_NAVAL_GUN = 62636;       // slot 2: quick light shell at the clicked spot, costs ammo
@@ -59,18 +67,22 @@ inline uint32 NavalBySize(char const* name, uint32 size, uint32 forSmall, uint32
 
 struct NavalUpgrade
 {
-    uint32 cannon = 0;
-    uint32 hull = 0;
+    uint32 cannon = 0;   // gun: shell damage and range
+    uint32 hull = 0;     // hull: hit points, armor, dodge
+    uint32 sail = 0;     // sail and engine: speed
+    uint32 ram = 0;      // ram: ramming damage and stun time
 };
 
 inline NavalUpgrade LoadUpgrade(Player* player, Hull const& hull)
 {
     NavalUpgrade upgrade;
-    if (QueryResult result = CharacterDatabase.Query("SELECT cannon, hull FROM reborn_boat_upgrade WHERE account = {} AND boat = {}",
+    if (QueryResult result = CharacterDatabase.Query("SELECT cannon, hull, sail, ram FROM reborn_boat_upgrade WHERE account = {} AND boat = {}",
         player->GetSession()->GetAccountId(), hull.id))
     {
         upgrade.cannon = std::min<uint32>(result->Fetch()[0].Get<uint8>(), NAVAL_MAX_UPGRADE);
         upgrade.hull = std::min<uint32>(result->Fetch()[1].Get<uint8>(), NAVAL_MAX_UPGRADE);
+        upgrade.sail = std::min<uint32>(result->Fetch()[2].Get<uint8>(), NAVAL_MAX_UPGRADE);
+        upgrade.ram = std::min<uint32>(result->Fetch()[3].Get<uint8>(), NAVAL_MAX_UPGRADE);
     }
     return upgrade;
 }
@@ -91,6 +103,9 @@ struct NavalState
 {
     bool armed = false;             // weapons fitted (trial sea only)
     uint32 cannon = 0;              // upgrade levels of this hull
+    uint32 sail = 0;
+    uint32 ram = 0;
+    uint32 dodge = 0;               // percent of enemy shells that miss
     uint32 size = 0;                // 0 small, 1 medium, 2 large
     uint32 armor = 0;               // percent of incoming damage stopped
     uint32 gear = 1;                // 0 slow, 1 cruise, 2 full
@@ -101,6 +116,7 @@ struct NavalState
     float lastX = 0.0f, lastY = 0.0f;
     float speedX = 0.0f, speedY = 0.0f;     // yards per second, for the enemies' aim
     std::unordered_map<ObjectGuid, uint32> bossTimers;
+    bool inWar = false;             // NAVAL6A: inside the war zone on the last tick
 };
 
 // How far the guns throw. Cannon upgrades add a little.
@@ -142,7 +158,7 @@ inline void NavalSpeed(Creature* boat, NavalState const& naval)
     // In a fight speed goes by size, not by the shop figure: smaller boats are quicker.
     float const size = NavalBySize("Speed", naval.size, 120, 100, 85) / 100.0f;
     float const base = NavalOption("SpeedBasePct", 220) / 100.0f;
-    factor *= size;
+    factor *= size * (1.0f + naval.sail * NavalOption("SailStepPct", 4) / 100.0f);
 
     // A boat sits in the water, so the client may move it with its swim speed as well as its run speed: change
     // both, forwards and backwards. SetSpeed itself does nothing when the value is already current.
@@ -162,6 +178,9 @@ inline void ArmBoat(Creature* boat, Player* captain, Hull const& hull, float hea
     NavalUpgrade const upgrade = LoadUpgrade(captain, hull);
     ai->naval.armed = true;
     ai->naval.cannon = upgrade.cannon;
+    ai->naval.sail = upgrade.sail;
+    ai->naval.ram = upgrade.ram;
+    ai->naval.dodge = std::min<uint32>(NavalOption("DodgeCap", 25), upgrade.hull * NavalOption("HullDodgePct", 2));
     ai->naval.lastX = boat->GetPositionX();
     ai->naval.lastY = boat->GetPositionY();
 
@@ -207,10 +226,55 @@ inline std::unordered_map<ObjectGuid, time_t>& SunkUntil()
     return until;
 }
 
-// Returns false (and says why) when the upgrade cannot be bought.
-inline bool BuyUpgrade(Player* player, Hull const& hull, bool cannon)
+// What the boat's figures are at a captain level with these upgrades (shown in the shop, and the base of the fight).
+struct NavalStats
+{
+    uint32 hp, attack, armor, dodge, speedX10, ramDamage, stunMs, range, gunRange;
+};
+
+inline NavalStats StatsOf(Hull const& hull, NavalUpgrade const& up, uint32 captainLevel)
+{
+    uint32 const size = NavalSize(hull);
+    uint32 const unit = NavalUnitHealth(uint8(std::min<uint32>(std::max<uint32>(captainLevel, 1), 80)));
+    NavalStats stats;
+    stats.hp = uint32(unit * NavalBySize("Hull", size, 8, 11, 15) * UpgradeFactor(up.hull));
+    stats.armor = std::min<uint32>(NavalOption("ArmorCap", 40), NavalBySize("Armor", size, 0, 8, 15) + up.hull * NavalOption("ArmorPerLevel", 2));
+    stats.dodge = std::min<uint32>(NavalOption("DodgeCap", 25), up.hull * NavalOption("HullDodgePct", 2));
+    uint32 const pct = NavalOption("CannonPct", 60) * NavalBySize("Damage", size, 100, 135, 210) / 100;
+    stats.attack = uint32(unit * pct / 100.0f * UpgradeFactor(up.cannon));
+    stats.speedX10 = uint32(hull.speed * 10.0f * (1.0f + up.sail * NavalOption("SailStepPct", 4) / 100.0f) + 0.5f);
+    stats.ramDamage = uint32(unit * NavalOption("RamPlayerPct", 60) / 100.0f * (1.0f + up.ram * NavalOption("RamStepPct", 10) / 100.0f));
+    stats.stunMs = NavalOption("RamStunMs", 1000) + up.ram * NavalOption("RamStunStepMs", 300);
+    NavalState probe;
+    probe.size = size;
+    probe.cannon = up.cannon;
+    stats.range = uint32(NavalRange(probe, false));
+    stats.gunRange = uint32(NavalRange(probe, true));
+    return stats;
+}
+
+inline char const* UpgradePartName(uint32 part)
+{
+    static char const* const NAMES[4] = { "船炮", "船体护甲", "引擎风帆", "撞角" };
+    return NAMES[std::min<uint32>(part, 3)];
+}
+
+inline uint32& UpgradeLevelOf(NavalUpgrade& upgrade, uint32 part)
+{
+    return part == 0 ? upgrade.cannon : part == 1 ? upgrade.hull : part == 2 ? upgrade.sail : upgrade.ram;
+}
+
+inline uint32 UpgradeLevelOf(NavalUpgrade const& upgrade, uint32 part)
+{
+    return part == 0 ? upgrade.cannon : part == 1 ? upgrade.hull : part == 2 ? upgrade.sail : upgrade.ram;
+}
+
+// Returns false (and says why) when the upgrade cannot be bought. part: 0 gun, 1 hull, 2 sail, 3 ram.
+inline bool BuyUpgrade(Player* player, Hull const& hull, uint32 part)
 {
     ChatHandler handler(player->GetSession());
+    if (part > 3)
+        return false;
     if (!OwnedBoats(player).count(hull.id))
     {
         handler.SendSysMessage("你还没有这艘船。");
@@ -218,7 +282,7 @@ inline bool BuyUpgrade(Player* player, Hull const& hull, bool cannon)
     }
 
     NavalUpgrade upgrade = LoadUpgrade(player, hull);
-    uint32& level = cannon ? upgrade.cannon : upgrade.hull;
+    uint32& level = UpgradeLevelOf(upgrade, part);
     if (level >= NAVAL_MAX_UPGRADE)
     {
         handler.SendSysMessage("这一项已经升到最高级。");
@@ -234,8 +298,14 @@ inline bool BuyUpgrade(Player* player, Hull const& hull, bool cannon)
 
     ++level;
     player->ModifyMoney(-int32(price));
-    CharacterDatabase.DirectExecute("REPLACE INTO reborn_boat_upgrade (account, boat, cannon, hull) VALUES ({}, {}, {}, {})",
-        player->GetSession()->GetAccountId(), hull.id, upgrade.cannon, upgrade.hull);
-    handler.PSendSysMessage("{}的{}升到 {} 级。重新召唤船后生效。", hull.name, cannon ? "船炮" : "船体", level);
+    CharacterDatabase.DirectExecute("REPLACE INTO reborn_boat_upgrade (account, boat, cannon, hull, sail, ram) VALUES ({}, {}, {}, {}, {}, {})",
+        player->GetSession()->GetAccountId(), hull.id, upgrade.cannon, upgrade.hull, upgrade.sail, upgrade.ram);
+
+    // A boat already on the sea takes the new level at once (keeping its hull percent).
+    Creature* boat = FindBoat(player);
+    bool const now = boat && boat->GetEntry() == hull.entry && HullAI(boat) && HullAI(boat)->naval.armed && player->GetMapId() == SEA_MAP;
+    if (now)
+        ArmBoat(boat, player, hull, boat->GetHealthPct());
+    handler.PSendSysMessage("{}的{}升到 {} 级。{}", hull.name, UpgradePartName(part), level, now ? "已立即生效。" : "下次召唤船时生效。");
     return true;
 }

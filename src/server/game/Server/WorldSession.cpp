@@ -1138,7 +1138,8 @@ void WorldSession::ReadMovementInfo(WorldPacket& data, MovementInfo* mi)
     //! Cannot walk on water without SPELL_AURA_WATER_WALK
     REMOVE_VIOLATING_FLAGS(mi->HasMovementFlag(MOVEMENTFLAG_WATERWALKING) &&
         !GetPlayer()->HasWaterWalkAura() &&
-        !GetPlayer()->HasGhostAura(),
+        !GetPlayer()->HasGhostAura() &&
+        !GetPlayer()->m_mover->HasWaterWalkAura(), // driven unit (boat) that walks on water
         MOVEMENTFLAG_WATERWALKING);
 
     //! Cannot feather fall without SPELL_AURA_FEATHER_FALL

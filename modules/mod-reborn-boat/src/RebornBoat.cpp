@@ -20,6 +20,7 @@
 #include "Creature.h"
 #include "CreatureScript.h"
 #include "DatabaseEnv.h"
+#include "GameGraveyard.h"
 #include "GameTime.h"
 #include "Group.h"
 #include "Log.h"
@@ -40,6 +41,7 @@
 #include "SpellScriptLoader.h"
 #include "StringFormat.h"
 #include "TemporarySummon.h"
+#include "UnitScript.h"
 #include "Vehicle.h"
 #include "WorldPacket.h"
 #include "WorldScript.h"
@@ -65,6 +67,11 @@ namespace
     constexpr float SUNK_DEPTH = 1.5f;      // a hull this far under the surface has sunk
     constexpr uint32 SUNK_CHECKS = 2;       // seconds it has to stay there
     constexpr time_t FLOAT_COOLDOWN = 15;   // seconds between automatic refloats of one captain
+    // Stock "Water Walk" aura (permanent, not broken by damage), worn by the boat itself.
+    // The core keeps the water walking flag in the helmsman's movement packets only while the unit he
+    // drives has such an aura; without it everyone else sees the boat dip under the water and jump back.
+    // Boats sailed by playerbots move on server splines, look right already and do not get it.
+    constexpr uint32 SPELL_BOAT_WATER_WALK = 10665;
 
     // Buoy positions must match the gameobject spawns in the BOAT4A SQL. +X is north, +Y is west.
     struct Port
@@ -376,6 +383,9 @@ namespace
 
         sBoats[player->GetGUID()] = boat->GetGUID();
         boat->SetWaterWalking(true);
+        if (!player->GetSession()->IsBot() && !boat->AddAura(SPELL_BOAT_WATER_WALK, boat))
+            LOG_ERROR("module", "mod-reborn-boat: water walk aura {} not applied to boat {}; others will see it bob",
+                SPELL_BOAT_WATER_WALK, hull.entry);
         if (naval)
         {
             auto carried = CarriedHealth().find(player->GetGUID());
@@ -586,6 +596,29 @@ namespace
         SendShop(player, Acore::StringFormat("END\t{}\t{}", player->GetMoney(), uint32(player->GetLevel())));
     }
 
+    // UPG boat owned levels(4) prices(4, 0 = maxed) hp attack armor dodge speed*10 ramDamage stunMs range gunRange money steps(8)
+    void SendUpgrades(Player* player, uint32 boatId)
+    {
+        Hull const* hull = FindById(boatId);
+        if (!hull)
+            return;
+        bool const owned = OwnedBoats(player).count(boatId) != 0;
+        NavalUpgrade upgrade = owned ? LoadUpgrade(player, *hull) : NavalUpgrade();
+        NavalStats const stats = StatsOf(*hull, upgrade, player->GetLevel());
+        uint32 prices[4];
+        for (uint32 part = 0; part < 4; ++part)
+        {
+            uint32 const level = UpgradeLevelOf(upgrade, part);
+            prices[part] = level >= NAVAL_MAX_UPGRADE ? 0 : UpgradePrice(*hull, level);
+        }
+        SendShop(player, Acore::StringFormat("UPG\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
+            boatId, owned ? 1 : 0, upgrade.cannon, upgrade.hull, upgrade.sail, upgrade.ram, prices[0], prices[1], prices[2], prices[3],
+            stats.hp, stats.attack, stats.armor, stats.dodge, stats.speedX10, stats.ramDamage, stats.stunMs, stats.range, stats.gunRange,
+            uint32(player->GetMoney() / GOLD),
+            NavalOption("UpgradeStepPct", 7), NavalOption("ArmorPerLevel", 2), NavalOption("HullDodgePct", 2), NavalOption("UpgradeStepPct", 7),
+            NavalOption("RangeStepPct", 2), NavalOption("SailStepPct", 4), NavalOption("RamStepPct", 10), NavalOption("RamStunStepMs", 300)));
+    }
+
     void HandleShopMessage(Player* player, std::string const& body)
     {
         std::string const verb = body.substr(0, body.find('\t'));
@@ -621,6 +654,18 @@ namespace
             RemoveBoat(player);
             SendShop(player, "OK\tDISMISS\t0");
         }
+        else if (verb == "UPG")
+            SendUpgrades(player, id);
+        else if (verb == "UPGBUY")
+        {
+            // UPGBUY <TAB> boat <TAB> part
+            size_t const second = body.find('\t', verb.size() + 1);
+            uint32 const part = second == std::string::npos ? 9 : uint32(strtoul(body.c_str() + second + 1, nullptr, 10));
+            if (Hull const* hull = FindById(id))
+                BuyUpgrade(player, *hull, part);
+            SendUpgrades(player, id);
+            SendShop(player, "OK\tUPGBUY\t0");
+        }
         else if (verb == "ROUTE")
             TellRoute(player);
         else if (verb == "FLOAT")
@@ -630,6 +675,7 @@ namespace
 }
 
 #include "RebornNavalCombat.h"
+#include "RebornNavalExpedition.h"
 
 struct npc_reborn_boatAI : public NavalHullAI
 {
@@ -655,6 +701,16 @@ struct npc_reborn_boatAI : public NavalHullAI
         LOG_INFO("module", "mod-reborn-boat: boat {} sunk by {} at {:.1f} {:.1f} {:.1f}", me->GetName(),
             killer ? killer->GetName() : "unknown", me->GetPositionX(), me->GetPositionY(), me->GetPositionZ());
         ObjectGuid const owner = OwnerGuid();
+        // NAVAL6A: a player boat sunk by another player is told to everybody on the sea.
+        Player* sunkBy = killer ? killer->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr;
+        Player* sailor = ObjectAccessor::GetPlayer(*me, owner);
+        if (naval.armed && sunkBy && sailor && sunkBy != sailor)
+        {
+            std::string const news = Acore::StringFormat("【海战】{} 击沉了 {} 的船！", sunkBy->GetName(), sailor->GetName());
+            for (MapReference const& ref : me->GetMap()->GetPlayers())
+                if (Player* anyone = ref.GetSource())
+                    ChatHandler(anyone->GetSession()).SendSysMessage(news);
+        }
         if (Vehicle* kit = me->GetVehicleKit())
             kit->RemoveAllPassengers();
         auto itr = sBoats.find(owner);
@@ -710,6 +766,10 @@ struct npc_reborn_boatAI : public NavalHullAI
         Unit* helm = kit ? kit->GetPassenger(0) : nullptr;
         Player* captain = helm ? helm->ToPlayer() : nullptr;
         Hull const* hull = FindHull(me->GetEntry());
+
+        // Evading and the like strip auras.
+        if (captain && !captain->GetSession()->IsBot() && !me->HasAura(SPELL_BOAT_WATER_WALK))
+            me->AddAura(SPELL_BOAT_WATER_WALK, me);
 
         _sunk = IsSunk(me) ? _sunk + 1 : 0;
         if (_sunk >= SUNK_CHECKS && sConfigMgr->GetOption<bool>("RebornBoat.AutoFloat", true, false))
@@ -974,10 +1034,10 @@ public:
         if (Hull const* hull = ChosenHull(player))
         {
             NavalUpgrade const upgrade = LoadUpgrade(player, *hull);
-            for (uint32 part = 0; part < 2; ++part)
+            for (uint32 part = 0; part < 4; ++part)
             {
-                uint32 const level = part ? upgrade.hull : upgrade.cannon;
-                char const* const name = part ? "船体" : "船炮";
+                uint32 const level = UpgradeLevelOf(upgrade, part);
+                char const* const name = UpgradePartName(part);
                 if (level >= NAVAL_MAX_UPGRADE)
                 {
                     AddGossipItemFor(player, GOSSIP_ICON_CHAT, Acore::StringFormat("{} {}：已满级", hull->name, name),
@@ -985,9 +1045,7 @@ public:
                     continue;
                 }
                 uint32 const price = UpgradePrice(*hull, level);
-                std::string const text = Acore::StringFormat("{} {} {} 级 -> {} 级（{} +{}%）  {} 金",
-                    hull->name, name, level, level + 1, part ? "血量" : "炮击伤害",
-                    NavalOption("UpgradeStepPct", 7), price);
+                std::string const text = Acore::StringFormat("{} {} {} 级 -> {} 级  {} 金", hull->name, name, level, level + 1, price);
                 AddGossipItemFor(player, GOSSIP_ICON_MONEY_BAG, text, SENDER_UPGRADE, part, "确定升级吗？", price * GOLD, false);
             }
         }
@@ -1015,7 +1073,7 @@ public:
         {
             if (sender == SENDER_UPGRADE)
                 if (Hull const* hull = ChosenHull(player))
-                    BuyUpgrade(player, *hull, action == 0);
+                    BuyUpgrade(player, *hull, action);
             ShowUpgrades(player, creature);
             return true;
         }
@@ -1056,6 +1114,11 @@ public:
             { "float", HandleFloat, SEC_PLAYER, Console::No },
             { "sea",  HandleSea,  SEC_GAMEMASTER, Console::No },
             { "home", HandleHome, SEC_GAMEMASTER, Console::No },
+            { "enemy", HandleEnemy, SEC_GAMEMASTER, Console::No },
+            { "expedition", HandleExpedition, SEC_PLAYER, Console::No },
+            { "ringtest", HandleRingTest, SEC_PLAYER, Console::No },
+            { "duel", HandleDuel, SEC_PLAYER, Console::No },
+            { "pvp",  HandlePvp,  SEC_PLAYER, Console::No },
             { "",     HandleBoat, SEC_PLAYER, Console::No }
         };
         static ChatCommandTable commands =
@@ -1063,6 +1126,147 @@ public:
             { "boat", boatCommands }
         };
         return commands;
+    }
+
+    // .boat expedition [easy|normal|hard|stop]: the captain starts (or gives up) the sea expedition.
+    static bool HandleExpedition(ChatHandler* handler, Optional<std::string> what)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+        std::string const word = what ? *what : "";
+        uint32 const level = (word == "easy" || word == "简单") ? 0 : (word == "hard" || word == "困难") ? 2 : 1;
+        std::string const error = word == "stop" ? ExpeditionStop(player) : ExpeditionStart(player, level);
+        if (!error.empty())
+            handler->SendSysMessage(error);
+        return error.empty();
+    }
+
+    // .boat duel: click the other captain, then type it. The stock mounted duel (spell 62875) does the rest:
+    // the usual request window, countdown and flag; the loser's boat stops at 1 hp instead of sinking.
+    static bool HandleDuel(ChatHandler* handler)
+    {
+        Player* player = handler->GetPlayer();
+        Player* target = handler->getSelectedPlayer();
+        if (!player || !NavalOption("Duel", 1))
+            return false;
+        // NAVAL6A V2: clicking the other boat works too.
+        if (!target)
+            if (Unit* picked = handler->getSelectedUnit())
+                if (HullAI(picked))
+                    target = Captain(picked->ToCreature());
+        Creature* mine = FindBoat(player);
+        Creature* theirs = target ? FindBoat(target) : nullptr;
+        if (!target || target == player)
+            handler->SendSysMessage("先点选对方船长（鼠标点他的船或名字），再输入 .boat duel。");
+        else if (player->GetMapId() != SEA_MAP || target->GetMapId() != SEA_MAP || !mine || !theirs || !Captain(mine) || !Captain(theirs))
+            handler->SendSysMessage("决斗双方都要在试炼海域，并且都已驾船。");
+        else if (player->duel || target->duel)
+            handler->SendSysMessage("你或对方已经在决斗或有决斗邀请。");
+        else if (mine->GetExactDist2d(theirs) > 120.0f)
+            handler->SendSysMessage("两条船离得太远，请先靠近到 120 码以内。");
+        else
+        {
+            player->CastSpell(target, 62875, true);
+            handler->SendSysMessage(player->duel ? "已发出船决斗邀请，等待对方接受。" : "决斗没能发起（区域不允许或对方屏蔽了你）。");
+        }
+        return true;
+    }
+
+    // .boat pvp: where the war zone is and whether it is open. GMs open or close it with ".boat pvp on|off".
+    static bool HandlePvp(ChatHandler* handler, Optional<std::string> what)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+        if (what)
+        {
+            if (player->GetSession()->GetSecurity() < SEC_GAMEMASTER)
+            {
+                handler->SendSysMessage("只有 GM 能开关海战战区。");
+                return true;
+            }
+            if (*what != "on" && *what != "off")
+            {
+                handler->SendSysMessage("用法：.boat pvp [on|off]");
+                return true;
+            }
+            sPvpOverride = *what == "on" ? 1 : 0;
+        }
+        handler->PSendSysMessage("海战战区：{}。位置：中央航标{}约 {} 码、{}约 {} 码处，半径 {} 码。",
+            NavalPvpOn() ? "开放中" : "关闭",
+            NavalZoneX() >= 0.0f ? "北" : "南", uint32(std::fabs(NavalZoneX())),
+            NavalZoneY() >= 0.0f ? "西" : "东", uint32(std::fabs(NavalZoneY())), uint32(NavalZoneRadius()));
+        if (player->GetMapId() == SEA_MAP)
+            handler->PSendSysMessage("你离战区中心 {} 码，{}。", uint32(player->GetExactDist2d(NavalZoneX(), NavalZoneY())),
+                InWarZone(player) ? "现在在战区里" : "在安全区");
+        return true;
+    }
+
+    // .boat ringtest: five red rings in a row 25 yards ahead of you (left to right), each at a different height
+    // above the water: 0.3, 1, 2, 4, 8 yards. Tell which ones you can see; that picks RebornBoat.Naval.RingLift.
+    static bool HandleRingTest(ChatHandler* handler)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+        Unit* base = player->GetVehicleBase() ? player->GetVehicleBase() : player;
+        float const o = base->GetOrientation();
+        float const fx = base->GetPositionX() + std::cos(o) * 45.0f;
+        float const fy = base->GetPositionY() + std::sin(o) * 45.0f;
+        float z = base->GetPositionZ();
+        LiquidData const liquid = player->GetMap()->GetLiquidData(player->GetPhaseMask(), fx, fy, z, 2.0f, {});
+        if (liquid.Status != LIQUID_MAP_NO_WATER && liquid.Level > INVALID_HEIGHT)
+            z = liquid.Level;
+        static float const LIFTS[5] = { 0.3f, 1.0f, 2.0f, 4.0f, 8.0f };
+        // left to right as seen from the boat: step along the boat's left (o + 90 degrees)
+        for (uint32 i = 0; i < 5; ++i)
+        {
+            float const side = (2.0f - float(i)) * 25.0f;
+            player->SummonGameObject(NAVAL_DANGER_FIRST + 3, fx + std::cos(o + float(M_PI) / 2) * side,
+                fy + std::sin(o + float(M_PI) / 2) * side, z + LIFTS[i], 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 40);
+        }
+        handler->SendSysMessage("前方 45 码处有 5 个红圈（左→右），离水面高度依次为 0.3 / 1 / 2 / 4 / 8 码，保留 40 秒。告诉我你能看到哪几个。");
+        return true;
+    }
+
+    // .boat enemy [raider|gunboat|flagship]: an enemy ship appears 80 yards ahead (test help).
+    static bool HandleEnemy(ChatHandler* handler, Optional<std::string> kind)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+        if (player->GetMapId() != SEA_MAP)
+        {
+            handler->SendSysMessage("只能在无尽之海召唤敌船。");
+            return false;
+        }
+
+        std::string const what = kind ? *kind : "flagship";
+        uint32 const entry = what == "raider" ? NAVAL_PIRATE : what == "gunboat" ? NAVAL_GUNBOAT : what == "flagship" ? NAVAL_FLAGSHIP : 0;
+        if (!entry)
+        {
+            handler->SendSysMessage("用法：.boat enemy raider|gunboat|flagship");
+            return false;
+        }
+
+        float const angle = player->GetOrientation();
+        float const x = player->GetPositionX() + std::cos(angle) * 80.0f;
+        float const y = player->GetPositionY() + std::sin(angle) * 80.0f;
+        float z = player->GetPositionZ();
+        LiquidData const liquid = player->GetMap()->GetLiquidData(player->GetPhaseMask(), x, y, z, 2.0f, {});
+        if (liquid.Status != LIQUID_MAP_NO_WATER && liquid.Level > INVALID_HEIGHT)
+            z = liquid.Level;
+
+        TempSummon* ship = player->SummonCreature(entry, x, y, z, angle + float(M_PI), TEMPSUMMON_TIMED_OR_DEAD_DESPAWN, 900000);
+        if (!ship)
+        {
+            handler->SendSysMessage("召唤失败。");
+            return false;
+        }
+        ship->SetHomePosition(x, y, z, angle + float(M_PI));
+        handler->PSendSysMessage("已在前方 80 码召唤 {}，15 分钟后消失。", ship->GetName());
+        return true;
     }
 
     static bool HandleBoat(ChatHandler* handler, Optional<uint32> number)
@@ -1191,12 +1395,74 @@ public:
     }
 };
 
+// NAVAL6A V2: a sea fight is between hulls. Whoever rides a boat on the trial sea takes no damage; what tried to
+// hurt them goes to the log, at most once in five seconds per rider.
+class reborn_boat_unitscript : public UnitScript
+{
+public:
+    reborn_boat_unitscript() : UnitScript("reborn_boat_unitscript", true, { UNITHOOK_ON_DAMAGE }) { }
+
+    void OnDamage(Unit* attacker, Unit* victim, uint32& damage) override
+    {
+        if (!damage || !victim || !victim->IsPlayer() || victim->GetMapId() != SEA_MAP)
+            return;
+        if (!HullAI(victim->GetVehicleBase()) || !NavalOption("ProtectRiders", 1))
+            return;
+
+        static std::unordered_map<ObjectGuid::LowType, uint32> told;    // only the sea map's thread gets here
+        uint32 const now = uint32(GameTime::GetGameTime().count());
+        uint32& last = told[victim->GetGUID().GetCounter()];
+        if (now >= last + 5)
+        {
+            last = now;
+            LOG_INFO("module", "mod-reborn-boat: kept {} damage off {} aboard; attacker {} (entry {}, {})", damage,
+                victim->GetName(), attacker ? attacker->GetName() : "none", attacker ? attacker->GetEntry() : 0,
+                !attacker ? "-" : attacker == victim ? "self or environment" : attacker->IsPlayer() ? "player" : "creature");
+        }
+        damage = 0;
+    }
+};
+
 class reborn_boat_playerscript : public PlayerScript
 {
 public:
     reborn_boat_playerscript() : PlayerScript("reborn_boat_playerscript",
         { PLAYERHOOK_ON_BEFORE_LOGOUT, PLAYERHOOK_ON_BEFORE_TELEPORT, PLAYERHOOK_ON_BEFORE_SEND_CHAT_MESSAGE,
-          PLAYERHOOK_ON_PLAYER_JUST_DIED }) { }
+          PLAYERHOOK_ON_PLAYER_JUST_DIED, PLAYERHOOK_ON_DUEL_END, PLAYERHOOK_ON_BEFORE_CHOOSE_GRAVEYARD }) { }
+
+    // NAVAL6A V2: dying on the trial sea releases to the nearest of its own four spirit healers (middle of the
+    // sea and the three islands) instead of the faction's default graveyard on the mainland.
+    void OnPlayerBeforeChooseGraveyard(Player* player, TeamId /*teamId*/, bool nearCorpse, uint32& graveyardOverride) override
+    {
+        if (!player || graveyardOverride)
+            return;
+        WorldLocation const from = nearCorpse ? player->GetCorpseLocation() : player->GetWorldLocation();
+        if (from.GetMapId() != SEA_MAP)
+            return;
+        float best = 0.0f;
+        for (uint32 id = 129001; id <= 129004; ++id)
+            if (GraveyardStruct const* grave = sGraveyard->GetGraveyard(id))    // missing until the SQL is run
+            {
+                float const away = from.GetExactDist2d(grave->x, grave->y);
+                if (!graveyardOverride || away < best)
+                {
+                    graveyardOverride = id;
+                    best = away;
+                }
+            }
+    }
+
+    // NAVAL8A: after a boat duel both boats go back to full hull and ammunition.
+    void OnPlayerDuelEnd(Player* winner, Player* loser, DuelCompleteType /*type*/) override
+    {
+        for (Player* side : { winner, loser })
+            if (Creature* boat = side ? FindBoat(side) : nullptr)
+                if (HullAI(boat))
+                {
+                    boat->SetFullHealth();
+                    boat->SetPower(POWER_ENERGY, boat->GetMaxPower(POWER_ENERGY));
+                }
+    }
 
     // A dead captain's boat goes away (a moment later, after the engine has finished with the death).
     void OnPlayerJustDied(Player* player) override
@@ -1213,7 +1479,17 @@ public:
     {
         if (!player || lang != LANG_ADDON || type != CHAT_MSG_WHISPER || msg.rfind(ADDON_PREFIX, 0) != 0)
             return;
-        HandleShopMessage(player, msg.substr(sizeof(ADDON_PREFIX) - 1));
+        std::string const body = msg.substr(sizeof(ADDON_PREFIX) - 1);
+        // The expedition panel's start and quit buttons: EXPSTART <0 easy|1 normal|2 hard>, EXPSTOP.
+        if (body.rfind("EXPSTART", 0) == 0 || body == "EXPSTOP")
+        {
+            std::string const error = body == "EXPSTOP" ? ExpeditionStop(player)
+                : ExpeditionStart(player, std::min<uint32>(2, uint32(strtoul(body.c_str() + 8, nullptr, 10))));
+            if (!error.empty())
+                ChatHandler(player->GetSession()).SendSysMessage(error);
+            return;
+        }
+        HandleShopMessage(player, body);
     }
 
     void OnPlayerBeforeLogout(Player* player) override
@@ -1249,5 +1525,7 @@ void AddSC_mod_reborn_boat()
     new npc_reborn_shipwright();
     new reborn_boat_commandscript();
     new reborn_boat_playerscript();
+    new reborn_boat_unitscript();
     AddSC_reborn_naval();
+    AddSC_reborn_expedition();
 }

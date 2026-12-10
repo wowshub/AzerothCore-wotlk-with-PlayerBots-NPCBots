@@ -9,3 +9,6 @@ RebornBoatShop.lua
 Zones.lua
 Buoys.lua
 Naval.lua
+Expedition.lua
+Foes.lua
+Pvp.lua

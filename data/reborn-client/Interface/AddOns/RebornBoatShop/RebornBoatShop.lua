@@ -54,6 +54,36 @@ local L = {
     },
 }
 
+-- NAVAL5A: upgrade page texts
+local UX = {
+    zh = {
+        tabInfo = "资料", tabUp = "升级改装", upHull = "血量", upAtk = "攻击力(炮击)", upArmor = "护甲", upDodge = "闪避",
+        upSpeed = "航行速度", upRam = "撞角", upRange = "射程", partNames = { "船炮", "船体护甲", "引擎风帆", "撞角" },
+        armorVal = "%d%% 减伤", dodgeVal = "%d%% 几率躲开炮弹", ramVal = "%d 伤害 · 眩晕 %.1f 秒", rangeVal = "大炮 %d · 轻炮 %d 码",
+        level = "%d / %d 级", maxed = "已满级", notOwned = "先购买这艘船，才能改装。",
+        next0 = "下一级：炮击攻击 +%d%%，射程 +%d%%", next1 = "下一级：血量 +%d%%，护甲 +%d%%，闪避 +%d%%",
+        next2 = "下一级：航行速度 +%d%%", next3 = "下一级：撞击伤害 +%d%%，眩晕 +%.1f 秒",
+        up = "升级到 %d 级  ·  %d 金", upMoney = "钱包 %d 金", upAsk = "花 %d 金把「%s」的%s升到 %d 级吗？", upWait = "正在读取升级数据……",
+        upDone = "升级完成。",
+    },
+    en = {
+        tabInfo = "Details", tabUp = "Upgrades", upHull = "Hull", upAtk = "Shell damage", upArmor = "Armor", upDodge = "Dodge",
+        upSpeed = "Speed", upRam = "Ram", upRange = "Range", partNames = { "Cannon", "Hull & armor", "Engine & sails", "Ram" },
+        armorVal = "%d%% less damage", dodgeVal = "%d%% chance shells miss", ramVal = "%d damage - stun %.1f s", rangeVal = "Cannon %d - gun %d yd",
+        level = "Lv %d / %d", maxed = "Maxed", notOwned = "Buy this boat first to upgrade it.",
+        next0 = "Next: shell damage +%d%%, range +%d%%", next1 = "Next: hull +%d%%, armor +%d%%, dodge +%d%%",
+        next2 = "Next: speed +%d%%", next3 = "Next: ram damage +%d%%, stun +%.1f s",
+        up = "Upgrade to Lv %d - %dg", upMoney = "Money %dg", upAsk = "Pay %dg: %s - %s to level %d?", upWait = "Reading upgrade data...",
+        upDone = "Upgraded.",
+    },
+}
+for lang, set in pairs(UX) do
+    for k, v in pairs(set) do L[lang][k] = v end
+end
+
+local up = { tab = "info", data = {}, asked = nil }      -- upgrade page state: data[boat id] = last UPG message
+local DrawUpgrades                                       -- defined below, after the widgets exist
+
 local db                                   -- saved variables
 local frame, ui = nil, {}
 local ships, byId = {}, {}                 -- what the list shows
@@ -61,6 +91,7 @@ local server = { live = false, money = 0, level = 0 }
 local incoming
 local selected                             -- key
 local offset = 0
+local jumpToCurrent = false             -- on opening: scroll the list to the boat in use once the server list arrives
 local waitList, waitAction                 -- seconds left before giving up
 local statusKey, statusBad = "waiting", false
 local stage = "start"
@@ -277,7 +308,7 @@ local function StateOf(s)
     return "sBuy", "gold"
 end
 
-local function Refresh()
+local function RefreshBase()
     if not frame or not frame:IsShown() then return end
 
     ui.title:SetText(T("title"))
@@ -305,6 +336,18 @@ local function Refresh()
     if not found then selected = list[1] and list[1].key or selected end
 
     local maxOffset = math.max(0, #list - ROWS)
+    -- Just opened: jump at once to the boat in use. Before the server's list is here that is the one remembered from
+    -- last time; when the real list arrives it is checked again.
+    if jumpToCurrent then
+        for i, s in ipairs(list) do
+            if (server.live and s.current) or (not server.live and db and db.lastCurrent == s.key) then
+                selected = s.key
+                offset = math.max(0, math.min(maxOffset, i - 1 - math.floor(ROWS / 2)))
+                break
+            end
+        end
+        if server.live then jumpToCurrent = false end
+    end
     offset = math.min(math.max(offset, 0), maxOffset)
     ui.slider.quiet = true
     ui.slider:SetMinMaxValues(0, maxOffset)
@@ -391,6 +434,11 @@ local function Refresh()
     ui.route:State(server.live)
 
     Status(statusKey, statusBad)
+end
+
+local function Refresh()
+    RefreshBase()
+    if DrawUpgrades and frame and frame:IsShown() then DrawUpgrades() end
 end
 
 local function RequestList()
@@ -574,6 +622,7 @@ local function Build()
         row.tag = Text(row, 122, 3, 9, "gold", 46, "RIGHT")
         row:SetScript("OnClick", function(self)
             selected = self.key
+            up.asked = nil
             StaticPopup_Hide("REBORNBOATSHOP_BUY")
             local ok, err = pcall(Refresh)
             if not ok then Red(err) end
@@ -678,7 +727,7 @@ local function Build()
 
     stage = "details"
     local right = Box(edge, 648, 72, 290, 456, 0.04, 0.09, 0.14, 0.96, { 0.56, 0.45, 0.28 })
-    ui.infoTitle = Text(right, 16, 12, 17, "gold", 255)
+    ui.infoTitle = Text(right, 16, 12, 17, "gold", 150)
     local line = right:CreateTexture(nil, "ARTWORK")
     line:SetTexture(0.60, 0.49, 0.30, 1)
     line:SetPoint("TOPLEFT", right, "TOPLEFT", 16, -40)
@@ -690,12 +739,14 @@ local function Build()
         ui.fields[i] = { label = Text(right, 16, y, 12, "muted", 92), value = Text(right, 112, y, 12, "pale", 164) }
     end
     local coin = right:CreateTexture(nil, "ARTWORK")
+    ui.coin = coin
     coin:SetTexture("Interface\\MoneyFrame\\UI-GoldIcon")
     coin:SetWidth(13)
     coin:SetHeight(13)
     coin:SetPoint("TOPLEFT", right, "TOPLEFT", 94, -192)
 
     local line2 = right:CreateTexture(nil, "ARTWORK")
+    ui.line2 = line2
     line2:SetTexture(0.42, 0.36, 0.25, 1)
     line2:SetPoint("TOPLEFT", right, "TOPLEFT", 16, -228)
     line2:SetWidth(258)
@@ -715,6 +766,63 @@ local function Build()
         Send("ROUTE")
         Status("routeSent")
     end)
+
+    stage = "upgrade"
+    ui.right = right
+    ui.tabInfo = Button(right, 168, 10, 50, 22, 11, function() up.tab = "info"; Refresh() end)
+    ui.tabUp = Button(right, 222, 10, 56, 22, 11, function() up.tab = "up"; Refresh() end)
+    local page = CreateFrame("Frame", nil, right)
+    page:SetPoint("TOPLEFT", right, "TOPLEFT", 0, -44)
+    page:SetWidth(290)
+    page:SetHeight(410)
+    page:Hide()
+    ui.up = page
+    ui.upStats = {}
+    for i = 1, 7 do
+        local y = 4 + (i - 1) * 17
+        ui.upStats[i] = { label = Text(page, 16, y, 11, "muted", 84), value = Text(page, 100, y, 11, "pale", 176) }
+    end
+    local sep = page:CreateTexture(nil, "ARTWORK")
+    sep:SetTexture(0.42, 0.36, 0.25, 1)
+    sep:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -128)
+    sep:SetWidth(258)
+    sep:SetHeight(1)
+    ui.upRows = {}
+    for part = 1, 4 do
+        local y = 136 + (part - 1) * 62
+        local row = {}
+        row.name = Text(page, 16, y, 12, "gold", 150)
+        row.level = Text(page, 150, y, 11, "pale", 124, "RIGHT")
+        row.next = Text(page, 16, y + 16, 10, "muted", 258)
+        row.button = Button(page, 16, y + 32, 258, 22, 11, function()
+            local s = Selected()
+            local data = s and up.data[s.id]
+            if not s or not data then return end
+            local level = data.levels[part]
+            local price = data.prices[part]
+            if price <= 0 then return end
+            local shown
+            if (data.money or 0) < price then
+                -- not enough gold: say so, in a popup above the shop window
+                local en = db.lang == "en"
+                StaticPopupDialogs["REBORNBOATSHOP_NOGOLD"].text = string.format(
+                    en and "Not enough gold: this upgrade costs %dg, you have %dg." or "金币不足：这次升级需要 %d 金，你只有 %d 金。",
+                    price, data.money or 0)
+                shown = StaticPopup_Show("REBORNBOATSHOP_NOGOLD")
+            else
+                ui.upAskData = { id = s.id, part = part - 1 }
+                local boatName = (db.lang == "en") and s.en or s.zh
+                StaticPopupDialogs["REBORNBOATSHOP_UPGRADE"].text = string.format(T("upAsk"), price, boatName, T("partNames")[part], level + 1)
+                shown = StaticPopup_Show("REBORNBOATSHOP_UPGRADE")
+            end
+            -- the shop window is FULLSCREEN_DIALOG, a stock popup is DIALOG: lift it above the window
+            if shown then shown:SetFrameStrata("TOOLTIP"); shown:Raise() end
+        end)
+        ui.upRows[part] = row
+    end
+    ui.upMoney = Text(page, 16, 388, 11, "muted", 258)
+    ui.upNote = Text(page, 16, 388, 11, "red", 258)
+    ui.upNote:Hide()
 
     stage = "grip"
     -- drag the bottom-right corner to enlarge or shrink the whole window; double click puts it back
@@ -760,6 +868,18 @@ local function Build()
     ui.grip = grip
 
     stage = "scripts"
+    StaticPopupDialogs["REBORNBOATSHOP_UPGRADE"] = {
+        text = "", button1 = "OK", button2 = "Cancel", timeout = 0, whileDead = 1, hideOnEscape = 1,
+        OnAccept = function()
+            local d = ui.upAskData
+            if d then Send("UPGBUY\t" .. d.id .. "\t" .. d.part) end
+        end,
+        OnHide = function(self) self:SetFrameStrata("DIALOG") end,
+    }
+    StaticPopupDialogs["REBORNBOATSHOP_NOGOLD"] = {
+        text = "", button1 = "OK", timeout = 0, whileDead = 1, hideOnEscape = 1,
+        OnHide = function(self) self:SetFrameStrata("DIALOG") end,
+    }
     StaticPopupDialogs["REBORNBOATSHOP_BUY"] = {
         text = "", button1 = "OK", button2 = "Cancel", timeout = 0, whileDead = 1, hideOnEscape = 1,
         OnAccept = function(self)
@@ -769,6 +889,8 @@ local function Build()
     }
     frame:SetScript("OnShow", function(self)
         self:Raise()
+        jumpToCurrent = true
+        up.tab, up.asked, up.data = "info", nil, {}
         ui.loaded = nil
         waitAction = nil
         server.live = false
@@ -822,6 +944,92 @@ function RebornBoatShop_Toggle()
 end
 
 ---------------------------------------------------------------------------------------------------------------------
+-- upgrade page
+
+local function Pct(n) return string.format("%d", n) end
+
+function DrawUpgrades()
+    if not ui.up then return end
+    local showUp = up.tab == "up"
+    -- info widgets
+    for _, f in ipairs(ui.fields) do
+        if showUp then f.label:Hide(); f.value:Hide() else f.label:Show(); f.value:Show() end
+    end
+    for _, w in ipairs({ ui.coin, ui.line2, ui.stateTitle, ui.stateValue, ui.wallet, ui.buy, ui.set, ui.summon, ui.dismiss, ui.route }) do
+        if showUp then w:Hide() else w:Show() end
+    end
+    ui.tabInfo.label:SetText(T("tabInfo"))
+    ui.tabUp.label:SetText(T("tabUp"))
+    ui.tabInfo:State(true, not showUp)
+    ui.tabUp:State(true, showUp)
+    if not showUp then
+        ui.up:Hide()
+        ui.infoTitle:SetText(T("info"))
+        return
+    end
+    ui.up:Show()
+    ui.infoTitle:SetText(T("tabUp"))
+
+    local s = Selected()
+    if not s then return end
+    local data = up.data[s.id]
+    if up.asked ~= s.id or not data then
+        if up.asked ~= s.id and server.live then
+            up.asked = s.id
+            Send("UPG\t" .. s.id)
+        end
+    end
+    if not data then
+        for i = 1, 7 do ui.upStats[i].label:SetText(""); ui.upStats[i].value:SetText("") end
+        for part = 1, 4 do
+            local r = ui.upRows[part]
+            r.name:SetText(""); r.level:SetText(""); r.next:SetText(""); r.button:Hide()
+        end
+        ui.upMoney:SetText(T("upWait"))
+        return
+    end
+
+    local names = { T("upHull"), T("upAtk"), T("upArmor"), T("upDodge"), T("upSpeed"), T("upRam"), T("upRange") }
+    local values = {
+        string.format("%d", data.hp), string.format("%d", data.attack), string.format(T("armorVal"), data.armor),
+        string.format(T("dodgeVal"), data.dodge), string.format(T("times"), data.speed / 10),
+        string.format(T("ramVal"), data.ram, data.stun / 1000), string.format(T("rangeVal"), data.range, data.gun),
+    }
+    for i = 1, 7 do
+        ui.upStats[i].label:SetText(names[i])
+        ui.upStats[i].value:SetText(values[i])
+    end
+    local st = data.steps
+    local nexts = {
+        string.format(T("next0"), st.atk, st.range),
+        string.format(T("next1"), st.hp, st.armor, st.dodge),
+        string.format(T("next2"), st.sail),
+        string.format(T("next3"), st.ramDmg, st.stun / 1000),
+    }
+    for part = 1, 4 do
+        local r = ui.upRows[part]
+        r.name:SetText(T("partNames")[part])
+        r.level:SetText(string.format(T("level"), data.levels[part], 5))
+        local price = data.prices[part]
+        r.button:Show()
+        if not data.owned then
+            r.next:SetText(T("notOwned"))
+            r.button.label:SetText("-")
+            r.button:State(false)
+        elseif price <= 0 then
+            r.next:SetText(T("maxed"))
+            r.button.label:SetText(T("maxed"))
+            r.button:State(false)
+        else
+            r.next:SetText(nexts[part])
+            r.button.label:SetText(string.format(T("up"), data.levels[part] + 1, price))
+            r.button:State(true, data.money >= price)      -- always clickable: too poor gets a message, not silence
+        end
+    end
+    ui.upMoney:SetText(string.format(T("upMoney"), data.money))
+end
+
+---------------------------------------------------------------------------------------------------------------------
 -- server messages
 
 local function Split(text)
@@ -861,12 +1069,31 @@ local function OnServer(msg)
         else
             ships = incoming.list
             incoming = nil
+            for _, boat in ipairs(ships) do
+                if boat.current and db then db.lastCurrent = boat.key end
+            end
             server.live = true
             server.money = tonumber(p[2]) or 0
             server.level = tonumber(p[3]) or 0
             waitList, waitAction = nil, nil
             if statusKey == "waiting" or statusKey == "timeout" or statusKey == "noReply" then Status("ready") end
         end
+        Refresh()
+    elseif verb == "UPG" then
+        -- the server echoes our own request back (UPG<TAB>id, no stats); only the full reply has 29 fields
+        local id = tonumber(p[2])
+        if id and #p >= 29 then
+            local n = function(i) return tonumber(p[i]) or 0 end
+            up.data[id] = {
+                owned = p[3] == "1", levels = { n(4), n(5), n(6), n(7) }, prices = { n(8), n(9), n(10), n(11) },
+                hp = n(12), attack = n(13), armor = n(14), dodge = n(15), speed = n(16), ram = n(17), stun = n(18),
+                range = n(19), gun = n(20), money = n(21),
+                steps = { hp = n(22), armor = n(23), dodge = n(24), atk = n(25), range = n(26), sail = n(27), ramDmg = n(28), stun = n(29) },
+            }
+            Refresh()
+        end
+    elseif verb == "OK" and p[2] == "UPGBUY" then
+        up.asked = nil          -- the fresh UPG message came with it
         Refresh()
     elseif verb == "OK" then
         waitAction = nil
