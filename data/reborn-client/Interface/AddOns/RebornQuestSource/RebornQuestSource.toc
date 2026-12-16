@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: Reborn Quest Source 任务来源标记
+## Notes: Marks quests added on top of stock 3.3.5 and shows where they come from
+## SavedVariables: RebornQuestSourceDB
+## OptionalDeps: SoloAdventureGuide
+Data.lua
+RebornQuestSource.lua

@@ -189,7 +189,7 @@ Render=function()
    row.state:SetText(i==1 and (M.loaded and T("当前方案 · 专精未选择","Current build · no specialization")or T("等待服务器同步","Waiting for server"))or T("预留 · 尚未开放","Reserved · unavailable"))
    row.state:SetTextColor(i==1 and .2 or 1,i==1 and 1 or .2,.2);row.selected:SetAlpha(i==1 and M.loaded and .4 or 0)
   end
-  plans.activate:SetText(T("免费切换方案","Switch build"));plans.discard:SetText(T("撤销草稿","Discard draft"));Enable(plans.discard,M.loaded and not M.pending and M.draft~=M.mask)
+  plans.activate:SetText(T("免费切换方案","Switch build"));plans.discard:SetText(T("撤销草稿","Discard draft"));Enable(plans.discard,M.loaded and not M.pending and M.Dirty())
   plans.equipmentLabel:SetText(T("关联套装衣柜","Linked wardrobe"));plans.equipment:SetText(T("未关联衣柜","No wardrobe linked"))
   plans.wardrobe:SetText(T("打开套装衣柜","Open wardrobe"));plans.equip:SetText(T("穿戴关联衣柜","Equip linked wardrobe"));plans.query:SetText(T("刷新服务器状态","Refresh server state"))
   treeView.builds:SetText(T("查找推荐方案（待开放）","Find premade builds (unavailable)"));treeView.planToggle:SetText(T("切换已保存方案","Saved plans"));wardrobe:SetText(T("套装衣柜","Wardrobe"));recommend:SetText(T("天赋推荐","Recommendations"));collection:SetText(T("返回天赋收藏面板","Talent collections"));chooseSpec:SetText(T("选择本方案专精","Choose plan spec"))
@@ -198,14 +198,14 @@ Render=function()
  for _,card in ipairs(cards)do CardText(card)end
  local s;for _,v in ipairs(O.specs)do if v.id==selected then s=v end end
  treeView.ClassTree.Label:SetText(T("猎巫者 · 通用","WITCH HUNTER · COMMON"));treeView.SpecTree.Label:SetText(s and(Zh()and s.zh or s.Name:upper())or"")
- treeView.ClassTree.Points:SetText(T("AE 剩余：","AE remaining: ")..math.max(0,M.ae-M.Spent(M.draft)).." / "..M.ae);treeView.ClassTree.Points:SetTextColor(1,.9,.55)
+ treeView.ClassTree.Points:SetText(T("AE 剩余：","AE remaining: ")..math.max(0,M.ae-M.SpentDraft()).." / "..M.ae);treeView.ClassTree.Points:SetTextColor(1,.9,.55)
  treeView.SpecTree.Points:SetText(T("TE 剩余：","TE remaining: ")..M.te.." / "..M.te)
  local msg=messages[M.message]or messages.offline;status:SetText(T(msg[1],msg[2])..T(" · 专精尚未开放激活"," · Specialization activation is not enabled yet"))
- if M.loaded and M.mask>0 then local saved,known=0,0;for id in pairs(learnedIDs)do if M.Rank(id,false)>0 then saved=saved+1;if Learned(id)then known=known+1 end end end;status:SetText(status:GetText()..T(" · 已保存/已学："," · Saved/learned: ")..saved.."/"..known)end
- if M.loaded and not M.active and M.mask>0 then status:SetText(status:GetText()..T(" · 等级不足，效果暂停"," · Effects suspended at this level"))end
+ if M.loaded and M.SavedCount()>0 then local saved,known=0,0;for id in pairs(learnedIDs)do if M.Rank(id,false)>0 then saved=saved+1;if Learned(id)then known=known+1 end end end;status:SetText(status:GetText()..T(" · 已保存/已学："," · Saved/learned: ")..saved.."/"..known)end
+ if M.loaded and not M.active and M.SavedCount()>0 then status:SetText(status:GetText()..T(" · 等级不足，效果暂停"," · Effects suspended at this level"))end
  save:SetText(T("保存加点","Save Changes"));cancel:SetText(T("撤销草稿","Cancel Draft"));reset:SetText(T("付费重置方案（10金）","Reset plan (10g)"));refresh:SetText(T("刷新","Refresh"))
  back:SetText(T("浏览天赋树","Browse talent trees"))
- Enable(save,M.loaded and not M.pending and M.Dirty()and M.Spent(M.draft)<=M.ae);Enable(cancel,not M.pending and M.Dirty());Enable(reset,M.loaded and not M.pending and M.mask>0);Enable(refresh,not M.pending)
+ Enable(save,M.loaded and not M.pending and M.Dirty()and M.SpentDraft()<=M.ae);Enable(cancel,not M.pending and M.Dirty());Enable(reset,M.loaded and not M.pending and M.SavedCount()>0);Enable(refresh,not M.pending)
  for _,b in ipairs(treeButtons)do Paint(b)end
 end
 local function Scale(value)

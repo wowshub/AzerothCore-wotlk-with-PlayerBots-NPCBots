@@ -1,0 +1,8 @@
+# WHBG1A
+
+猎巫者弩枪手/猎犬大师/审判者三张原创天赋背景。
+用户原话(2026-12-16):"测试四个专精背景图 很棒 测试通过"。
+手机端未测。BLP 在 Release 附件中:
+ff242fa4b68fd3d51e67b5beb52227e20b0a50e735a50ababe6c6c5744255542  WHBackground_boltslinger_v1.blp
+cac4718f2e249cbee39e1c114d7e5bfa34d05d061b4f8372b1002efdc5ce0c76  WHBackground_darkness_v1.blp
+54e7c2e6c760d2128971c51a807f90eac51b403fbae971e7caee3e46497f265f  WHBackground_inquisition_v1.blp
