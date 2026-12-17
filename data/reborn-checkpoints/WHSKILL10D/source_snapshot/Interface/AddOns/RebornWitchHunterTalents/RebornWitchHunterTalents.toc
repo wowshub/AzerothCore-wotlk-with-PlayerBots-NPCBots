@@ -1,0 +1,10 @@
+## Interface: 30300
+## Title: Reborn Witch Hunter Talents
+## Version: WHSPEC1A
+## SavedVariables: RebornWHTalentUI
+Data.lua
+NodeLayout.lua
+OriginalArt.lua
+OriginalLogic.lua
+Model.lua
+Panel.lua

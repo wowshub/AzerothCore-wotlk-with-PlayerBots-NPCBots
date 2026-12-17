@@ -1,0 +1,630 @@
+[
+ {
+  "file": "05_覆盖到客户端/Interface/AddOns/RebornWitchHunterTalents/Panel.lua",
+  "sha256": "a99e8ab4227f13999f299e34a63b3522e1d14d35a2b40b8934f4ae9629f576af"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/DBFilesClient/SpellIcon.dbc",
+  "sha256": "14b26162afa81ca1d20b6d903bb42ad73c300bec9b277074fb3473cac12f51a0"
+ },
+ {
+  "file": "02_导入Patch-ZD.mpq/DBFilesClient/CreatureModelData.dbc",
+  "sha256": "3afb7421d28c84b742476e39f29cb8c6bdf3017f04b561ef4eae34ec746e016d"
+ },
+ {
+  "file": "02_导入Patch-ZD.mpq/DBFilesClient/CreatureDisplayInfo.dbc",
+  "sha256": "3a6dc040e7c482173adc4aeacd4d6ef03057eda88531aea73bed1db77262c060"
+ },
+ {
+  "file": "03_覆盖到服务端根目录/data/dbc/CreatureModelData.dbc",
+  "sha256": "932cce29ee471cbd8beaae331cd3d1a692481ef627501850ce9fd3e7061e3b33"
+ },
+ {
+  "file": "03_覆盖到服务端根目录/data/dbc/CreatureDisplayInfo.dbc",
+  "sha256": "86c8373db8aa9c5c3ba8bab6a4b2f86a78f07adda98ea669670bb572118a720b"
+ },
+ {
+  "file": "03_覆盖到服务端根目录/data/dbc/zhCN/CreatureModelData.dbc",
+  "sha256": "0457b5215054311b9d71425551a7784e884d7caa1de0835d227e9ae96ee22b6a"
+ },
+ {
+  "file": "03_覆盖到服务端根目录/data/dbc/zhCN/CreatureDisplayInfo.dbc",
+  "sha256": "4e2075e382061367097d8771de783fd2324f65313198395ffacd39e816f7ebc1"
+ },
+ {
+  "file": "04_导入数据库_world/01_WORLD_WHSKILL10D.sql",
+  "sha256": "2980323cfab53c5bd039569e0d698389a9eb220c5cce07a585302d09633bc0fa"
+ },
+ {
+  "file": "99_撤销/99_world.sql",
+  "sha256": "a38ee31f1a94d8aed181d3434939505a882790517a1e48f0fb287c0bb5d1b7ff"
+ },
+ {
+  "file": "01_覆盖到源代码根目录/modules/mod-reborn-witchhunter/src/RebornWitchHunterFinisher.cpp",
+  "sha256": "ce869ca0b52739532d84361f1dd63f74cba3ed6e487e54d546ec70543b28930f"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/DBFilesClient/SpellVisual.dbc",
+  "sha256": "9a191568b4acfbf70dd262801c3d4804e7ac4d604a8642d8b9bd86fac72e78ee"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/DBFilesClient/SpellVisualKit.dbc",
+  "sha256": "be487b336883c049cac7d0711016b7a63fe7faa2ed5211c123d01234ba05e182"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/DBFilesClient/SpellVisualEffectName.dbc",
+  "sha256": "1e48ae6b04afc6de93b2c5d1ff43d1ba3496516c95ff03f8a0ec80fa6d05b434"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/DBFilesClient/SpellVisualKitModelAttach.dbc",
+  "sha256": "314256435b0d0ddb073840e1eba2b6b2be24de0953d32ab300332fe2bdf444f1"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/DBFilesClient/SoundEntries.dbc",
+  "sha256": "33f4c095452392e6200945217d29cd88dc57809fc37b97e2d9e888f1d3edb26e"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/DBFilesClient/Spell.dbc",
+  "sha256": "41ae71d81b466bbd5687b8854abdff61caff1a1108b7ee8f5ebd7bc3907aa311"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/7fx_druid_shadowthrash_castworld.m2",
+  "sha256": "b37a01222b1a6e5bf9e1210441b8ebc7575d31c15d7c70bb1269f47e3e1258be"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/7fx_druid_shadowthrash_castworld00.skin",
+  "sha256": "64d0f9bdb7c454f2df0afe99f4b485bc72d9c443174cb172fc733685269b6c5b"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/7fx_druid_shadowthrash_castworld01.skin",
+  "sha256": "98ee36300e4a8dd0e943bca0f7ba790abbd35caf4b9d762de9a7f47e5e3d3cb0"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/7fx_priest_lightoftuure_statechest.m2",
+  "sha256": "d5cd9d8297dd27a243eeb61f4d82d057561dbf9e2ded0f21226173dd5c74f253"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/7fx_priest_lightoftuure_statechest00.skin",
+  "sha256": "ebf6d6702daa7e4953d4a7a9c05bbfa624f9cd7028df93d482707c985d12c1f7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/8fx_generic_glowringyellow_base.m2",
+  "sha256": "487994a06ce83883753a01473235178a5b8f87a4cbc2c9344ec9078e689b1233"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/8fx_generic_glowringyellow_base00.skin",
+  "sha256": "95ce80fe54bb807a9d944a2df31af85f5980431e9223afaef60bcf34973369ae"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/8fx_motherload_shadowleechorb_impact_chest_damage.m2",
+  "sha256": "8c3ae41462897aef4add5f6628e9264a8138fe144daba1647320169fa6db587e"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/8fx_motherload_shadowleechorb_impact_chest_damage00.skin",
+  "sha256": "ebf6d6702daa7e4953d4a7a9c05bbfa624f9cd7028df93d482707c985d12c1f7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/8fx_priestessalunza_holy_precast_hand.m2",
+  "sha256": "f2c22fa40211ddfcd163c54da811dd15e1b14fcd30b2ec22c0e9a8f06e7c71c7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/8fx_priestessalunza_holy_precast_hand00.skin",
+  "sha256": "152bd8cfe9896cc9eb452a1756027f42d0bab974f4de3daac254af17431dd9a4"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/8fx_volkaal_reanimation_totem_shadow_missile.m2",
+  "sha256": "aca4fd8ada89155c62d0122602ced355766681bfd886b7e955782cdc00a1d6ba"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/8fx_volkaal_reanimation_totem_shadow_missile00.skin",
+  "sha256": "ebf6d6702daa7e4953d4a7a9c05bbfa624f9cd7028df93d482707c985d12c1f7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/Witchhunter_DReg_castbase.m2",
+  "sha256": "7063f25b8fe3425017df820443aae3484d3fe27003780ee71247f5a3445730dc"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/Witchhunter_DReg_castbase00.skin",
+  "sha256": "5a0f28cbe776b1f19da48a9e732f5736f5d13602de206b6ca4c608ba649b70f1"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/Witchhunter_MBK_Impact.m2",
+  "sha256": "674146be16be0cd60ce6010716f07c3a70c2a0f0267febaf6c2e4b9786034730"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/Witchhunter_MBK_Impact00.skin",
+  "sha256": "9072ee77b5418d95da7f7aab3c7c05f57e5f5771b8792f133c18014d98b612bc"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/Witchhunter_MBK_State.m2",
+  "sha256": "ceab77addaf695ad70dcfae1e6dc03cafe83bee1e4a3a4af32cc5203f5f6b088"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/Witchhunter_MBK_State00.skin",
+  "sha256": "9072ee77b5418d95da7f7aab3c7c05f57e5f5771b8792f133c18014d98b612bc"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/arcane_missile_orb_yellow.m2",
+  "sha256": "30b1c17111d303eebf021353d8d1658ba2da11d925cd193d5a841b2ede4a02de"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/arcane_missile_orb_yellow00.skin",
+  "sha256": "2968204d22e3ead4ef36dc6dabc9a3225d9443df2a87f85bfc5e4810d42e6636"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/cfx_azerite_execute_major_impact.m2",
+  "sha256": "4473f0dbba54c19e9931bbfea70371097f3f7baa3ece610af6599be43d21e193"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/cfx_azerite_execute_major_impact00.skin",
+  "sha256": "9f98f92f7ce27924873b507efb076c051b88d6915414a372f203b51c90cd2435"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/cfx_priest_discprecastholymissile_foottohand.m2",
+  "sha256": "15d0af159014cce3cdd396b9583e2bd02c72230dafd3bcaaf65da61d3bbd3267"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/cfx_priest_discprecastholymissile_foottohand00.skin",
+  "sha256": "ebf6d6702daa7e4953d4a7a9c05bbfa624f9cd7028df93d482707c985d12c1f7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/cfx_venthyr_warrior_castbase02.m2",
+  "sha256": "c628bfc409ea05f9e553f66043c62972c3a04a5377f4b75ed7a1e2e65e02d1eb"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/cfx_venthyr_warrior_castbase0200.skin",
+  "sha256": "45f877fd5f6e2af09ffe91593f57d446c38077ab4bd2bb672088b43a040353e3"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/goren_spike_impact_ironhorde.m2",
+  "sha256": "f38fba7c686819c4d49765c69407c8c0cf6de4046d4a3e6e2ce45c4aef2217f4"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/goren_spike_impact_ironhorde00.skin",
+  "sha256": "774435dd7b18b9bb14cd663b729def230f912df34620823eea2ed2b53c6d5104"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/hitimpacts/ifx_element_earth_hit.m2",
+  "sha256": "a20f7a52fca071c5d9bb026c255cb17e693491a51fcd5bfccb63fbd171f7559a"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/hitimpacts/ifx_element_earth_hit00.skin",
+  "sha256": "ebf6d6702daa7e4953d4a7a9c05bbfa624f9cd7028df93d482707c985d12c1f7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/hitimpacts/smoke_puffy_mask_verysoft.blp",
+  "sha256": "650ff01dc706473d176f75cecf5da563c0755232f06a6c059f3d58b5cb83005e"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/ironhorde_chains_missile.m2",
+  "sha256": "f6659ece061f685323aa226ebcc3892167ddc3064bd8e007e79bc221d34f74cc"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/ironhorde_chains_missile00.skin",
+  "sha256": "c29b62515b7236ef10d2e89ec9954fa9200bc101a7ceaae68c91cf35a2ba331d"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/ironhorde_chains_missile01.skin",
+  "sha256": "d2f0cfb511e0eae60de5fe9170f92ec1a548181deef326b4b1bacc71aeefdc9a"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/missile_shadow_bolt.m2",
+  "sha256": "6adf797628fb60fcdc182e57cc4319c98da31f507e1f6c972d95db1a545ff27a"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/missile_shadow_bolt00.skin",
+  "sha256": "ebf6d6702daa7e4953d4a7a9c05bbfa624f9cd7028df93d482707c985d12c1f7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/paladin_lightofdawn_coneimpact_01.m2",
+  "sha256": "5e2f1972546993422d1b3c0bf9e4d17743ac08d14533650bdec95fe3ab55177f"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/paladin_lightofdawn_coneimpact_0100.skin",
+  "sha256": "ac22d70b02beae8dc105abdfc9e5d88d61a34bf2df32597391b8e280777956bc"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/priest_halo_cast_shadow.m2",
+  "sha256": "1b733ee3334026448e3381fba67a2165095b57658174dd9c1fef06a44f8a9581"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/priest_halo_cast_shadow00.skin",
+  "sha256": "6e3aca0c47b6934155dec2cf28e69caa976545ed3bfcd5db6e14d2608e97ea38"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/priest_shadowyapparition_01.m2",
+  "sha256": "e89d37d0371c719fb9c9259d34de0142215151a41a151e6d52815b95098de014"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/priest_shadowyapparition_0100.skin",
+  "sha256": "0e7e19f53e2cf1a3dede0892b3fc6083ca743869cc95c2231e6955045bc77635"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/priest_surgeofdarkness_base.m2",
+  "sha256": "d4096c4f42dee9ff3d97588f70c10987a8573dc35fe9c865d34c51dd81f85979"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/priest_surgeofdarkness_base00.skin",
+  "sha256": "6d6567069f101bcd40b1f36fa3ca91f0c38b7f354eada6d2a494db2b698192dd"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/priest_voidtendril_base_state.m2",
+  "sha256": "12874b9466ed217a32799afbb51992bdad4b607ed1af095ad7477689d499cbf5"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/priest_voidtendril_base_state00.skin",
+  "sha256": "0a3da9d616b17a73983527a4acb17852e720082d2d968ddb2064ada2e41af31d"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/shadow_impactdd_lownoskull_chest.m2",
+  "sha256": "deddb30034002201605d800206aa0aebd5e48537cd929d223dac88a061fd5ae4"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/shadow_impactdd_lownoskull_chest00.skin",
+  "sha256": "ebf6d6702daa7e4953d4a7a9c05bbfa624f9cd7028df93d482707c985d12c1f7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/shaman_lavaburst_missile_noflash_xs.m2",
+  "sha256": "04b124dcd60fefdd5f67d41219225e464c8d18e200c8c34cc0b3a04931616a4d"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/shaman_lavaburst_missile_noflash_xs00.skin",
+  "sha256": "ebf6d6702daa7e4953d4a7a9c05bbfa624f9cd7028df93d482707c985d12c1f7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/test_revamp_impact_03.m2",
+  "sha256": "d8ff1ab8d5cae84d5b5c5ff0c0e03ca89bf7f15f9ff3333a8e77817f144c2302"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/test_revamp_impact_0300.skin",
+  "sha256": "ebf6d6702daa7e4953d4a7a9c05bbfa624f9cd7028df93d482707c985d12c1f7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/void_circle_shadow.m2",
+  "sha256": "d74fa5a8357bc6007f9c7d1d560b29be75f99fa856b0e645f3a4998f77d96c47"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/void_circle_shadow00.skin",
+  "sha256": "ebf6d6702daa7e4953d4a7a9c05bbfa624f9cd7028df93d482707c985d12c1f7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/warlock_bodyofflames_low_state_base_purple.m2",
+  "sha256": "7005196008de443d65af5dd0c877b822444b31132aa7226da955dff21dfd32b2"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/warlock_bodyofflames_low_state_base_purple00.skin",
+  "sha256": "0139ca5ef5c43c5d92ace5e9097e70ca93018f8a307ecc9305855fceff1ae574"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/warlock_demonbolt_impact01.m2",
+  "sha256": "f32c5481273d3ce6b264b647ec3222abbbc33b7c4933eb205d5853d79b1c9d1f"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/SPELLS/warlock_demonbolt_impact0100.skin",
+  "sha256": "ebf6d6702daa7e4953d4a7a9c05bbfa624f9cd7028df93d482707c985d12c1f7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/Spells/8fx_vaultguardian_flames_impact.m2",
+  "sha256": "7d6cdc500675f2fd1a3194bcf491454832b9f7a52f46f02f58d1b36fa307fff1"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/Spells/8fx_vaultguardian_flames_impact00.skin",
+  "sha256": "c61615547f0de4bdc7139733298a3653d20159682937136256abc3a80f82cf18"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/7fx_warlock_soulflame_impact.m2",
+  "sha256": "2da5e40792d304b0bd1fb20809081804c302063363c8088c8f7f062d93cc5f8a"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/7fx_warlock_soulflame_impact00.skin",
+  "sha256": "633f7be8889ade7991f8967193f63f5a3955bd5398ed99fba3d6249321053905"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/FX_Flamestrike_Aura.m2",
+  "sha256": "7d8c306cb5722f7c2770acc24fe7bca9aa0b3ac5a0f9b348bb27cdd781564228"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/FX_Flamestrike_Aura00.skin",
+  "sha256": "ebf6d6702daa7e4953d4a7a9c05bbfa624f9cd7028df93d482707c985d12c1f7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/world/expansion09/doodads/fx/10fx_generic_fire_missilehigh_4215823.blp",
+  "sha256": "f807164b67512f80c7873eaa13bfc52364f5c8069ac11941f49785ab07683af8"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/Fixated_State_purple.m2",
+  "sha256": "0faa6169ef5ba7026d02ac87979bea6a28917c9f1a7299c870611332ae8fbeb8"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/Fixated_State_purple00.skin",
+  "sha256": "e8086d8aa55a8574621ef027b811b81e78376f68792ab9e80168ae3bde4761de"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/Sha_Firebolt_Missile_Low_Fear.m2",
+  "sha256": "55a631ae9d00e4ce96d802f4191372407285fcf3dbbb5636b3f7048e13642daf"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/Sha_Firebolt_Missile_Low_Fear00.skin",
+  "sha256": "aab92948d5b7a37e4a37c9519778c5fa194dea3de4acede11351738639600610"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/void_form_med_base.m2",
+  "sha256": "63939d386d2079b9fe29674e7c11d76c01baad21e2d93de2b953e33385418f98"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/void_form_med_base00.skin",
+  "sha256": "ebf6d6702daa7e4953d4a7a9c05bbfa624f9cd7028df93d482707c985d12c1f7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/creature/spells/electric_liquid_red_a.blp",
+  "sha256": "b86c0228fcf39cadf4fb56aee5b272685aba242639b40cf38d97378d79457500"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/void_lash_impact_base.m2",
+  "sha256": "e8453907fb59bf286538fbba32234bf222d2f79068f5e7201263808236f66c8e"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/void_lash_impact_base00.skin",
+  "sha256": "0aa9b49ce53a58c368b1b2514d55b126a6b4508884fa0b7f254dd5582808040e"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/void_slash_impact_base.m2",
+  "sha256": "b491ccf9f35f51128e556204667bd55243774f2ad338a3addcd371da39318f64"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/spells/void_slash_impact_base00.skin",
+  "sha256": "ebf6d6702daa7e4953d4a7a9c05bbfa624f9cd7028df93d482707c985d12c1f7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/doodad/go_stackofwood_break01.ogg",
+  "sha256": "d16d1fe845220d5deaf0a90d5f6d5834cfa509d2e5670381aefe8cd458c573d4"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/doodad/go_stackofwood_break02.ogg",
+  "sha256": "254aac0fc65d95f264e25160a6e830adcda2f126afab181e0df7ae303fe2f519"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/doodad/go_stackofwood_break03.ogg",
+  "sha256": "242cef2ebf55b2f530d5152d54a46098c338ba3dab84413fe285647159d69830"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/interface/pickup/pickupparchment_paper.ogg",
+  "sha256": "4a3e1a978d5b7d2fd8ad2879253c2686a162a332cf2f91105fb54cc38daf7450"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/axe2h/2h_axe_hit_shieldmetal_combatrevamp_01.ogg",
+  "sha256": "fbeba85a3b5e9cc58f415eadbec9087ebd96338b75b42751e80bd24e2869a216"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/axe2h/2h_axe_hit_shieldmetal_combatrevamp_02.ogg",
+  "sha256": "b16d87500bde737cf0b6fe7025c3b0c6f0afac471e9e94ed27170027868fd7b3"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/axe2h/2h_axe_hit_shieldmetal_combatrevamp_03.ogg",
+  "sha256": "8ca4eb8b4a995769b08c6f67f2b14767f57e8cc8f13c0106dcd09125eb23debe"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/axe2h/2h_axe_hit_shieldmetal_combatrevamp_04.ogg",
+  "sha256": "4039cb869e5bd1f60f77d14610c77b0c7ee645da7fafd5791c0ff291b9698180"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/axe2h/2h_axe_hit_shieldmetal_combatrevamp_05.ogg",
+  "sha256": "6d3ddeeba4674cb5b60839e26ac077debc8d056ed7663bc266667db570c2846d"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/axe2h/2h_axe_hit_shieldmetal_combatrevamp_06.ogg",
+  "sha256": "bb4954822b69efc9da794e992df17ddb48f845b1167bc92324b153b47f03ad74"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/axe2h/2h_axe_hit_shieldmetal_combatrevamp_07.ogg",
+  "sha256": "eed98967eaeca23f22a7d89030a706373d2cf8d80281a2a3d09868e95a60cb3c"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/axe2h/2h_axe_hit_shieldmetal_combatrevamp_08.ogg",
+  "sha256": "cadf04391af93cd36f568fbf6ff2f0b36291799acbbce4dfe0dc3e431894e91e"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/axe2h/2h_axe_hit_shieldmetal_combatrevamp_09.ogg",
+  "sha256": "16a343916b0647822aa993cfaace3d94cfb111fa47acf871ed52d6da3fb9bd87"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/axe2h/2h_axe_hit_shieldmetal_combatrevamp_10.ogg",
+  "sha256": "f0d97e5a3a66814dcf78cf4c65b613a2e812cc6e122e0a1ddd4d3a880e109187"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/dagger/dagger1h_hit_flesh_01.ogg",
+  "sha256": "a975446e6eb72261e67c2cb355c4da189aecd1918ee412531cc13e3a08f10dba"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/dagger/dagger1h_hit_flesh_02.ogg",
+  "sha256": "70d6a665ec5989e7b8003732cf5004d352710e9208182d15dbadd435787c8663"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/dagger/dagger1h_hit_flesh_03.ogg",
+  "sha256": "0578398cd0efed6d40516c90ca634b11cae3bfe3ca5b4e7a039373b03bd31dec"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/dagger/dagger1h_hit_flesh_04.ogg",
+  "sha256": "10a12cbb5a56c4f3115e2fcf6e20ce9d7961a5e1cf0efd377083ed41bf8a561a"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/dagger/dagger1h_hit_flesh_05.ogg",
+  "sha256": "7a686485938286abcd21690a43abcc29386440a8fb8e83dfb2f6ccb389cfcc70"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/dagger/dagger1h_hit_flesh_06.ogg",
+  "sha256": "f2531e5b93805751b7c758729f0305e486bc1083a2a73dd1f6341eb37739a831"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/dagger/dagger1h_hit_flesh_07.ogg",
+  "sha256": "530e90cfb2633d60edbbc9fa37c3169852c7428e0ec2697d6344539255f02743"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/dagger/dagger1h_hit_flesh_08.ogg",
+  "sha256": "eef1afed22e6b3e1384447eaa9a5a5034816abce673abcdd69427f91d5410450"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/dagger/dagger1h_hit_flesh_09.ogg",
+  "sha256": "19bd0e0ad14c61fca90c004cf70ccf9094f0f28c1eb63828fed2c81f374f1464"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/item/weapons/dagger/dagger1h_hit_flesh_10.ogg",
+  "sha256": "b305269c10ee2b0a8da1a7dfa1dd57b25b0b2018ea24acc28268e9a631671a6f"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/fx_sha_impact_04.ogg",
+  "sha256": "9921d146cfc145db7f44d94d45e5138842d9555bb7d123a9b65e48cd30b87c24"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/fx_sha_impact_05.ogg",
+  "sha256": "53ff7a02a83854ab8f169c9e36157cdfc25ea4a3b5e1fcc630f63d88d3c89d18"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/fx_sha_impact_06.ogg",
+  "sha256": "d7f0834cc4c7a50797b3821f089c5bdceccd7410eeb333b21ac6280c1c229fee"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/immolate.ogg",
+  "sha256": "7f2176ac132f4b3db6e8e23e76bf83444baee7607ad844ca6afa505911d38034"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_dr_brutalslash_revamp_cast_01.ogg",
+  "sha256": "5eada7de48bb51d2fca906391670630cdf6587141ae2d16c742aba3338478a04"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_dr_brutalslash_revamp_cast_02.ogg",
+  "sha256": "7d7546880ab0318c0b53cb0b4cebe947f2c7193a526d206cd86cd2e23007f986"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_dr_brutalslash_revamp_cast_03.ogg",
+  "sha256": "ab1f61af4596ea9646aee29f38d589a6587f799cfa2f852823a38e61b7668d85"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_ma_revamp_fire_impact_small_01.ogg",
+  "sha256": "ce4c0419b2a1d439da1a8160499c52452058f05ab6eab5ff1dbc5098251b8a61"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_ma_revamp_fire_impact_small_02.ogg",
+  "sha256": "bc11c80867b9234986d09f1cfdea9325df020680d52ac23096cbd32642a5f11e"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_ma_revamp_fire_impact_small_03.ogg",
+  "sha256": "06b57a3f419a6dcbf69f6ba30c7589d3f09611acf9828158b28b35e88477730c"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_ma_revamp_fire_impact_small_04.ogg",
+  "sha256": "e4ef15fa1654e4c1ef6ce1df130f61d92d29b7e2c1e205af84326833827d4f85"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_ma_revamp_fire_impact_small_05.ogg",
+  "sha256": "bc14fc0507b6f12ccf15cca32b0553955fa3c07d03cba364bbfaac844794b985"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_pa_crusaderstrike_revamp_cast_01.ogg",
+  "sha256": "e07b85eebd960a3db9fc9dba0f58ece36caaa09dd2210398d4d4c60c1f2c0d54"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_pa_eternalflame_cast.ogg",
+  "sha256": "aa9e85d4e91c5d8f069aca7415bd245dc3a45af25e186be806c1683e55351c34"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_petbattle_health_buff.ogg",
+  "sha256": "fbb786ac41e4a20bd0683cdb5dc929bb1cda203b165ee4b141ea71a21416e056"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_pr_revamp_shining_force_impact_02.ogg",
+  "sha256": "85665d81984d71e50e48108eca1fa68fa94d4a40fe6488fe7b52d6cc2dbb3cbd"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_ro_shadowstrike_cast_revamp_01.ogg",
+  "sha256": "ec48b946c76894d0a0dc28d0513c9f0a558cc7b3bdd75dfcb0aaea2a08884492"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_ro_shadowstrike_cast_revamp_02.ogg",
+  "sha256": "059c58d4c4aab4982fdecc102e9cf5fb91c2f39306568361d0f877f989f35ec0"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_ro_shadowstrike_cast_revamp_03.ogg",
+  "sha256": "33b94efb692f5d95ed1e39fd54a754b63b20447f934fd389b4eaf8a24a67aadb"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_ro_shadowstrike_cast_revamp_04.ogg",
+  "sha256": "c2cbb61512d4f965c19b621f3d3a9112499fc1816a88c47ad8cbf4d48f3eb02b"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_sh_unleashflame_impact_01.ogg",
+  "sha256": "1d0264f64951ab9c55450e3bb63b07d80776ec7d1f10917b54cf3aaf953e0e8c"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_sh_unleashflame_impact_02.ogg",
+  "sha256": "85424e9330b77255c516c30f7122ee9e416d88c41fc366fdd7f89f890eace6b9"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_sh_unleashflame_impact_03.ogg",
+  "sha256": "14d4e5f97cecd868ec5de91a2f910127c3f1df651604778b8fd51e397a4af8cf"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_sh_unleashflame_impact_04.ogg",
+  "sha256": "322b445dfe65fd209d8c0a130ae98b2e73e1c4b3ca076df796ddbae36020d896"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_sh_unleashflame_impact_05.ogg",
+  "sha256": "7405422d16a4b29a488f559d091a2c3090131f898f2b81cfe16ac1fb66350d96"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_wl_revamp_chaosbolt_impact_02.ogg",
+  "sha256": "d80f126720d53cae8f1a0114619cf713f620e1809cbda3bf9b777e2799b37ab7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_wl_revamp_chaosbolt_impact_03.ogg",
+  "sha256": "1e8b7840cfa53ec084ccbd21cb63809e127efa8006d11495eab6d0128bf91a86"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_wl_revamp_chaosbolt_impact_04.ogg",
+  "sha256": "5bb7cd7f10c01f020a0c82747544c7ef925203513fad6586532d68f280cbb13a"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_wl_shadowfire_impact_01.ogg",
+  "sha256": "61405dd531c546ca0ddc014e950b3ec214711f8f0ececcea0717a5524f6769b7"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_wl_shadowfire_impact_02.ogg",
+  "sha256": "b8372210fdfcd876c27b59f3f57ef877d0fb3db0f9900e930ad901144af9e58b"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_wl_shadowfire_impact_04.ogg",
+  "sha256": "13bd1ffec46821bb88868b7031b5e22b81ec132c156b3333b112236124d61ec5"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_wl_shadowfire_impact_05.ogg",
+  "sha256": "e2e59036ae18c8aefdc2a927ead4e85a19643a28b2beab0d620e21bab361f1a1"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_wl_shadowfire_impact_06.ogg",
+  "sha256": "77f942c9ca22de83b6c1bfa38eab2a1604f60cacdbd5171992cc00018a206dfe"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_wl_shadowfire_impact_08.ogg",
+  "sha256": "a1f4ee0f579d1a6683e64ba7a7f17f65d32560670caeff5a65a2b42925cb914a"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_wl_shadowfire_impact_09.ogg",
+  "sha256": "ce60543af5b677b15fea16b3f152143dc09353236eba1ae7ba33fa3f0110ed54"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/spell_wl_shadowfire_impact_10.ogg",
+  "sha256": "c1c499d1bed8814ae56d16543e94fb472a43c963bc00d5ea135897a390595fd8"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/warrior_bladestormstand1.ogg",
+  "sha256": "2323ba0cf31e675d3c4770e3a369a07a3419b31dd6649a988729efaeb2ee0d3c"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/warrior_bladestormstand2.ogg",
+  "sha256": "a07390db464d34cd879665bc9fc621fae45681aaab0d6c0d7513141a4e33c56d"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/sound/spells/warrior_bladestormstand3.ogg",
+  "sha256": "481906c7749dad3571ec9ed9339f881916c0c7f4df97f265642770e66cd3a884"
+ }
+]

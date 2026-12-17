@@ -1,0 +1,19 @@
+-- WHSKILL7A (world). Re-runnable.
+START TRANSACTION;
+DELETE FROM `spell_ranks` WHERE `first_spell_id` IN (9005199,9005206);
+INSERT INTO `spell_ranks` (`first_spell_id`,`spell_id`,`rank`) VALUES
+(9005199,9005199,1),
+(9005199,9005200,2),
+(9005199,9005201,3),
+(9005199,9005202,4),
+(9005199,9005203,5),
+(9005199,9005204,6),
+(9005206,9005206,1),
+(9005206,9005207,2),
+(9005206,9005208,3),
+(9005206,9005209,4),
+(9005206,9005210,5),
+(9005206,9005211,6);
+DELETE FROM `spell_script_names` WHERE `spell_id` IN (-9005199,9005199,9005200,9005201,9005202,9005203,9005204);
+INSERT INTO `spell_script_names` (`spell_id`,`ScriptName`) VALUES (-9005199,'spell_reborn_whsk7a_witchblight');
+COMMIT;

@@ -1,0 +1,42 @@
+[
+ {
+  "file": "02_导入Patch-XA.mpq/DBFilesClient/Spell.dbc",
+  "sha256": "7ce9334fb5fd666dce3f772b2926f35d0fc6371ed68487624da4e9ec900c7ca9"
+ },
+ {
+  "file": "03_覆盖到服务端根目录/data/dbc/Spell.dbc",
+  "sha256": "f54eb315c22aaaacfc4f6da125943aedf48b530b98ec3b38d5e52b221454790e"
+ },
+ {
+  "file": "03_覆盖到服务端根目录/data/dbc/zhCN/Spell.dbc",
+  "sha256": "29bd7b66de64199d6447c8926dec5826a678108f140f8e33e958fb77862d6d65"
+ },
+ {
+  "file": "01_覆盖到源代码根目录/modules/mod-reborn-witchhunter/src/RebornWitchHunterFinisher.cpp",
+  "sha256": "98a1c18dab0329230714adc2d6b0c4b863e0082cadf1c826e4611afb2b936b8d"
+ },
+ {
+  "file": "01_覆盖到源代码根目录/src/server/game/Entities/Unit/Unit.cpp",
+  "sha256": "38bf183e5b5579c24fd3c7117b8b5132fb4e9a2a30af635b100f8abb616c4a45"
+ },
+ {
+  "file": "05_覆盖到客户端/Interface/AddOns/RebornWitchHunterTalents/Panel.lua",
+  "sha256": "b4d130e1397d2985f15d02a89034164b0025ed9a67579f6c5b460bbfd0e5c38d"
+ },
+ {
+  "file": "04_导入数据库_world/01_WORLD_WHSKILL10A.sql",
+  "sha256": "a98cd5a3db6390164746a02aedcf318f14105ad918d5f61029ff7b9d2b2727e7"
+ },
+ {
+  "file": "06_导入数据库_characters/01_CHARACTERS_WHSKILL10A.sql",
+  "sha256": "19d2d9b2dc9cddf1aef05675a0a572de2b44fdeb86865a3c38e5f547bf04fa1b"
+ },
+ {
+  "file": "99_撤销/99_world.sql",
+  "sha256": "c3c0f34ba286c893a2de90b39e0d77590bf9a9b78988e92de4665431aac8fedb"
+ },
+ {
+  "file": "99_撤销/99_characters.sql",
+  "sha256": "39d8ca9acbba58eb440c0ae0f15aeb83ef5bcc03ed836d04a1084e83afa7da79"
+ }
+]

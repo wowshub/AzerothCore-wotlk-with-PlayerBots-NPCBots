@@ -1,0 +1,82 @@
+[
+ {
+  "file": "02_导入Patch-XA.mpq/DBFilesClient/Spell.dbc",
+  "base_sha256": "fe75a0c71579b3e859bad3e392da2de40a24b7ba8bc01474e3e5c867c1d7b25b",
+  "sha256": "8d64ae9a6993880c4ebf57a3e80fc8ad3ca91789076ce2536fe307a29dc464c1"
+ },
+ {
+  "file": "03_覆盖到服务端根目录/data/dbc/Spell.dbc",
+  "base_sha256": "beee24cee18dd714a19889fab509eef7ee5f5cfaa23480176a465f329e14671f",
+  "sha256": "d24709df0b66f11eb507b2eddf73e61dcd4dc19225c58535c559e4f2bb023ce4"
+ },
+ {
+  "file": "03_覆盖到服务端根目录/data/dbc/zhCN/Spell.dbc",
+  "base_sha256": "f01a9c786d702c8f7390860cf35bc2282f26c5b4e0894f8ea2cd6193a56265fe",
+  "sha256": "b7322a40574b4fb5174c39fdd89831162c2b44d5ea1467c458f59dd0540c7488"
+ },
+ {
+  "file": "02_导入Patch-XA.mpq/DBFilesClient/SkillLineAbility.dbc",
+  "base_sha256": "3305dd59d8852b0a7f716ec0e7ae2167e2ba7b157b57feec950d3857332cf954",
+  "sha256": "b3728cbb237fc99505a72166092d965cc2c586041f74b782fb7be253c1efc7f8"
+ },
+ {
+  "file": "03_覆盖到服务端根目录/data/dbc/SkillLineAbility.dbc",
+  "base_sha256": "23d61a08c9d0888c6feb6b714f370082a2cb5f452c8a54ead73e30ad4f6ff14f",
+  "sha256": "99238120a2848be19e6ae5ad12200f4d8aa4acdbffa601d4a1653e02769e5bce"
+ },
+ {
+  "file": "03_覆盖到服务端根目录/data/dbc/zhCN/SkillLineAbility.dbc",
+  "base_sha256": "23d61a08c9d0888c6feb6b714f370082a2cb5f452c8a54ead73e30ad4f6ff14f",
+  "sha256": "99238120a2848be19e6ae5ad12200f4d8aa4acdbffa601d4a1653e02769e5bce"
+ },
+ {
+  "file": "01_覆盖到源代码根目录/modules/mod-reborn-witchhunter/src/RebornWitchHunterFinisher.cpp",
+  "base_sha256": "81019aaa7c356244c14fa1b2745ca8d100b345a0236e0a30ac04923ff8756bb0",
+  "sha256": "99172066bd1a6dfba14a9c4120118828a6cacd41a9b25f4126ea006597a6fa15"
+ },
+ {
+  "file": "01_覆盖到源代码根目录/modules/mod-reborn-witchhunter/src/RebornWitchHunterTalents.cpp",
+  "base_sha256": "3fb76fdddf10df5b2af25e232e1b609482e6cda2b033c13e234e5fedeac80c1c",
+  "sha256": "e32b218227cf71f84a0cca88b3f01318f961058725e7736652fc0ec9dcd54b1d"
+ },
+ {
+  "file": "01_覆盖到源代码根目录/modules/mod-reborn-witchhunter/src/RebornWitchHunterNodeLayout.h",
+  "base_sha256": "ee2f544ad2aec6d1f34c4ea1002fe230a6ceb1f382ba3eb8734bba2acfa20cad",
+  "sha256": "0896314bd204e9d7349c57ddc86a1418e27b8cd01e42858e0cbde25c0df57908"
+ },
+ {
+  "file": "05_覆盖到客户端/Interface/AddOns/RebornWitchHunterTalents/NodeLayout.lua",
+  "base_sha256": "76ad3d2ff663e07baa9d8e531a766e35eac38177dee424d9d9974124e68272f3",
+  "sha256": "fc9dcec7040559467980ebce153498af8b4bee777c6ec164285103a6ae26075e"
+ },
+ {
+  "file": "05_覆盖到客户端/Interface/AddOns/RebornWitchHunterTalents/Model.lua",
+  "base_sha256": "b3fdcd79896cae195e757142208d34ac9ba63f60b46a1a8e73d8169876b0706a",
+  "sha256": "e02541f189f050e4056e9bfe97c83910063e5789bdc4991b9dbb879886b77ded"
+ },
+ {
+  "file": "05_覆盖到客户端/Interface/AddOns/RebornWitchHunterTalents/Panel.lua",
+  "base_sha256": "551742c0174b7045acc1ac0869413648f3128592661b2e6ad3da9fe907665ac8",
+  "sha256": "b1a1253350b7e1b05f0ac0b0320f57133a6c06d76eafc6a684a76cbbd109afc2"
+ },
+ {
+  "file": "04_导入数据库_world/01_WORLD_WHSKILL6A.sql",
+  "base_sha256": null,
+  "sha256": "842e84c548659746e16bdd986417e52e12a93b2f9d29875d73e69d1af4471bc4"
+ },
+ {
+  "file": "06_导入数据库_characters/01_CHARACTERS_WHSKILL6A.sql",
+  "base_sha256": null,
+  "sha256": "8d20a8b1fea9aea2719f3682ccc563a908b53640ae28ff6531894d5f79ec0ebf"
+ },
+ {
+  "file": "99_撤销/99_world.sql",
+  "base_sha256": null,
+  "sha256": "0c2b56ce758894eacea98b78e2e5316ec36995e8359979b86ced590ecfbc71e8"
+ },
+ {
+  "file": "99_撤销/99_characters.sql",
+  "base_sha256": null,
+  "sha256": "caa444ec62253d601755aba61c7f0dba1075f5e0f5bb0d38979db73aba1824b9"
+ }
+]

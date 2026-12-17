@@ -9851,6 +9851,11 @@ float Unit::SpellTakenCritChance(Unit const* caster, SpellInfo const* spellProto
     if (spellProto->HasAttribute(SPELL_ATTR2_CANT_CRIT))
         return 0.0f;
 
+    // Reborn witch hunter Foresight (9005251): Dawn Blade (family 21, mask 0x400) always crits Undead and Demons.
+    if (caster && spellProto->SpellFamilyName == 21 && (spellProto->SpellFamilyFlags[0] & 0x400) &&
+        (GetCreatureTypeMask() & CREATURE_TYPEMASK_DEMON_OR_UNDEAD) && caster->HasAura(9005251))
+        return 100.0f;
+
     // Xinef: check if spell is capable of critting, auras requires special aura to crit so they can be skipped
     if (!skipEffectCheck && !spellProto->IsCritCapable())
         return 0.0f;

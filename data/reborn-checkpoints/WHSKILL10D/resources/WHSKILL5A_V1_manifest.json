@@ -1,0 +1,56 @@
+[
+ {
+  "path": "02_导入Patch-XA.mpq/DBFilesClient/Spell.dbc",
+  "source": "D:\\_zsdc\\whsk5\\cl\\Spell.dbc",
+  "input": "5eb430ab8c8ecb7de9be3e62cae3d879e4305387a76ed6348cddd7cbf208c9ee",
+  "output": "e76dca5ffebd9d6a8c55e301c6c4993a827e584cddc8dc80f21a5afd102adf8a"
+ },
+ {
+  "path": "03_覆盖到服务端根目录/data/dbc/Spell.dbc",
+  "source": "D:\\000rebornWOW\\000RebornWOWHighForkPRO\\beascendserver\\imrebornwowServer\\data\\dbc\\Spell.dbc",
+  "input": "cfcae17b4706ae664bed7e25d6297eb28f890ac6a4d9bf8442b41eeb125120a5",
+  "output": "beee24cee18dd714a19889fab509eef7ee5f5cfaa23480176a465f329e14671f"
+ },
+ {
+  "path": "03_覆盖到服务端根目录/data/dbc/zhCN/Spell.dbc",
+  "source": "D:\\000rebornWOW\\000RebornWOWHighForkPRO\\beascendserver\\imrebornwowServer\\data\\dbc\\zhCN\\Spell.dbc",
+  "input": "462952f6a4f574ba64acf0ea15c06cd047ffc273dde1ae1a90be382d2d7fa05b",
+  "output": "f01a9c786d702c8f7390860cf35bc2282f26c5b4e0894f8ea2cd6193a56265fe"
+ },
+ {
+  "path": "02_导入Patch-XA.mpq/DBFilesClient/SkillLineAbility.dbc",
+  "source": "D:\\_zsdc\\whsk5\\cl\\SkillLineAbility.dbc",
+  "input": "2c914316422443f4f5cc0b71f7550c1833a8da9d0fc2834e2a627563221c75a5",
+  "output": "3305dd59d8852b0a7f716ec0e7ae2167e2ba7b157b57feec950d3857332cf954"
+ },
+ {
+  "path": "03_覆盖到服务端根目录/data/dbc/SkillLineAbility.dbc",
+  "source": "D:\\000rebornWOW\\000RebornWOWHighForkPRO\\beascendserver\\imrebornwowServer\\data\\dbc\\SkillLineAbility.dbc",
+  "input": "3d4ceee9b6639d92f4e7283a8366149c5cc336211e4ab61d588c579494911052",
+  "output": "23d61a08c9d0888c6feb6b714f370082a2cb5f452c8a54ead73e30ad4f6ff14f"
+ },
+ {
+  "path": "03_覆盖到服务端根目录/data/dbc/zhCN/SkillLineAbility.dbc",
+  "source": "D:\\000rebornWOW\\000RebornWOWHighForkPRO\\beascendserver\\imrebornwowServer\\data\\dbc\\zhCN\\SkillLineAbility.dbc",
+  "input": "3d4ceee9b6639d92f4e7283a8366149c5cc336211e4ab61d588c579494911052",
+  "output": "23d61a08c9d0888c6feb6b714f370082a2cb5f452c8a54ead73e30ad4f6ff14f"
+ },
+ {
+  "path": "01_覆盖到源代码根目录/modules/mod-reborn-witchhunter/src/RebornWitchHunterFinisher.cpp",
+  "source": "D:\\000rebornWOW\\000RebornWOWHighForkPRO\\beascendcode\\AzerothCore-wotlk-with-PlayerBots-NPCBots\\modules\\mod-reborn-witchhunter\\src\\RebornWitchHunterFinisher.cpp",
+  "input": "8478ab00c8892296f3eb47996fa0736ee4e523c86b83d90932553434d968d84f",
+  "output": "81019aaa7c356244c14fa1b2745ca8d100b345a0236e0a30ac04923ff8756bb0"
+ },
+ {
+  "path": "04_导入数据库_world/01_WORLD_WHSKILL5A.sql",
+  "source": "None",
+  "input": null,
+  "output": "0668b77b9ac9cd611d8c75d6bf4951d87f69218c11096369b5349fd3f214b0d9"
+ },
+ {
+  "path": "05_覆盖到客户端/Interface/AddOns/RebornWitchHunterTest/Spells.lua",
+  "source": "C:\\000ref\\WarcraftXL试装_client\\Interface\\AddOns\\RebornWitchHunterTest\\Spells.lua",
+  "input": "8742eeefe444b77310eae5fbdf004271cc87e57c75dc2a539cd9d32578d3ba93",
+  "output": "8a7b3b88ebc04d8f4d604000e1d8c3a246a989dc015f6356d1d3d69be6621991"
+ }
+]

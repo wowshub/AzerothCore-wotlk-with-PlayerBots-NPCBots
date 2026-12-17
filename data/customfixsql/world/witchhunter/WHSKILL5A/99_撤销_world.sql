@@ -1,0 +1,5 @@
+-- WHSKILL5A 撤销(世界库)
+START TRANSACTION;
+DELETE FROM `spell_ranks` WHERE `first_spell_id` IN (9005161,9005169);
+DELETE FROM `spell_script_names` WHERE `spell_id` IN (-9005161,-9005169,9005168,9005160,9005175);
+COMMIT;
