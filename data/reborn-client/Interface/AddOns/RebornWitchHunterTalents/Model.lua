@@ -86,6 +86,12 @@ local function Request(kind,args)
     SendChatMessage(".whtalent "..kind.." "..nonce..(args and " "..args or ""),"SAY")
 end
 function M.Query() Request("state") end
+-- WHSPEC1A: nil = the server has not reported a specialization (old server); 0 = none chosen.
+function M.SetSpec(id)
+    if not M.loaded or M.pending or M.spec==nil or M.spec==id then return end
+    if InCombatLockdown() then M.message="unsafe";Changed();return end
+    Request("spec",M.revision.." "..id)
+end
 function M.Save()
     if not M.loaded or M.pending or not M.Dirty() then return end
     if InCombatLockdown() then M.message="unsafe";Changed();return end
@@ -103,6 +109,11 @@ function M.ConfirmQuote(q)
 end
 function M.Handle(msg)
     if type(msg)~="string" or not M.pending or not M.IsHunter() then return false end
+    local sg,sv=msg:match("^WHS1|(%d+)|(%d+)$")
+    if sv then
+        if tonumber(sg)==M.GUID() then M.spec=tonumber(sv) end
+        return true
+    end
     local n,g,r,layout,hex,l,ae,te,active,loaded,gold,token,status=msg:match("^WHB1|(%d+)|(%d+)|(%d+)|(%x+)|(%x+)|(%d+)|(%d+)|(%d+)|([01])|([01])|(%d+)|(%d+)|([a-z]+)$")
     if not status then return false end
     n,g,r,l,ae,te,gold,token=tonumber(n),tonumber(g),tonumber(r),tonumber(l),tonumber(ae),tonumber(te),tonumber(gold),tonumber(token)
@@ -128,7 +139,7 @@ local listener=CreateFrame("Frame")
 listener:RegisterEvent("CHAT_MSG_SYSTEM");listener:RegisterEvent("PLAYER_LOGIN")
 listener:SetScript("OnEvent",function(_,event,msg)
     if event=="PLAYER_LOGIN" then
-        M.loaded=false;M.pending=false;M.revision=0;M.saved={};M.work={};M.quoteToken=nil;SetCaps(false);M.message="offline";Changed()
+        M.loaded=false;M.pending=false;M.spec=nil;M.revision=0;M.saved={};M.work={};M.quoteToken=nil;SetCaps(false);M.message="offline";Changed()
     else M.Handle(msg) end
 end)
 listener:SetScript("OnUpdate",function()
@@ -136,4 +147,4 @@ listener:SetScript("OnUpdate",function()
         M.pending=false;M.loaded=false;M.nonce=nil;M.quoteToken=nil;M.message="timeout";Changed()
     end
 end)
-ChatFrame_AddMessageEventFilter("CHAT_MSG_SYSTEM",function(_,_,msg) return type(msg)=="string" and msg:match("^WHB1|")~=nil end)
+ChatFrame_AddMessageEventFilter("CHAT_MSG_SYSTEM",function(_,_,msg) return type(msg)=="string" and (msg:match("^WHB1|")~=nil or msg:match("^WHS1|%d+|%d+$")~=nil) end)

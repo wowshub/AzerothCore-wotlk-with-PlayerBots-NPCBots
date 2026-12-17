@@ -39,7 +39,7 @@ local function RestorePoint(f,key,x,y)
  end
  f:SetPoint("CENTER",UIParent,"CENTER",x,y)
 end
-local messages={offline={"尚未同步；点击刷新","Not synchronized; click Refresh"},pending={"等待服务端确认…","Waiting for server…"},ok={"已同步","Synchronized"},saved={"加点已保存；正在核对技能学习","Saved; verifying learned spells"},reset={"已完整洗点，扣除10金币","Reset complete; charged 10 gold"},draft={"草稿尚未生效，请保存或撤销","Draft has no effect; Save or Cancel"},cancelled={"已撤销草稿","Draft cancelled"},schema={"服务端组件尚未安装完整，暂不能加点","Server components are incomplete; purchases disabled"},database={"保存未确认；请刷新核对，不要重复提交","Database result not confirmed; refresh before retrying"},uncertain={"事务结果待恢复，请重连核对","Receipt recovery required; reconnect"},timeout={"服务端未响应，请刷新核对","No response; refresh to confirm state"},stale={"状态或报价已变化，请刷新","State or quote changed; refresh"},invalid={"等级或点数不满足，已保存点须完整洗点","Invalid level/budget; saved ranks require a full reset"},money={"金币不足，未洗点","Not enough gold; no reset"},unsafe={"战斗、死亡、施法、载具或飞行时不能修改","Cannot edit in combat, while dead, casting, in a vehicle or flying"},busy={"已有操作处理中","An operation is already pending"},quote={"请确认10金币完整洗点","Confirm a full 10-gold reset"}}
+local messages={offline={"尚未同步；点击刷新","Not synchronized; click Refresh"},pending={"等待服务端确认…","Waiting for server…"},ok={"已同步","Synchronized"},saved={"加点已保存；正在核对技能学习","Saved; verifying learned spells"},reset={"已完整洗点，扣除10金币","Reset complete; charged 10 gold"},draft={"草稿尚未生效，请保存或撤销","Draft has no effect; Save or Cancel"},cancelled={"已撤销草稿","Draft cancelled"},schema={"服务端组件尚未安装完整，暂不能加点","Server components are incomplete; purchases disabled"},database={"保存未确认；请刷新核对，不要重复提交","Database result not confirmed; refresh before retrying"},uncertain={"事务结果待恢复，请重连核对","Receipt recovery required; reconnect"},timeout={"服务端未响应，请刷新核对","No response; refresh to confirm state"},stale={"状态或报价已变化，请刷新","State or quote changed; refresh"},invalid={"等级或点数不满足，已保存点须完整洗点","Invalid level/budget; saved ranks require a full reset"},money={"金币不足，未洗点","Not enough gold; no reset"},unsafe={"战斗、死亡、施法、载具或飞行时不能修改","Cannot edit in combat, while dead, casting, in a vehicle or flying"},busy={"已有操作处理中","An operation is already pending"},quote={"请确认10金币完整洗点","Confirm a full 10-gold reset"},spec={"专精已激活","Specialization activated"}}
 local function Tip(button)
  local n=button.node;if not n then return end
  GameTooltip:SetOwner(button,"ANCHOR_RIGHT");GameTooltip:SetText(Name(n),1,1,1)
@@ -77,6 +77,10 @@ local function Tip(button)
   for _,other in ipairs(button.group)do GameTooltip:AddLine(Name(other),.8,.8,.8,true)end
  end
  GameTooltip:Show()
+end
+local function SpecName(id)
+ for _,s in ipairs(O.specs)do if s.id==id then return Zh()and s.zh or s.Name end end
+ return T("未选择","none")
 end
 local function Shape(n)if n.shape=="SpendCircle"then return"circle"elseif n.shape=="SpendHex"then return"choice"else return"square"end end
 local function Paint(b)
@@ -163,7 +167,7 @@ UpdateCardVisual=function(card)
  local browsing=DB().previewSpec==card.spec.id
  for _,g in ipairs(card.glows)do if browsing then g:Show()else g:Hide()end end
  Atlas(card.PictureBorder,browsing and"spec-thumbnailborder-on"or"spec-thumbnailborder-off")
- card.ActiveLabel:SetText(browsing and T("已选择浏览","Selected for browsing")or"")
+ card.ActiveLabel:SetText(M.spec==card.spec.id and T("当前专精","Active specialization")or browsing and T("已选择浏览","Selected for browsing")or"")
 end
 local function CardText(card)
  local s=card.spec;card.Name:SetText(Zh()and s.zh or s.Name)
@@ -186,13 +190,14 @@ Render=function()
   plans.title:SetText(T("可用方案","Available plans"));plans.rename:SetText(T("方案改名","Rename build"))
   for i,row in ipairs(plans.rows)do
    row.title:SetText(T("方案：","Build: ")..i)
-   row.state:SetText(i==1 and (M.loaded and T("当前方案 · 专精未选择","Current build · no specialization")or T("等待服务器同步","Waiting for server"))or T("预留 · 尚未开放","Reserved · unavailable"))
+   row.state:SetText(i==1 and (M.loaded and T("当前方案 · 专精：","Current build · spec: ")..SpecName(M.spec)or T("等待服务器同步","Waiting for server"))or T("预留 · 尚未开放","Reserved · unavailable"))
    row.state:SetTextColor(i==1 and .2 or 1,i==1 and 1 or .2,.2);row.selected:SetAlpha(i==1 and M.loaded and .4 or 0)
   end
   plans.activate:SetText(T("免费切换方案","Switch build"));plans.discard:SetText(T("撤销草稿","Discard draft"));Enable(plans.discard,M.loaded and not M.pending and M.Dirty())
   plans.equipmentLabel:SetText(T("关联套装衣柜","Linked wardrobe"));plans.equipment:SetText(T("未关联衣柜","No wardrobe linked"))
   plans.wardrobe:SetText(T("打开套装衣柜","Open wardrobe"));plans.equip:SetText(T("穿戴关联衣柜","Equip linked wardrobe"));plans.query:SetText(T("刷新服务器状态","Refresh server state"))
-  treeView.builds:SetText(T("查找推荐方案（待开放）","Find premade builds (unavailable)"));treeView.planToggle:SetText(T("切换已保存方案","Saved plans"));wardrobe:SetText(T("套装衣柜","Wardrobe"));recommend:SetText(T("天赋推荐","Recommendations"));collection:SetText(T("返回天赋收藏面板","Talent collections"));chooseSpec:SetText(T("选择本方案专精","Choose plan spec"))
+  treeView.builds:SetText(T("查找推荐方案（待开放）","Find premade builds (unavailable)"));treeView.planToggle:SetText(T("切换已保存方案","Saved plans"));wardrobe:SetText(T("套装衣柜","Wardrobe"));recommend:SetText(T("天赋推荐","Recommendations"));collection:SetText(T("返回天赋收藏面板","Talent collections"));chooseSpec:SetText(M.spec==selected and T("当前专精","Active spec")or T("激活此专精","Activate this spec"))
+  Enable(chooseSpec,M.loaded and not M.pending and M.spec~=nil and M.spec~=selected and M.level>=10)
  end
  if homeRefresh then homeRefresh:SetText(T("刷新","Refresh"))end
  for _,card in ipairs(cards)do CardText(card)end
@@ -200,7 +205,7 @@ Render=function()
  treeView.ClassTree.Label:SetText(T("猎巫者 · 通用","WITCH HUNTER · COMMON"));treeView.SpecTree.Label:SetText(s and(Zh()and s.zh or s.Name:upper())or"")
  treeView.ClassTree.Points:SetText(T("AE 剩余：","AE remaining: ")..math.max(0,M.ae-M.SpentDraft()).." / "..M.ae);treeView.ClassTree.Points:SetTextColor(1,.9,.55)
  treeView.SpecTree.Points:SetText(T("TE 剩余：","TE remaining: ")..M.te.." / "..M.te)
- local msg=messages[M.message]or messages.offline;status:SetText(T(msg[1],msg[2])..T(" · 专精尚未开放激活"," · Specialization activation is not enabled yet"))
+ local msg=messages[M.message]or messages.offline;status:SetText(T(msg[1],msg[2])..T(" · 当前专精："," · Spec: ")..SpecName(M.spec))
  if M.loaded and M.SavedCount()>0 then local saved,known=0,0;for id in pairs(learnedIDs)do if M.Rank(id,false)>0 then saved=saved+1;if Learned(id)then known=known+1 end end end;status:SetText(status:GetText()..T(" · 已保存/已学："," · Saved/learned: ")..saved.."/"..known)end
  if M.loaded and not M.active and M.SavedCount()>0 then status:SetText(status:GetText()..T(" · 等级不足，效果暂停"," · Effects suspended at this level"))end
  save:SetText(T("保存加点","Save Changes"));cancel:SetText(T("撤销草稿","Cancel Draft"));reset:SetText(T("付费重置方案（10金）","Reset plan (10g)"));refresh:SetText(T("刷新","Refresh"))
@@ -255,7 +260,7 @@ local function BuildPlans()
   row:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8X8",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",edgeSize=10});row:SetBackdropColor(.07,.07,.07,.9)
   row.selected=row:CreateTexture(nil,"BACKGROUND");row.selected:SetAllPoints(row);row.selected:SetTexture(1,.75,.05,1);row.selected:SetAlpha(0)
   row.title=Label(row,11,10,-4);row.state=Label(row,11,10,-20);plans.rows[i]=row
-  Unavailable(row,i==1 and "当前服务器仅有方案1；专精激活尚未开放"or"猎巫者的服务器多方案尚未开发",i==1 and"Only server plan1 exists; spec activation is unavailable"or"Additional server builds are not implemented")
+  Unavailable(row,i==1 and "当前服务器仅有方案1"or"猎巫者的服务器多方案尚未开发",i==1 and"Only server plan 1 exists"or"Additional server builds are not implemented")
  end
  plans.activate=Button(plans,"",120,function()end);plans.activate:SetHeight(24);plans.activate:SetPoint("TOPLEFT",plans,"TOPLEFT",14,-423)
  Unavailable(plans.activate,"当前只有一个服务器方案，无需切换","There is only one server build")
@@ -314,8 +319,9 @@ local function Build()
  recommend=Button(frame,"",110,function()end);recommend:SetPoint("RIGHT",collection,"LEFT",-8,0)
  Unavailable(collection,"猎巫者收藏尚未接入；不会打开其它职业的收藏","Witch Hunter collections are not integrated; no other class is opened")
  Unavailable(recommend,"猎巫者天赋推荐尚未配置","Witch Hunter recommendations are not configured")
- chooseSpec=Button(treeView,"",165,function()end);chooseSpec:SetWidth(150);chooseSpec:SetHeight(22);chooseSpec:SetPoint("TOPRIGHT",treeView,"TOPRIGHT",-54,-43)
- Unavailable(chooseSpec,"四专精目前仅可浏览，尚未开放服务器激活","Specializations are browse-only; server activation is not implemented")
+ chooseSpec=Button(treeView,"",165,function()M.SetSpec(selected)end);chooseSpec:SetWidth(150);chooseSpec:SetHeight(22);chooseSpec:SetPoint("TOPRIGHT",treeView,"TOPRIGHT",-54,-43)
+ chooseSpec:SetScript("OnEnter",function(self)GameTooltip:SetOwner(self,"ANCHOR_TOP");GameTooltip:SetText(T("激活当前浏览的专精","Activate the specialization shown"));GameTooltip:AddLine(T("10级起，脱战可免费切换。专精天赋树的节点和专精技能本版还没有接入。","Level 10+, free out of combat. Specialization tree nodes and spec abilities are not connected yet."),1,.82,0,true);GameTooltip:Show()end)
+ chooseSpec:SetScript("OnLeave",function()GameTooltip:Hide()end)
  status=Text(treeView,10);status:SetPoint("BOTTOMRIGHT",treeView,"BOTTOMRIGHT",-210,12);status:SetWidth(220);status:SetJustifyH("RIGHT")
  local layout=Button(frame,T("重置布局","Reset layout"),105,ResetLayout);layout:SetPoint("TOPLEFT",frame,"TOPLEFT",74,-5);frame.layout=layout
  -- Dedicated home refresh remains usable before any server storage is installed.

@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: Reborn Witch Hunter Test (GM)
+## Version: WHSPEC1A
+## OptionalDeps: RebornWitchHunterTalents
+## SavedVariables: RebornWHTestDB
+Spells.lua
+Test.lua
