@@ -1,0 +1,155 @@
+--- a/WoW/Source/WorldClient/shadow.cpp
++++ b/WoW/Source/WorldClient/shadow.cpp
+@@ -1,4 +1,5 @@
+ #include "shadow.h"
++#include <cstdio>
+ #include "Engine/Source/Base/Handle.h"
+ #include "Engine/Source/Base/Status.h"
+ #include "Engine/Source/ConsoleBase/ConsoleVar.h"
+@@ -605,9 +606,84 @@
+     }
+ }
+ 
++// Not in the original binary (DECALVK1A). The Vulkan backend's fixed-function programs generate no texture
++// coordinates (CGxDeviceVulkan::ITexTransforms skips a stage with texgen), so every projected ground texture
++// (selection circles, the ground-targeted spell reticle, blob shadows) is submitted and samples nothing visible.
++// For that backend the two coordinate sets are computed here: camera-space texgen with the inverse view and
++// then the stage matrix, as CGxDeviceD3d does it, is position * world * stage matrix.
++struct RebornDecalVertex {
++    C3Vector p;
++    CImVector c;
++    float u0, v0, u1, v1;
++};
++
++static void RebornDecalLog(uint32_t batches, uint32_t vertices) {
++    static uint32_t s_lines = 0;
++    static uint32_t s_calls = 0;
++
++    // The first draws, then one line now and then, capped so the file stays small.
++    if (s_lines >= 200 || (s_calls++ >= 20 && s_calls % 300)) {
++        return;
++    }
++
++    FILE* file = fopen("RebornDecal.log", s_lines ? "a" : "w");
++
++    if (file) {
++        fprintf(file, "DECALVK1A draw call=%u batches=%u vertices=%u\n", s_calls, batches, vertices);
++        fclose(file);
++    }
++
++    s_lines++;
++}
++
++static uint32_t RebornDecalDrawBatch(World::TriData::Batch* triBatch, CImVector color, uint32_t flags, const C44Matrix& world, const C44Matrix& texMatrix, const C44Matrix& fadeMatrix) {
++    CGxBuf* buf = g_theGxDevicePtr->BufStream(GxPoolTarget_Vertex, sizeof(RebornDecalVertex), triBatch->m_indexCount);
++    RebornDecalVertex* vertex = reinterpret_cast<RebornDecalVertex*>(g_theGxDevicePtr->BufLock(buf));
++    C44Matrix m0 = world * texMatrix;
++    C44Matrix m1 = world * fadeMatrix;
++    uint32_t count = 0;
++
++    auto put = [&](const C3Vector& p) {
++        RebornDecalVertex& v = vertex[count++];
++        v.p = p;
++        v.c = color;
++        v.u0 = p.x * m0.a0 + p.y * m0.b0 + p.z * m0.c0 + m0.d0;
++        v.v0 = p.x * m0.a1 + p.y * m0.b1 + p.z * m0.c1 + m0.d1;
++        v.u1 = p.x * m1.a0 + p.y * m1.b0 + p.z * m1.c0 + m1.d0;
++        v.v1 = p.x * m1.a1 + p.y * m1.b1 + p.z * m1.c1 + m1.d1;
++    };
++
++    // The same three cases as ProjectTexBuildVertexBufferVariant.
++    if (triBatch->m_heightList) {
++        for (uint32_t i = 0; i < triBatch->m_indexCount; i++) {
++            uint16_t index = triBatch->m_indices[i];
++            C3Vector p = triBatch->m_vertexList[index];
++            p.z = triBatch->m_heightList[index];
++            put(p);
++        }
++    } else {
++        for (uint32_t i = 0; i + 2 < triBatch->m_indexCount; i += 3) {
++            const C3Vector& a = triBatch->m_vertexList[triBatch->m_indices[i]];
++            const C3Vector& b = triBatch->m_vertexList[triBatch->m_indices[i + 1]];
++            const C3Vector& c = triBatch->m_vertexList[triBatch->m_indices[i + 2]];
++
++            if ((flags & 0x4) || (c.y - a.y) * (b.x - a.x) - (b.y - a.y) * (c.x - a.x) >= 0.0f) {
++                put(a);
++                put(b);
++                put(c);
++            }
++        }
++    }
++
++    g_theGxDevicePtr->BufUnlock(buf, 0);
++    buf->m_hasData = 1;
++    GxPrimVertexPtr(buf, GxVBF_PCT2);
++    return count;
++}
++
+ // VERIFY: f18827e8 manual
+ // OFFSET: 0x007E3E80
+-static void ProjectTexRender2d(const CAaBox& box, const CImVector& color, uint32_t triFlags, uint32_t flags, float polygonOffset) {
++static void ProjectTexRender2d(const CAaBox& box, const CImVector& color, uint32_t triFlags, uint32_t flags, float polygonOffset, const C44Matrix& texMatrix, const C44Matrix& fadeMatrix) {
+     int32_t doodads;
+     int32_t tris;
+ 
+@@ -632,10 +708,23 @@
+         GxRsSet(GxRs_PolygonOffset, (polygonOffset + polygonOffset) * 3.0518044e-05f);
+     }
+ 
+-    GxRsSet(GxRs_TexGen0, 2);
+-    GxRsSet(GxRs_TexGen1, 2);
+-    GxRsSet(GxRs_TextureShader0, 1);
+-    GxRsSet(GxRs_TextureShader1, 1);
++    const bool cpuTexCoords = g_theGxDevicePtr->DeviceApi() == GxApi_Vulkan;
++
++    if (cpuTexCoords) {
++        GxRsSet(GxRs_TexGen0, 0);
++        GxRsSet(GxRs_TexGen1, 0);
++        GxRsSet(GxRs_TextureShader0, 0);
++        GxRsSet(GxRs_TextureShader1, 0);
++        g_theGxDevicePtr->RsSet(GxRs_VertexShader, static_cast<void*>(nullptr));
++        g_theGxDevicePtr->RsSet(GxRs_PixelShader, static_cast<void*>(nullptr));
++        // Doodad models would be drawn with their own coordinates; only terrain and map objects get the decal.
++        doodads = 0;
++    } else {
++        GxRsSet(GxRs_TexGen0, 2);
++        GxRsSet(GxRs_TexGen1, 2);
++        GxRsSet(GxRs_TextureShader0, 1);
++        GxRsSet(GxRs_TextureShader1, 1);
++    }
+ 
+     CImVector packed = color;
+ 
+@@ -674,7 +763,8 @@
+                 continue;
+             }
+ 
+-            GxXformSet(GxXform_World, *triBatch->m_matrix * view);
++            C44Matrix world = *triBatch->m_matrix * view;
++            GxXformSet(GxXform_World, world);
+             CGxBatch batch;
+             batch.m_primType = GxPrim_Triangles;
+             batch.m_start = 0;
+@@ -682,7 +772,12 @@
+             batch.m_minIndex = 0;
+             batch.m_maxIndex = triBatch->m_indexCount - 1;
+ 
+-            if (flags & 0x2) {
++            if (cpuTexCoords) {
++                CImVector vertexColor = color;
++                GxFormatColor(vertexColor);
++                batch.m_count = RebornDecalDrawBatch(triBatch, vertexColor, flags, world, texMatrix, fadeMatrix);
++                RebornDecalLog(World::TriData::nBatches, batch.m_count);
++            } else if (flags & 0x2) {
+                 ProjectTexBuildVertexBuffer(triBatch, &batch, flags);
+             } else {
+                 ProjectTexBuildVertexBufferVariant(triBatch, packed, &batch, flags);
+@@ -718,7 +813,7 @@
+     ProjectTex2dMakeMatrices(texMatrix, fadeMatrix, box, matrix, fade, 0);
+     g_theGxDevicePtr->XformPushAndSet(GxXform_Tex0, texMatrix);
+     g_theGxDevicePtr->XformPushAndSet(GxXform_Tex1, fadeMatrix);
+-    ProjectTexRender2d(box, color, a5, a6, polygonOffset);
++    ProjectTexRender2d(box, color, a5, a6, polygonOffset, texMatrix, fadeMatrix);
+     GxXformPop(GxXform_Tex0);
+     GxXformPop(GxXform_Tex1);
+ }
