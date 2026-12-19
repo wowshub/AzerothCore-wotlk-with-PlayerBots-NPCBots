@@ -62,11 +62,20 @@ namespace
         uint32 creditGo = 0;     // != 0: Player::KillCreditGO(entry) on use (quest objective "game object", RequiredNpcOrGo < 0)
         uint32 mode = 0;         // 0 once per character, 1 every click, 2 again after `secs` seconds
         uint32 secs = 0;
+        float scale = 1.0f;      // WPICK3A: size of this pickup (1 = the template's own size)
+    };
+
+    // WPICK3A: "this kind of furniture is a pickup": what a pickup made from housing catalogue id N gives. Placing such a piece
+    // with `.pickup putat` copies these values into the new pickup (which can still be edited on its own afterwards).
+    struct TypeDef
+    {
+        uint32 itemId = 0, count = 1, questId = 0, creditNpc = 0, creditGo = 0, mode = 0, secs = 0;
     };
 
     std::mutex g_mutex;
     std::unordered_map<uint32, std::unordered_map<uint32, time_t>> g_takenAt;  // character guid -> spawn id -> time (mode 2)
     std::unordered_map<uint32, PickupDef> g_defs;                          // spawn_id -> definition
+    std::unordered_map<uint32, TypeDef> g_types;                           // WPICK3A: housing catalogue id -> pickup type
     std::unordered_map<uint32, std::unordered_set<uint32>> g_looted;       // character guid -> spawn ids
 
     bool Enabled() { return sConfigMgr->GetOption<bool>("Pickups.Enable", true); }
@@ -144,12 +153,42 @@ namespace
     // every viewer by object type, so a value set from a script is overwritten; the per-viewer hook is the only place that sticks.
     bool IsGlowDecor(uint32 entry) { return entry >= 9200401 && entry <= 9200403; }
 
+    // WFORGE1B: the Worldforged chests (type 3, script reborn_worldforged_chest) glow like a pickup until this character has taken them
+    bool IsWorldforgedChest(GameObject const* go)
+    {
+        return go && go->GetGoType() == GAMEOBJECT_TYPE_CHEST && sObjectMgr->GetScriptName(go->GetScriptId()) == "reborn_worldforged_chest";
+    }
+
     // Hook called by GameObject::BuildValuesUpdate for every viewer.
     void PerViewerFlags(GameObject const* go, Player const* target, uint16& dynFlags, uint32& goFlags)
     {
         if (!go || !target)
             return;
-        if (IsGlowDecor(go->GetEntry()))
+        if (IsWorldforgedChest(go))
+        {
+            uint32 const chestSpawn = static_cast<uint32>(go->GetSpawnId());
+            // already taken by this character: no glow, but still clickable (the chest script answers with a chat message)
+            // WFORGE1B V7: a chest this character already emptied cannot be clicked at all (locked + not selectable, like the other
+            // pickups). Letting the click through made the client answer the second click with its own red "item in use".
+            if (chestSpawn && HasLooted(target->GetGUID().GetCounter(), chestSpawn))
+            {
+                goFlags |= GO_FLAG_LOCKED | GO_FLAG_NOT_SELECTABLE;
+                return;
+            }
+            dynFlags |= GO_DYNFLAG_LO_ACTIVATE;
+            if (SparkleOn())
+                dynFlags |= GO_DYNFLAG_LO_SPARKLE;
+            return;
+        }
+        // WPICK3C: a ground-weapon decor that was turned into a pickup follows its pickup rules (taken -> locked); without a
+        // definition it keeps the old "glows for everybody" behaviour
+        bool hasDef = false;
+        if (uint32 const spawn = static_cast<uint32>(go->GetSpawnId()))
+        {
+            PickupDef probeDef;
+            hasDef = FindDef(spawn, probeDef);
+        }
+        if (IsGlowDecor(go->GetEntry()) && !hasDef)
         {
             dynFlags |= GO_DYNFLAG_LO_ACTIVATE | GO_DYNFLAG_LO_SPARKLE;
             static std::atomic<int> logged{0};
@@ -183,7 +222,7 @@ namespace
         static char const* cols[][2] = {
             { "quest_id", "INT UNSIGNED NOT NULL DEFAULT 0" }, { "credit_npc", "INT UNSIGNED NOT NULL DEFAULT 0" },
             { "credit_go", "INT UNSIGNED NOT NULL DEFAULT 0" }, { "repeat_mode", "TINYINT UNSIGNED NOT NULL DEFAULT 0" },
-            { "repeat_secs", "INT UNSIGNED NOT NULL DEFAULT 0" } };
+            { "repeat_secs", "INT UNSIGNED NOT NULL DEFAULT 0" }, { "scale", "FLOAT NOT NULL DEFAULT 1" } };
         for (auto const& c : cols)
         {
             if (!WorldDatabase.Query("SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'reborn_pickup' AND COLUMN_NAME = '{}'", c[0]))
@@ -192,6 +231,11 @@ namespace
                 LOG_INFO("server.loading", ">> mod-reborn-pickups: column reborn_pickup.{} added.", c[0]);
             }
         }
+        WorldDatabase.DirectExecute("CREATE TABLE IF NOT EXISTS `reborn_pickup_type` ("
+            "`catalog_id` INT UNSIGNED NOT NULL, `item_id` INT UNSIGNED NOT NULL DEFAULT 0, `count` INT UNSIGNED NOT NULL DEFAULT 1, "
+            "`quest_id` INT UNSIGNED NOT NULL DEFAULT 0, `credit_npc` INT UNSIGNED NOT NULL DEFAULT 0, `credit_go` INT UNSIGNED NOT NULL DEFAULT 0, "
+            "`repeat_mode` TINYINT UNSIGNED NOT NULL DEFAULT 0, `repeat_secs` INT UNSIGNED NOT NULL DEFAULT 0, "
+            "PRIMARY KEY (`catalog_id`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
         CharacterDatabase.DirectExecute("CREATE TABLE IF NOT EXISTS `character_reborn_pickup` ("
             "`guid` INT UNSIGNED NOT NULL, `spawn_id` INT UNSIGNED NOT NULL, `item_id` INT UNSIGNED NOT NULL DEFAULT 0, "
             "`taken` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (`guid`, `spawn_id`)) "
@@ -239,7 +283,7 @@ namespace
     {
         std::lock_guard<std::mutex> lock(g_mutex);
         g_defs.clear();
-        if (QueryResult r = WorldDatabase.Query("SELECT `spawn_id`, `item_id`, `count`, `quest_id`, `credit_npc`, `credit_go`, `repeat_mode`, `repeat_secs` FROM `reborn_pickup`"))
+        if (QueryResult r = WorldDatabase.Query("SELECT `spawn_id`, `item_id`, `count`, `quest_id`, `credit_npc`, `credit_go`, `repeat_mode`, `repeat_secs`, `scale` FROM `reborn_pickup`"))
         {
             do
             {
@@ -252,7 +296,25 @@ namespace
                 d.creditGo = f[5].Get<uint32>();
                 d.mode = std::min<uint32>(f[6].Get<uint32>(), 2u);
                 d.secs = f[7].Get<uint32>();
+                d.scale = f[8].Get<float>() > 0.0f ? f[8].Get<float>() : 1.0f;
                 g_defs[f[0].Get<uint32>()] = d;
+            } while (r->NextRow());
+        }
+        g_types.clear();
+        if (QueryResult r = WorldDatabase.Query("SELECT `catalog_id`, `item_id`, `count`, `quest_id`, `credit_npc`, `credit_go`, `repeat_mode`, `repeat_secs` FROM `reborn_pickup_type`"))
+        {
+            do
+            {
+                Field* f = r->Fetch();
+                TypeDef t;
+                t.itemId = f[1].Get<uint32>();
+                t.count = std::max<uint32>(f[2].Get<uint32>(), 1u);
+                t.questId = f[3].Get<uint32>();
+                t.creditNpc = f[4].Get<uint32>();
+                t.creditGo = f[5].Get<uint32>();
+                t.mode = std::min<uint32>(f[6].Get<uint32>(), 2u);
+                t.secs = f[7].Get<uint32>();
+                g_types[f[0].Get<uint32>()] = t;
             } while (r->NextRow());
         }
         LOG_INFO("server.loading", ">> mod-reborn-pickups: {} pickups loaded (WPICK1A).", g_defs.size());
@@ -283,6 +345,49 @@ namespace
         if (!object->LoadGameObjectFromDB(guidLow, map, true))
         {
             delete object;
+            return false;
+        }
+        sObjectMgr->AddGameobjectToGrid(guidLow, sObjectMgr->GetGameObjectData(guidLow));
+        spawnIdOut = static_cast<uint32>(guidLow);
+        return true;
+    }
+
+    // WPICK3A: the same, at a given place with a yaw (radians), tilt and roll (Rz(o) * Ry(pitch) * Rx(roll), as the housing module does)
+    bool SpawnPickupAt(Player* player, uint32 entry, float x, float y, float z, float o, float pitch, float roll, PickupDef const& def, uint32& spawnIdOut)
+    {
+        Map* map = player->GetMap();
+        GameObjectTemplate const* info = sObjectMgr->GetGameObjectTemplate(entry);
+        if (!info || info->type != GAMEOBJECT_TYPE_GOOBER)
+            return false;
+
+        GameObject* object = new GameObject();
+        ObjectGuid::LowType guidLow = map->GenerateLowGuid<HighGuid::GameObject>();
+        G3D::Quat rotation = G3D::Quat::fromAxisAngleRotation(G3D::Vector3::unitZ(), o);
+        if (pitch != 0.0f || roll != 0.0f)
+            rotation = rotation * G3D::Quat::fromAxisAngleRotation(G3D::Vector3::unitY(), pitch) *
+                G3D::Quat::fromAxisAngleRotation(G3D::Vector3::unitX(), roll);
+        if (!object->Create(guidLow, entry, map, player->GetPhaseMaskForSpawn(), x, y, z, o, rotation, 0, GO_STATE_READY))
+        {
+            delete object;
+            return false;
+        }
+        object->SaveToDB(map->GetId(), (1 << map->GetSpawnMode()), player->GetPhaseMaskForSpawn());
+        guidLow = object->GetSpawnId();
+        delete object;
+
+        // the definition (with the size) must be known BEFORE the object is loaded, because OnGameObjectAddWorld applies the
+        // per-viewer flags and the size while the creation packet is built
+        {
+            std::lock_guard<std::mutex> lock(g_mutex);
+            g_defs[static_cast<uint32>(guidLow)] = def;
+        }
+
+        object = new GameObject();
+        if (!object->LoadGameObjectFromDB(guidLow, map, true))
+        {
+            delete object;
+            std::lock_guard<std::mutex> lock(g_mutex);
+            g_defs.erase(static_cast<uint32>(guidLow));
             return false;
         }
         sObjectMgr->AddGameobjectToGrid(guidLow, sObjectMgr->GetGameObjectData(guidLow));
@@ -325,6 +430,108 @@ namespace
     }
 }
 
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// WPICK4A: called by mod-reborn-housing. A pickup furniture type is a housing piece placed with the clickable twin template; its pickup
+// definition lives under the spawn id of that piece and is carried to the new spawn id whenever the piece is moved.
+bool RebornPickupWantsTwin(uint32 catalogId)
+{
+    if (!Enabled())
+        return false;
+    {
+        std::lock_guard<std::mutex> lock(g_mutex);
+        if (g_types.find(catalogId) == g_types.end())
+            return false;
+    }
+    GameObjectTemplate const* twin = sObjectMgr->GetGameObjectTemplate(9400000u + catalogId);
+    return twin && twin->type == GAMEOBJECT_TYPE_GOOBER;
+}
+
+void RebornPickupSync(Map* map, uint32 oldSpawn, uint32 newSpawn, uint32 catalogId, bool pickup)
+{
+    if (oldSpawn && oldSpawn != newSpawn)
+    {
+        {
+            std::lock_guard<std::mutex> lock(g_mutex);
+            for (auto& l : g_looted)
+                if (l.second.erase(oldSpawn))
+                    l.second.insert(newSpawn);
+            for (auto& t : g_takenAt)
+            {
+                auto it = t.second.find(oldSpawn);
+                if (it != t.second.end())
+                {
+                    time_t const when = it->second;
+                    t.second.erase(it);
+                    t.second[newSpawn] = when;
+                }
+            }
+            g_defs.erase(oldSpawn);
+        }
+        CharacterDatabase.Execute("UPDATE `character_reborn_pickup` SET `spawn_id` = {} WHERE `spawn_id` = {}", newSpawn, oldSpawn);
+        WorldDatabase.Execute("DELETE FROM `reborn_pickup` WHERE `spawn_id` = {}", oldSpawn);
+    }
+    if (!newSpawn)
+        return;
+    TypeDef type;
+    bool have = false;
+    {
+        std::lock_guard<std::mutex> lock(g_mutex);
+        auto it = g_types.find(catalogId);
+        if (it != g_types.end())
+        {
+            type = it->second;
+            have = true;
+        }
+    }
+    bool const on = pickup && have;
+    if (on)
+    {
+        WorldDatabase.Execute("REPLACE INTO `reborn_pickup` (`spawn_id`, `item_id`, `count`, `quest_id`, `credit_npc`, `credit_go`, `repeat_mode`, `repeat_secs`, `scale`) "
+            "VALUES ({}, {}, {}, {}, {}, {}, {}, {}, 1)", newSpawn, type.itemId, type.count, type.questId, type.creditNpc, type.creditGo, type.mode, type.secs);
+        PickupDef d;
+        d.itemId = type.itemId; d.count = type.count; d.questId = type.questId; d.creditNpc = type.creditNpc;
+        d.creditGo = type.creditGo; d.mode = type.mode; d.secs = type.secs; d.scale = 1.0f;   // the size is the housing module's business
+        std::lock_guard<std::mutex> lock(g_mutex);
+        g_defs[newSpawn] = d;
+    }
+    else
+    {
+        {
+            std::lock_guard<std::mutex> lock(g_mutex);
+            g_defs.erase(newSpawn);
+        }
+        WorldDatabase.Execute("DELETE FROM `reborn_pickup` WHERE `spawn_id` = {}", newSpawn);
+    }
+    if (map)
+    {
+        auto bounds = map->GetGameObjectBySpawnIdStore().equal_range(newSpawn);
+        for (auto it = bounds.first; it != bounds.second; ++it)
+        {
+            if (on)
+                it->second->SetPerViewerFlags(true);
+            it->second->ForceValuesUpdateAtIndex(GAMEOBJECT_FLAGS);
+            it->second->ForceValuesUpdateAtIndex(GAMEOBJECT_DYNAMIC);
+        }
+    }
+}
+
+void RebornPickupForget(uint32 spawnId)
+{
+    if (!spawnId)
+        return;
+    {
+        std::lock_guard<std::mutex> lock(g_mutex);
+        g_defs.erase(spawnId);
+        for (auto& l : g_looted)
+            l.second.erase(spawnId);
+        for (auto& t : g_takenAt)
+            t.second.erase(spawnId);
+    }
+    WorldDatabase.Execute("DELETE FROM `reborn_pickup` WHERE `spawn_id` = {}", spawnId);
+    CharacterDatabase.Execute("DELETE FROM `character_reborn_pickup` WHERE `spawn_id` = {}", spawnId);
+}
+
 class RebornPickupObjectScript : public AllGameObjectScript
 {
 public:
@@ -341,11 +548,21 @@ public:
                      go->GetEntry(), go->GetSpawnId(), uint32(go->GetGoType()));
             return;
         }
+        if (IsWorldforgedChest(go))
+        {
+            go->SetPerViewerFlags(true);
+            return;
+        }
         if (!go->GetSpawnId())
             return;
         PickupDef def;
         if (FindDef(static_cast<uint32>(go->GetSpawnId()), def))
+        {
             go->SetPerViewerFlags(true);
+            // WPICK3A: the 3.3.5 client takes a gameobject's size from its creation packet, so it is set before the object is sent
+            if (def.scale != 1.0f && go->GetGOInfo())
+                go->SetObjectScale(go->GetGOInfo()->size * def.scale);
+        }
     }
 
     bool CanGameObjectGossipHello(Player* player, GameObject* go) override
@@ -563,7 +780,11 @@ public:
             { "put",    HandlePut,    SEC_GAMEMASTER, Console::No },
             { "edit",   HandleEdit,   SEC_GAMEMASTER, Console::No },
             { "rm",     HandleRm,     SEC_GAMEMASTER, Console::No },
-            { "ui",     HandleUi,     SEC_GAMEMASTER, Console::No }
+            { "ui",     HandleUi,     SEC_GAMEMASTER, Console::No },
+            { "type",    HandleType,    SEC_GAMEMASTER, Console::No },
+            { "typeoff", HandleTypeOff, SEC_GAMEMASTER, Console::No },
+            { "types",   HandleTypes,   SEC_GAMEMASTER, Console::No },
+            { "putat",   HandlePutAt,   SEC_GAMEMASTER, Console::No }
         };
         static ChatCommandTable rootCommands =
         {
@@ -663,12 +884,19 @@ public:
         return true;
     }
 
-    static void StoreDef(uint32 spawnId, uint32 itemId, uint32 count, uint32 questId, uint32 npc, uint32 go, uint32 mode, uint32 secs)
+    static void StoreDef(uint32 spawnId, uint32 itemId, uint32 count, uint32 questId, uint32 npc, uint32 go, uint32 mode, uint32 secs, float scale = -1.0f)
     {
-        WorldDatabase.DirectExecute("REPLACE INTO `reborn_pickup` (`spawn_id`, `item_id`, `count`, `quest_id`, `credit_npc`, `credit_go`, `repeat_mode`, `repeat_secs`) "
-            "VALUES ({}, {}, {}, {}, {}, {}, {}, {})", spawnId, itemId, count, questId, npc, go, mode, secs);
+        if (scale <= 0.0f)   // not given: an edit keeps the size the pickup already has
+        {
+            std::lock_guard<std::mutex> lock(g_mutex);
+            auto old = g_defs.find(spawnId);
+            scale = old != g_defs.end() ? old->second.scale : 1.0f;
+        }
+        WorldDatabase.DirectExecute("REPLACE INTO `reborn_pickup` (`spawn_id`, `item_id`, `count`, `quest_id`, `credit_npc`, `credit_go`, `repeat_mode`, `repeat_secs`, `scale`) "
+            "VALUES ({}, {}, {}, {}, {}, {}, {}, {}, {})", spawnId, itemId, count, questId, npc, go, mode, secs, scale);
         std::lock_guard<std::mutex> lock(g_mutex);
         PickupDef d;
+        d.scale = scale;
         d.itemId = itemId;
         d.count = count;
         d.questId = questId;
@@ -689,6 +917,171 @@ public:
             it->second->ForceValuesUpdateAtIndex(GAMEOBJECT_FLAGS);
             it->second->ForceValuesUpdateAtIndex(GAMEOBJECT_DYNAMIC);
         }
+    }
+
+
+    // ---------------------------------------------------------------- WPICK3A: "this furniture is a pickup" per housing catalogue id
+    //   EB|count                                    start of the list of pickup-enabled furniture types
+    //   EK|catalog|item|count|quest|npc|go|mode|secs|itemName
+    static void SendTypes(Player* gm)
+    {
+        std::unordered_map<uint32, TypeDef> types;
+        {
+            std::lock_guard<std::mutex> lock(g_mutex);
+            types = g_types;
+        }
+        PanelSend(gm, "EB|" + std::to_string(types.size()));
+        for (auto const& t : types)
+            PanelSend(gm, Acore::StringFormat("EK|{}|{}|{}|{}|{}|{}|{}|{}|{}", t.first, t.second.itemId, t.second.count, t.second.questId,
+                t.second.creditNpc, t.second.creditGo, t.second.mode, t.second.secs, Clean(t.second.itemId ? ItemLabel(t.second.itemId) : std::string(), 40)));
+    }
+
+    // .pickup type <catalog id> <item> <count> <quest> <npc credit> <go credit> <mode> <secs>   make this furniture a pickup (or change what it gives)
+    // WPICK3C: the pieces of this furniture type that are ALREADY placed as housing objects and are clickable (a goober template, type 10;
+    // the ground-weapon decor 9200401-3 is one) take the pickup rules too, keyed by their spawn id. Pieces whose template cannot be clicked
+    // (type 5 decor, type 7 chairs) are only counted: they have to be placed again with "Place as pickup".
+    static void ApplyTypeToPlaced(uint32 catalogId, TypeDef const& type, bool enable, uint32& converted, uint32& skipped, Map* resendMap)
+    {
+        converted = skipped = 0;
+        QueryResult r = WorldDatabase.Query("SELECT `spawn_id`, `gobject_entry` FROM `reborn_housing_object` WHERE `catalog_id` = {}", catalogId);
+        if (!r)
+            return;
+        do
+        {
+            Field* f = r->Fetch();
+            uint32 const spawnId = f[0].Get<uint32>();
+            uint32 const entry = f[1].Get<uint32>();
+            GameObjectTemplate const* info = sObjectMgr->GetGameObjectTemplate(entry);
+            if (!spawnId || !info || info->type != GAMEOBJECT_TYPE_GOOBER)
+            {
+                ++skipped;
+                continue;
+            }
+            if (enable)
+            {
+                StoreDef(spawnId, type.itemId, type.count, type.questId, type.creditNpc, type.creditGo, type.mode, type.secs, 1.0f);
+                if (resendMap)
+                    ResendFlags(resendMap, spawnId, true);
+            }
+            else
+            {
+                {
+                    std::lock_guard<std::mutex> lock(g_mutex);
+                    g_defs.erase(spawnId);
+                }
+                WorldDatabase.DirectExecute("DELETE FROM `reborn_pickup` WHERE `spawn_id` = {}", spawnId);
+                if (resendMap)
+                    ResendFlags(resendMap, spawnId, false);
+            }
+            ++converted;
+        } while (r->NextRow());
+    }
+
+    static bool HandleType(ChatHandler* handler, uint32 catalogId, uint32 itemId, uint32 count, uint32 questId, uint32 npc, uint32 go, uint32 mode, uint32 secs)
+    {
+        Player* gm = handler->GetPlayer();
+        if (!gm)
+            return false;
+        GameObjectTemplate const* twin = sObjectMgr->GetGameObjectTemplate(9400000u + catalogId);
+        if (!twin || twin->type != GAMEOBJECT_TYPE_GOOBER)
+        {
+            std::string const m = "这件家具没有可点击的拾取模板（先导入家具镜像 SQL：WPICK1B）。";
+            handler->SendErrorMessage("{}", m);
+            PanelSend(gm, "U|err|" + m);
+            return false;
+        }
+        if (!CheckOpts(handler, itemId, questId, npc, go, mode))
+            return false;
+        count = std::min<uint32>(std::max<uint32>(count, 1u), 200u);
+        WorldDatabase.DirectExecute("REPLACE INTO `reborn_pickup_type` (`catalog_id`, `item_id`, `count`, `quest_id`, `credit_npc`, `credit_go`, `repeat_mode`, `repeat_secs`) "
+            "VALUES ({}, {}, {}, {}, {}, {}, {}, {})", catalogId, itemId, count, questId, npc, go, mode, secs);
+        {
+            std::lock_guard<std::mutex> lock(g_mutex);
+            TypeDef t;
+            t.itemId = itemId; t.count = count; t.questId = questId; t.creditNpc = npc; t.creditGo = go; t.mode = mode; t.secs = secs;
+            g_types[catalogId] = t;
+        }
+        uint32 converted = 0, skipped = 0;
+        ApplyTypeToPlaced(catalogId, g_types[catalogId], true, converted, skipped, gm->GetMap());
+        handler->PSendSysMessage("家具 {} 现在是可拾取的：物品 {} x{}。以后用它摆出来的就是拾取物；已摆出的 {} 件可点击的立刻生效；另外 {} 件（椅子等不可点击的模板）在面板里编辑后点“更新服务端家具”时变成拾取物。", catalogId, itemId, count, converted, skipped);
+        PanelSend(gm, Acore::StringFormat("U|ok|家具 {} 已设为可拾取（已摆出的 {} 件生效，{} 件编辑后更新时生效）。", catalogId, converted, skipped));
+        SendTypes(gm);
+        return true;
+    }
+
+    // .pickup typeoff <catalog id>   this furniture is an ordinary decoration again (pickups already placed stay as they are)
+    static bool HandleTypeOff(ChatHandler* handler, uint32 catalogId)
+    {
+        Player* gm = handler->GetPlayer();
+        if (!gm)
+            return false;
+        WorldDatabase.DirectExecute("DELETE FROM `reborn_pickup_type` WHERE `catalog_id` = {}", catalogId);
+        {
+            std::lock_guard<std::mutex> lock(g_mutex);
+            g_types.erase(catalogId);
+        }
+        uint32 converted = 0, skipped = 0;
+        ApplyTypeToPlaced(catalogId, TypeDef(), false, converted, skipped, gm->GetMap());
+        handler->PSendSysMessage("家具 {} 不再是可拾取的：已摆出的 {} 件不再有拾取规则（它们还是可点击模板，编辑后点“更新服务端家具”会换回原模板）。", catalogId, converted);
+        PanelSend(gm, Acore::StringFormat("U|ok|家具 {} 已取消可拾取。", catalogId));
+        SendTypes(gm);
+        return true;
+    }
+
+    // .pickup types   sends the list of pickup-enabled furniture to the panel
+    static bool HandleTypes(ChatHandler* handler)
+    {
+        Player* gm = handler->GetPlayer();
+        if (!gm)
+            return false;
+        SendTypes(gm);
+        return true;
+    }
+
+    // .pickup putat <catalog id> <x> <y> <z> <o> [scale] [pitch] [roll]   place a pickup of a pickup-enabled furniture type exactly
+    // there (angles in radians, like .home put); what it gives comes from `.pickup type`.
+    static bool HandlePutAt(ChatHandler* handler, uint32 catalogId, float x, float y, float z, float o, Optional<float> scaleArg, Optional<float> pitchArg, Optional<float> rollArg)
+    {
+        Player* gm = handler->GetPlayer();
+        if (!gm)
+            return false;
+        auto fail = [&](std::string const& m)
+        {
+            handler->SendErrorMessage("{}", m);
+            PanelSend(gm, "U|err|" + Clean(m, 150));
+            return false;
+        };
+        TypeDef type;
+        {
+            std::lock_guard<std::mutex> lock(g_mutex);
+            auto it = g_types.find(catalogId);
+            if (it == g_types.end())
+                return fail("这类家具还没有设为可拾取。");
+            type = it->second;
+        }
+        if (!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(z) || !std::isfinite(o))
+            return fail("坐标不对。");
+        float const dx = x - gm->GetPositionX(), dy = y - gm->GetPositionY();
+        if (std::sqrt(dx * dx + dy * dy) > 300.0f || std::fabs(z - gm->GetPositionZ()) > 300.0f)
+            return fail("你离那个位置太远，请走近一些。");
+        float scale = scaleArg && std::isfinite(*scaleArg) ? *scaleArg : 1.0f;
+        scale = std::min(std::max(scale, 0.25f), 4.0f);
+        float pitch = pitchArg && std::isfinite(*pitchArg) ? *pitchArg : 0.0f;
+        float roll = rollArg && std::isfinite(*rollArg) ? *rollArg : 0.0f;
+        pitch = std::min(std::max(pitch, -1.553f), 1.553f);
+        roll = std::fmod(roll, 2.0f * 3.14159265f);
+        PickupDef def;
+        def.itemId = type.itemId; def.count = type.count; def.questId = type.questId; def.creditNpc = type.creditNpc;
+        def.creditGo = type.creditGo; def.mode = type.mode; def.secs = type.secs; def.scale = scale;
+        uint32 spawnId = 0;
+        if (!SpawnPickupAt(gm, 9400000u + catalogId, x, y, z, o, pitch, roll, def, spawnId))
+            return fail("摆放失败：这件家具没有可点击的拾取模板。");
+        StoreDef(spawnId, type.itemId, type.count, type.questId, type.creditNpc, type.creditGo, type.mode, type.secs, scale);
+        ResendFlags(gm->GetMap(), spawnId, true);
+        handler->PSendSysMessage("已摆放拾取点 {}（家具 {}）。", spawnId, catalogId);
+        PanelSend(gm, Acore::StringFormat("U|ok|已摆放拾取点 {}。", spawnId));
+        SendPanelList(gm);
+        return true;
     }
 
     // .pickup put <entry|catalog id> <item> <count> <quest> <npc credit> <go credit> <mode> <secs>
@@ -932,6 +1325,41 @@ public:
                                          go->GetUInt32Value(GAMEOBJECT_FLAGS), go->GetUInt32Value(GAMEOBJECT_DYNAMIC), uint32(go->GetGoState()));
             }
         }
+        // WPICK3B: every pickup defined on this map within 60 yards, whatever its template: is it a goober (type 10), which flags
+        // and dynamic flags does it carry (the sparkle is GO_DYNFLAG_LO_ACTIVATE | LO_SPARKLE, 0x01 | 0x02... shown here as the raw number), and the size
+        {
+            std::vector<uint32> ids;
+            std::unordered_map<uint32, PickupDef> defs;
+            {
+                std::lock_guard<std::mutex> lock(g_mutex);
+                defs = g_defs;
+            }
+            for (auto const& d : defs)
+                ids.push_back(d.first);
+            uint32 nearCount = 0;
+            for (uint32 id : ids)
+            {
+                auto bounds = gm->GetMap()->GetGameObjectBySpawnIdStore().equal_range(id);
+                for (auto it = bounds.first; it != bounds.second; ++it)
+                {
+                    GameObject* go = it->second;
+                    if (gm->GetDistance(go) > 60.0f)
+                        continue;
+                    ++nearCount;
+                    PickupDef const& d = defs[id];
+                    GameObjectTemplate const* info = go->GetGOInfo();
+                    handler->PSendSysMessage("拾取点 spawn {} 模板 {} 类型 {} 距离 {:.1f} 标志 {} 动态 {} 大小 {:.2f} 物品 {}x{} 任务 {} 规则 {}",
+                        id, go->GetEntry(), info ? uint32(info->type) : 0u, gm->GetDistance(go), go->GetUInt32Value(GAMEOBJECT_FLAGS),
+                        go->GetUInt32Value(GAMEOBJECT_DYNAMIC), go->GetObjectScale(), d.itemId, d.count, d.questId, d.mode);
+                    // what THIS viewer is told (the per-viewer hook)
+                    uint16 dyn = 0;
+                    uint32 flg = 0;
+                    PerViewerFlags(go, gm, dyn, flg);
+                    handler->PSendSysMessage("   你这个玩家会收到：动态加 {} 标志加 {}（闪光 = 动态里有 3）。已摆放的闪光开关 Pickups.Sparkle = {}", uint32(dyn), flg, SparkleOn() ? 1 : 0);
+                }
+            }
+            handler->PSendSysMessage("60 码内共有 {} 个拾取点（已登记 {} 个）。", nearCount, uint32(defs.size()));
+        }
         if (!shown)
             handler->SendSysMessage("40 码内没有这几个模板的物件。");
         return true;
@@ -985,6 +1413,16 @@ public:
     }
 };
 
+void AddRebornWorldforgedChest();
+void AddRebornExplore();
+
+// WFORGE1B: called by the Worldforged chest script when a character emptied a chest (keeps the in-memory ledger in step)
+void RebornPickupMarkLooted(uint32 charGuid, uint32 spawnId)
+{
+    std::lock_guard<std::mutex> lock(g_mutex);
+    g_looted[charGuid].insert(spawnId);
+}
+
 void AddSC_mod_reborn_pickups()
 {
     GameObject::SetPerViewerFlagsHook(&PerViewerFlags);
@@ -992,4 +1430,6 @@ void AddSC_mod_reborn_pickups()
     new RebornPickupPlayerScript();
     new RebornPickupWorldScript();
     new RebornPickupCommandScript();
+    AddRebornWorldforgedChest();
+    AddRebornExplore();
 }
