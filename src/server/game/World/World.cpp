@@ -536,6 +536,13 @@ void World::SetInitialWorldSettings()
     LOG_INFO("server.loading", "Loading Creature Templates...");
     sObjectMgr->LoadCreatureTemplates();
 
+#ifdef MOD_NPCERBOTS
+    // creature_template_outfits (mirror-image style NPC outfits). The loader existed but was never
+    // called, so rows in the table had no effect. Must be after LoadCreatureTemplates.
+    LOG_INFO("server.loading", "Loading Creature Outfits...");
+    sObjectMgr->LoadCreatureOutfits();
+#endif
+
     LOG_INFO("server.loading", "Loading Equipment Templates...");           // must be after LoadCreatureTemplates
     sObjectMgr->LoadEquipmentTemplates();
 
