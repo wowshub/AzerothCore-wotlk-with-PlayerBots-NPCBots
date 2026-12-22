@@ -1,0 +1,335 @@
+--- a/WoW/Source/Object/ObjectClient/Effect_C.cpp
++++ b/WoW/Source/Object/ObjectClient/Effect_C.cpp
+@@ -1,5 +1,6 @@
+ #include "Effect_C.h"
+ #include <cstring>
++#include <cstdio>
+ #include <cmath>
+ #include "Engine/Source/Storm/H/storm.h"
+ #include "Engine/Source/Model2/M2Data.h"
+@@ -1062,6 +1063,128 @@
+     return matrix;
+ }
+ 
++
++// WINGFIT1A: wings (spell visual attach records >= 890000, attachment 16 = back) were authored for the human skeleton.
++// Models whose back bone is rotated (Banshee, hunched Hozen, Scourge/Orc) or whose body size differs get the wing
++// turned upright in model space and scaled with the body. Switch off: put RebornWingFitOff.txt next to Wow64.exe.
++namespace {
++bool WingFitDisabled() {
++    static int s_state = -1;
++    if (s_state < 0) {
++        FILE* f = std::fopen("RebornWingFitOff.txt", "rb");
++        s_state = f ? 1 : 0;
++        if (f) std::fclose(f);
++    }
++    return s_state == 1;
++}
++
++// Returns true when the transform was changed. scale is multiplied by the body-size factor.
++bool WingFit(CM2Model* parent, C44Matrix& transform, float& scale) {
++    if (!parent || !parent->m_scene || !parent->m_shared || !parent->m_shared->m_data || WingFitDisabled()) return false;
++    M2Data* data = parent->m_shared->m_data;
++    const uint32_t id = 16;
++    if (id >= data->m_attachmentIndicesById.m_count) return false;
++    const uint16_t index = data->m_attachmentIndicesById[id];
++    if (index >= data->m_attachments.m_count) return false;
++
++    C44Matrix bone = parent->GetAttachmentWorldTransform(id);
++    bone *= parent->m_scene->m_view; // back to model space
++    // The bone comes back in view space, i.e. it also carries the unit's facing/scale and the camera. Strip the model's own
++    // world*view matrix (m_matrixF4) so only the bone's rotation relative to the model remains (otherwise the result changes with every turn).
++    const C44Matrix& frame = parent->m_matrixF4;
++    float f[3][3] = { { frame.a0, frame.a1, frame.a2 }, { frame.b0, frame.b1, frame.b2 }, { frame.c0, frame.c1, frame.c2 } };
++    auto len = [](const float* v) { return std::sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); };
++    const float fs = len(f[0]);
++    if (!(fs > 0.0001f) || !std::isfinite(fs)) return false;
++    float fi[3][3]; // inverse of the normalised rotation = transpose
++    for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) fi[i][j] = f[j][i] / (fs * fs);
++    float bv[3][3] = { { bone.a0, bone.a1, bone.a2 }, { bone.b0, bone.b1, bone.b2 }, { bone.c0, bone.c1, bone.c2 } };
++    float r[3][3];
++    for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) r[i][j] = bv[i][0] * fi[0][j] + bv[i][1] * fi[1][j] + bv[i][2] * fi[2][j];
++    const float s = len(r[0]);
++    if (!(s > 0.0001f) || !std::isfinite(s) || !std::isfinite(bone.d2)) return false;
++
++    float u0[3], u1[3], u2[3];
++    for (int i = 0; i < 3; ++i) u0[i] = r[0][i] / s;
++    float dot = r[2][0] * u0[0] + r[2][1] * u0[1] + r[2][2] * u0[2];
++    for (int i = 0; i < 3; ++i) u2[i] = r[2][i] - dot * u0[i];
++    const float l2 = len(u2);
++    if (!(l2 > 0.0001f)) return false;
++    for (int i = 0; i < 3; ++i) u2[i] /= l2;
++    u1[0] = u2[1] * u0[2] - u2[2] * u0[1];
++    u1[1] = u2[2] * u0[0] - u2[0] * u0[2];
++    u1[2] = u2[0] * u0[1] - u2[1] * u0[0];
++
++    const float tiltUp = std::acos(std::fmax(-1.0f, std::fmin(1.0f, u2[2]))) * 57.29578f; // bone up vs model +Z
++    const float tiltFwd = std::acos(std::fmax(-1.0f, std::fmin(1.0f, u0[0]))) * 57.29578f; // bone forward vs model +X
++    const float height = data->m_attachments[index].m_position.z;                         // static back pivot height of this model (bone.d2 holds the world position)
++    float factor = height / 1.55f;                                                       // 1.55 = human back height
++    if (factor > 0.8f && factor < 1.2f) factor = 1.0f;
++    factor = std::fmax(0.5f, std::fmin(1.4f, factor));
++    const bool turn = tiltUp > 30.0f || tiltFwd > 30.0f; // V5: data is model-relative now (view/facing removed), so any real tilt is corrected
++    {
++        static char s_seen[64][48];
++        static int s_seenCount = 0;
++        bool known = false;
++        for (int i = 0; i < s_seenCount; ++i) if (!std::strcmp(s_seen[i], parent->m_shared->m_fileNameWithoutPath)) known = true;
++        if (!known && s_seenCount < 64) {
++            std::snprintf(s_seen[s_seenCount++], 48, "%s", parent->m_shared->m_fileNameWithoutPath);
++            if (FILE* log = std::fopen("RebornWingFit.log", "a")) {
++                std::fprintf(log, "wingfit-model: %s tiltUp=%.0f tiltFwd=%.0f pivotZ=%.2f factor=%.2f turn=%d\n",
++                    parent->m_shared->m_fileNameWithoutPath, tiltUp, tiltFwd, height, factor, int(turn));
++                std::fclose(log);
++            }
++        }
++    }
++    if (!turn && factor == 1.0f) return false;
++
++    // RebornWingTune.txt (optional, re-read every ~2 s): "yaw pitch roll mode" in degrees, tuning aid for races whose back bone is rotated.
++    // mode 1 = cancel bone rotation (default), 0 = leave the bone rotation, 2 = apply the bone frame transposed the other way.
++    static float s_tune[4] = { 0, 0, 0, 1 };
++    static bool s_tuneFile = false;
++    static int s_tuneAge = 1000000;
++    if (++s_tuneAge > 120) {
++        s_tuneAge = 0;
++        s_tuneFile = false;
++        if (FILE* f = std::fopen("RebornWingTune.txt", "rb")) {
++            float v[4] = { 0, 0, 0, 1 };
++            if (std::fscanf(f, "%f %f %f %f", &v[0], &v[1], &v[2], &v[3]) >= 3) {
++                for (int i = 0; i < 4; ++i) s_tune[i] = v[i];
++                s_tuneFile = true;
++            }
++            std::fclose(f);
++        }
++    }
++    const int mode = s_tuneFile ? int(s_tune[3]) : 1;
++    if (turn || s_tuneFile) {
++        if (s_tuneFile && (s_tune[0] != 0.0f || s_tune[1] != 0.0f || s_tune[2] != 0.0f)) {
++            C44Matrix r;
++            const float k = 0.01745329f;
++            if (s_tune[0] != 0.0f) r.RotateAroundZ(s_tune[0] * k);
++            if (s_tune[1] != 0.0f) r.RotateAroundY(s_tune[1] * k);
++            if (s_tune[2] != 0.0f) r.RotateAroundX(s_tune[2] * k);
++            const float ox = transform.d0, oy = transform.d1, oz = transform.d2;
++            transform.d0 = 0.0f; transform.d1 = 0.0f; transform.d2 = 0.0f;
++            C44Matrix t2 = r;
++            t2 *= transform;
++            transform = t2;
++            transform.d0 = ox; transform.d1 = oy; transform.d2 = oz;
++        }
++        if (mode == 1) {
++            // Inverse of the bone rotation: rows are the columns of the orthonormal bone frame.
++            C44Matrix inverse(C3Vector(u0[0], u1[0], u2[0]), C3Vector(u0[1], u1[1], u2[1]), C3Vector(u0[2], u1[2], u2[2]), C3Vector(0.0f, 0.0f, 0.0f));
++            transform *= inverse;
++        } else if (mode == 2) {
++            C44Matrix frame(C3Vector(u0[0], u0[1], u0[2]), C3Vector(u1[0], u1[1], u1[2]), C3Vector(u2[0], u2[1], u2[2]), C3Vector(0.0f, 0.0f, 0.0f));
++            transform *= frame;
++        }
++    }
++    scale *= factor;
++
++    return true;
++}
++}
++
+ // VERIFY: 03a1abb4 manual
+ // OFFSET: 0x006F8C50
+ int32_t CEffect::UpdateAttachment() {
+@@ -1149,6 +1272,9 @@
+ 
+         if (this->m_attachRec) {
+             CEffect::ApplyModelAttachRecToMatrix(this->m_attachRec, transform, 0.0f);
++            if (this->m_attachRec->m_id >= 890000 && this->m_attachmentId == 16 && (object->m_obj->m_type & TYPEMASK_UNIT)) {
++                WingFit(parent, transform, scale);
++            }
+         }
+ 
+         transform.Scale(scale);
+--- a/Engine/Source/Model2/M2Model.cpp
++++ b/Engine/Source/Model2/M2Model.cpp
+@@ -1,3 +1,6 @@
++#include <cstdio>
++#include <intrin.h>
++#include <windows.h>
+ #include <algorithm>
+ #include <cfloat>
+ #include <cmath>
+@@ -302,9 +305,42 @@
+     }
+ }
+ 
++// SCENENULL1D: remember the file names of destroyed models so that guards can say what a dangling pointer was.
++#include <mutex>
++#include <string>
++#include <unordered_map>
++namespace {
++std::mutex s_deadNameMutex;
++std::unordered_map<uintptr_t, std::string> s_deadNames;
++}
++std::string RebornDeadModelName(const void* model) {
++    std::lock_guard<std::mutex> lock(s_deadNameMutex);
++    const auto found = s_deadNames.find(reinterpret_cast<uintptr_t>(model));
++    return found == s_deadNames.end() ? std::string("<unknown>") : found->second;
++}
++void RebornDeadModelLog(const char* site, const void* model, const char* extra) {
++    static int s_count = 0;
++    if (s_count >= 40) return;
++    ++s_count;
++    if (FILE* log = std::fopen("RebornModelGuard.log", "a")) {
++        std::fprintf(log, "%s: dead model %p was '%s' %s\n", site, model, RebornDeadModelName(model).c_str(), extra ? extra : "");
++        std::fclose(log);
++    }
++}
++
+ // VERIFY: 240e75c9 auto
+ // OFFSET: 0x00823F10
+ void CM2Model::SetAnimating(int32_t animating) {
++    if (animating && (!this->m_scene || !this->m_shared)) {
++        {
++            char extra[160];
++            std::snprintf(extra, sizeof(extra), "caller rva 0x%llx scene=%p shared=%p flags=%x",
++                static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(_ReturnAddress()) - reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr))),
++                static_cast<void*>(this->m_scene), static_cast<void*>(this->m_shared), unsigned(this->m_flags));
++            RebornDeadModelLog("SetAnimating", this, extra);
++        }
++        return;
++    }
+     if (this->m_flags & 0x20) {
+         if (!animating) {
+             goto unlink;
+@@ -316,6 +352,12 @@
+     }
+ 
+     if (animating) {
++        // SCENENULL1A: a model detached from its scene (Hozen clothing after a druid form change) can still be
++        // asked to animate; linking it would read m_scene->m_animateList through a null pointer.
++        if (!this->m_scene || !this->m_shared) {
++            return;
++        }
++
+         if (!this->m_animatePrev) {
+             CM2Model** head = &this->m_scene->m_animateList;
+             this->m_animatePrev = head;
+@@ -1246,6 +1288,7 @@
+     }
+ 
+     for (uint32_t step = 1; data->m_sequences[index].m_id != id; step++) {
++        if (step > hashCount) { return data->m_sequences.m_count > 0xFFFF; } // REBORN: a hash table with no empty slot never reaches 0xFFFF; bound the probe (3rd-party M2s from BACKPACK1A).
+         slot = (slot + step * step) % data->m_sequenceIdxHashById.m_count;
+         index = data->m_sequenceIdxHashById[slot];
+ 
+@@ -1350,6 +1393,7 @@
+ 
+         if (index != 0xFFFF) {
+             for (uint32_t step = 1; data->m_sequences[index].m_id != id; step++) {
++                if (step > hashCount) { index = 0xFFFF; break; } // REBORN: a hash table with no empty slot never reaches 0xFFFF; bound the probe (3rd-party M2s from BACKPACK1A).
+                 slot = (slot + step * step) % hashCount;
+                 index = data->m_sequenceIdxHashById[slot];
+ 
+@@ -1400,6 +1444,7 @@
+ 
+         if (index != 0xFFFF) {
+             for (uint32_t step = 1; data->m_sequences[index].m_id != id; step++) {
++                if (step > hashCount) { index = 0xFFFF; break; } // REBORN: a hash table with no empty slot never reaches 0xFFFF; bound the probe (3rd-party M2s from BACKPACK1A).
+                 slot = (slot + step * step) % hashCount;
+                 index = data->m_sequenceIdxHashById[slot];
+ 
+@@ -2023,6 +2068,7 @@
+ 
+         if (entry != 0xFFFF) {
+             for (uint32_t step = 1; data->m_sequences[entry].m_id != key; step++) {
++                if (step > hashCount) { entry = 0xFFFF; break; } // REBORN: a hash table with no empty slot never reaches 0xFFFF; bound the probe (3rd-party M2s from BACKPACK1A).
+                 slot = (slot + step * step) % data->m_sequenceIdxHashById.m_count;
+                 entry = data->m_sequenceIdxHashById[slot];
+ 
+@@ -2414,6 +2460,7 @@
+ 
+         if (index != 0xFFFF) {
+             for (uint32_t step = 1; data->m_sequences[index].m_id != sequenceId; step++) {
++                if (step > hashCount) { index = 0xFFFF; break; } // REBORN: a hash table with no empty slot never reaches 0xFFFF; bound the probe (3rd-party M2s from BACKPACK1A).
+                 slot = (slot + step * step) % hashCount;
+                 index = data->m_sequenceIdxHashById[slot];
+ 
+@@ -7104,6 +7151,11 @@
+ // VERIFY: d96ccadd manual
+ // OFFSET: 0x00832640
+ CM2Model::~CM2Model() {
++    if (this->m_shared && this->m_shared->m_fileName) {
++        std::lock_guard<std::mutex> lock(s_deadNameMutex);
++        if (s_deadNames.size() > 4000) s_deadNames.clear();
++        s_deadNames[reinterpret_cast<uintptr_t>(this)] = this->m_shared->m_fileName;
++    }
+     BodyShape::Forget(this);
+     this->ReleaseBodyShapeBuffer();
+     delete[] this->m_bodyShapeVertices;
+--- a/WoW/Source/WorldClient/World.cpp
++++ b/WoW/Source/WorldClient/World.cpp
+@@ -1,3 +1,7 @@
++#include <cstdio>
++#include <string>
++std::string RebornDeadModelName(const void* model);
++void RebornDeadModelLog(const char* site, const void* model, const char* extra);
+ #include "World.h"
+ #include <cstdlib>
+ #include <new>
+@@ -2479,6 +2483,13 @@
+ 
+         CM2Model* model = entity->m_model;
+ 
++        // SCENENULL1B: an entity can keep pointing at a model that was already torn down (Hozen druid forms);
++        // touching it crashes the client. Skip it and leave a short log line for diagnosis.
++        if (model && (!model->m_shared || !model->m_scene)) {
++            RebornDeadModelLog("UpdateSortedModels", model, "");
++            model = nullptr;
++        }
++
+         if (model) {
+             int32_t animating = 0;
+ 
+--- a/WoW/Source/WorldClient/Map.cpp
++++ b/WoW/Source/WorldClient/Map.cpp
+@@ -1,3 +1,7 @@
++#include <cstdio>
++#include <string>
++std::string RebornDeadModelName(const void* model);
++void RebornDeadModelLog(const char* site, const void* model, const char* extra);
+ #include <vector>
+ #include "WoW/Source/WorldClient/HD/HdTerrain.h"
+ #include "Map.h"
+@@ -1226,6 +1230,11 @@
+             continue;
+         }
+ 
++        if (!model->m_scene || !model->m_shared) {
++            RebornDeadModelLog("VectorIntersectDoodadDefs", model, "");
++            continue;
++        }
++
+         int32_t mode = -1;
+ 
+         if (doodadDef->m_collisionGuid) {
+@@ -1295,6 +1304,11 @@
+             continue;
+         }
+ 
++        if (!model->m_scene || !model->m_shared) {
++            RebornDeadModelLog("VectorIntersectEntitys", model, "");
++            continue;
++        }
++
+         if (model->m_fFlags & 1) {
+             if (!model->m_hitTestPrev) {
+                 model->m_hitTestPrev = &model->m_scene->m_hitTestList;
+--- a/WoW/Common/ComponentCore/CharacterComponent.cpp
++++ b/WoW/Common/ComponentCore/CharacterComponent.cpp
+@@ -6081,7 +6081,8 @@
+             // Hide quiver visuals for the Banshee, Lich, and Murloc rigs. Do not remove weapons
+             // sharing the sheath socket; hide only the quiver visual.
+             if (this->m_data.m_preferences.m_raceID == 90 || this->m_data.m_preferences.m_raceID == 113
+-                || this->m_data.m_preferences.m_raceID == 121) {
++                || this->m_data.m_preferences.m_raceID == 121
++                || this->m_data.m_preferences.m_raceID == 106) { // MTSHEATH1B: Mantid shows no quiver
+                 if (this->m_itemSlotForAttachSlot[ATTACH_SHEATH_MAINHAND] == ITEMSLOT_11) {
+                     CCharacterComponent::RemoveLinkpt(this->m_data.m_model, ATTACH_SHEATH_MAINHAND);
+                     this->m_itemSlotForAttachSlot[ATTACH_SHEATH_MAINHAND] = -1;

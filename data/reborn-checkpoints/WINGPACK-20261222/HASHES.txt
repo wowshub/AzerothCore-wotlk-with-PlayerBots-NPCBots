@@ -1,0 +1,9 @@
+# 资源哈希（二进制不入库，Release/本地补丁包保存）
+Wow64.exe (MTSHEATH1B V1, 含 SCENENULL1D V5 + BPHANG1A + 螳螂人箭袋隐藏): 503c37b55d7a0ca9c9f9a5be8093d015613390c9b2f10dd40b650a03e4031de3
+mantid.m2 (MTSHEATH1B V3 变体B x=-0.20, 导入 Patch-YR): 3dbb5393a8a08f338dbeb82fa474737f16b2ba8b585c8c1d3704f56cf63cdc8f
+RebornTalentGuide/UI.lua (TGENTRY1A V1，已部署，未入库): b3baddf23ce38be4de1e2fa2766828244402f8a3161a2e0ba4b61c8750cd4e04
+RebornShop.lua: f3f988e6e1d27fc1eb4b0c0f819f8fab54114cdf3fa04d7822af1dc3ef2b563a
+RebornWingGuard.lua: b6be5905704b15ed130d72e1acf9ff79451b3c325224968dacbadded2fe52bd6
+RebornLooks.lua: 4ba732778f66a23a252d1f39417161abc1810dfeba093d14dfbd95ba60643811
+WingData.lua: a27ec9d2636dfd0b1a7a207b414fba2a99b0941bca20989d633a24cab5ab0e47
+client_wow64_wingfit_m2seq_quiver.patch: 6e5a07401e508b2e383274aee479e3b10a5774b659e3b71c29f82d42ad613695
