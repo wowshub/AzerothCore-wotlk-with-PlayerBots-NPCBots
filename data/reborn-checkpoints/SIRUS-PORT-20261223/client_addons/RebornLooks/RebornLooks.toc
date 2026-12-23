@@ -1,0 +1,14 @@
+## Interface: 30300
+## Title: RebornLooks
+## Title-zhCN: 形态与恶魔外观
+## Notes: Druid form and warlock demon appearances, inside the collections journal (/looks, /变身)
+## Notes-zhCN: 藏品大厅里的“外观形态”页：德鲁伊形态与术士恶魔（/looks 或 /变身）
+## Dependencies: ezCollections
+## OptionalDeps: RebornShop
+## SavedVariables: RebornLooksDB
+Data.lua
+WingData.lua
+BackpackData.lua
+OrbData.lua
+EffectData.lua
+RebornLooks.lua

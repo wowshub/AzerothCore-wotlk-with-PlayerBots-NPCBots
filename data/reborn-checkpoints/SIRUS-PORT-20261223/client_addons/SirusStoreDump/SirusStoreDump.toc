@@ -1,0 +1,5 @@
+## Interface: 30300
+## Title: SirusStoreDump
+## Notes: Dump every Customizations Store category and product to SavedVariables
+## SavedVariables: SirusStoreDumpDB
+SirusStoreDump.lua
