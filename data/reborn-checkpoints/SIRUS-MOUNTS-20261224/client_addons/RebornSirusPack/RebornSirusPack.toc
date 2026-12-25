@@ -1,0 +1,5 @@
+## Interface: 30300
+## Title: RebornSirusPack
+## Title-zhCN: 藏品大厅·Sirus坐骑与小宠物
+## Dependencies: ezCollections, RebornShop
+Data.lua
